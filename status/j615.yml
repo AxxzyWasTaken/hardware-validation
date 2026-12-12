@@ -183,11 +183,11 @@ features:
     aura: dev-b93a92cf49ae
     by: RyanTheTide
     date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261213-mesa-layer-library.md
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261213-mesa-compute-feature.md
     kernel: 923daa93ee74
-    note: 'Borealis #2516 at 4208f342715b passed 3/3 transform feedback, 5/5 pipeline
-      library draws, 5/5 shader object draws and 6/6 multiview. Saved boot unchanged.
-      Earlier GPU results linked.'
+    note: 'G15G advertises compute TI spill launch on this boot. Mesa #1536 preamble
+      control only. Prior #2516 shader objects, graphics libraries, multiview and
+      transform feedback passed.'
     state: working
   gpu-rt-mesh:
     aura: dev-d25b81542a13
