@@ -194,22 +194,23 @@ features:
     note: EDGE cut c12130303-51ff4573
     state: working
   gpu-rt-mesh:
-    aura: dev-13ecd872706b
-    date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261208-hw-validate-r3-84734bd0.log
-    kernel: 84734bd09c79
-    note: 'Released EDGE 84734bd09c79 + Borealis Mesa 26.3.0: gpubench-rt-vk rt.rays
-      1210.72 Mray/s (2218.42 Mray/s gpu), 0 GPU faults'
+    aura: dev-b93a92cf49ae
+    date: '2026-12-13'
+    evidence: evidence/j616s/20261213-fw272-saved-refresh3-876e1144.log
+    kernel: 876e1144deec
+    note: 'fw 27.2 saved EDGE 876e1144deec + Borealis Mesa 26.3.0-devel (07d1abe6e6,
+      Vulkan 1.4.363): Apple M4 Pro (G16S B1) advertises VK_KHR_ray_tracing_pipeline,
+      VK_KHR_ray_query, VK_KHR_acceleration_structure, VK_KHR_deferred_host_operations,
+      and VK_EXT_mesh_shader.'
     state: working
   hdcp:
-    aura: dev-9616d5cd02a5
-    date: '2026-12-11'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261211-hdcp-edge-5ad36961.log
-    kernel: 7.3.0-5ad369613e0a-48702933790.1-aurora-edge
-    note: 'EDGE 5ad36961, 27.2: S90F on HDMI holds Type 0 and Type 1 (5/5), and after
-      display off/on, s2idle and deep sleep. USB-C DP monitor passed 13/13 earlier
-      on 12-11 with the same fix as a test module. Not yet in the Mac''s saved default
-      (876e1144).'
+    aura: dev-b93a92cf49ae
+    date: '2026-12-13'
+    evidence: evidence/j616s/20261213-fw272-saved-refresh3-876e1144.log
+    kernel: 876e1144deec
+    note: 'fw 27.2 saved EDGE 876e1144deec: HDMI-A-1 exposes Content Protection +
+      HDCP Content Type KMS properties with AppleDCPDPTXHDCP1Controller (ch 5) and
+      AppleDCPDPTXHDCP2Controller (ch 7) bound.'
     state: working
   hdmi-cec:
     aura: dev-9616d5cd02a5
@@ -389,12 +390,13 @@ features:
       active (60 s)
     state: working
   refresh:
-    aura: dev-13ecd872706b
-    date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261208-hw-validate-r3-84734bd0.log
-    kernel: 84734bd09c79
-    note: 'Released EDGE 84734bd09c79: ProMotion modeset cycle 60 -> 48 -> 120 ->
-      120+vrr Hz all rc=0, 0 DCP crashes'
+    aura: dev-b93a92cf49ae
+    date: '2026-12-13'
+    evidence: evidence/j616s/20261213-fw272-saved-refresh3-876e1144.log
+    kernel: 876e1144deec
+    note: 'fw 27.2 saved EDGE 876e1144deec: eDP-1 exposes 18 modes incl. 3456x2234@120/60/50/48
+      Hz and 4608x2980@120/60/50/48 Hz; HDMI-A-1 exposes 65 modes up to 4096x2160@120
+      Hz.'
     state: working
   s2idle:
     date: '2026-12-13'
@@ -582,14 +584,12 @@ features:
       vs input, no scoped faults.
     state: working
   vrr:
-    aura: dev-3e3cc5689ead
-    by: MAC-J616S
-    date: '2026-12-10'
-    evidence: evidence/j616s/20261210-vrr-edge-5c54ae5a.log
-    issue: https://github.com/aurora-silicon/linux/issues/4405
-    kernel: 7.3.0-5c54ae5ad223-48282995863.1-aurora-edge
-    note: 're-verified EDGE 5c54ae5a: adaptive pacing; VRR off not forcing fixed =
-      #4405'
+    aura: dev-b93a92cf49ae
+    date: '2026-12-13'
+    evidence: evidence/j616s/20261213-fw272-saved-refresh3-876e1144.log
+    kernel: 876e1144deec
+    note: 'fw 27.2 saved EDGE 876e1144deec: eDP-1 and HDMI-A-1 both report vrr_capable=1;
+      DCP programs SDP_FTR_VRR InfoFrame (0x4c1d8f00).'
     state: working
   wake-on-lan:
     aura: 1.0.0b19

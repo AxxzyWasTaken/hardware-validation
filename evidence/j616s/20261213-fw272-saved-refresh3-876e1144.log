@@ -1,0 +1,91 @@
+=== DATE / IDENTITY ===
+2026-12-13T06:26:19+11:00
+7.3.0-876e1144deec-48614616166.1-aurora-edge
+7ac723a0-5a22-462c-834b-9a882c936d5f
+apple,j616sapple,t6040apple,arm-platform
+
+
+Enforcing
+=== DISPLAY / REFRESH / VRR / HDCP (KMS) ===
+--- /sys/class/drm/card2-eDP-1 (connected) ---
+3456x2234
+4608x2980
+4608x2980
+4608x2980
+4608x2980
+3976x2572
+3976x2572
+3976x2572
+3976x2572
+3456x2234
+3456x2234
+3456x2234
+3456x2234
+3456x2234
+2764x1788
+--- /sys/class/drm/card2-HDMI-A-1 (connected) ---
+3840x2160
+4096x2160
+4096x2160
+4096x2160
+4096x2160
+4096x2160
+4096x2160
+4096x2160
+4096x2160
+4096x2160
+4096x2160
+4096x2160
+3840x2160
+3840x2160
+3840x2160
+DEV=/dev/dri/card2 CONN=14-None vrr_capable=1 content_protection=None hdcp_type=None hdr_meta=True modes_count=18 top_modes=[('3456x2234', 120, 5), ('4608x2980', 120, 5), ('4608x2980', 60, 5), ('4608x2980', 50, 5), ('4608x2980', 48, 5), ('3976x2572', 120, 5), ('3976x2572', 60, 5), ('3976x2572', 50, 5)]
+DEV=/dev/dri/card2 CONN=11-None vrr_capable=1 content_protection=0 hdcp_type=0 hdr_meta=True modes_count=65 top_modes=[('3840x2160', 60, 0), ('4096x2160', 120, 0), ('4096x2160', 120, 0), ('4096x2160', 100, 0), ('4096x2160', 60, 0), ('4096x2160', 60, 0), ('4096x2160', 50, 0), ('4096x2160', 30, 0)]
+[   11.474134] apple-dcp 3a2e00000.dcp: RTKit: syslog message: ipeDCP_H16GSC.cpp:17616: DynamicSDP: Allocated channel 10 and DMEM index 0 for SDP Type = SDP_FTR_VRR (dynamic alloc: 1)
+[   11.474167] apple-dcp 3a2e00000.dcp: RTKit: syslog message: ipeDCP_H16GSC.cpp:17476: program_M3_sdp_VRR_config - Configured custom InfoFrm SDP for VRR Successfully - Header = 0x4c1d8f00
+[   11.474196] apple-dcp 3a2e00000.dcp: RTKit: syslog message: ifiedPipeline.cpp:14150: Do not enable Panel Replay with VRR
+[   11.478762] apple-dcp 3a2e00000.dcp: RTKit: syslog message: UPTSQManager.cpp:104: IOMFB: switch to normal mode succeeded
+[   11.481924] apple-dcp 3a2e00000.dcp: AFK[ep:2d]: new service AppleDCPDPTXHDCP1Controller on channel 5
+[   11.482928] apple-dcp 3a2e00000.dcp: AFK[ep:2d]: new service AppleDCPDPTXHDCP2Controller on channel 7
+[   11.483456] apple-dcp 3a2e00000.dcp: set_digital_out_mode finished:8258
+[   61.714724] apple-dcp 402e00000.dcp: RTKit: syslog message: ipeDCP_H16GSC.cpp:13042: set_run_mode_safe: deferring: 4 -> 1
+[   61.714743] apple-dcp 402e00000.dcp: RTKit: syslog message: ipeDCP_H16GSC.cpp:12957: virtual IOMFBStatus IOMFB::UPPipeDCP_H16GSC::ready_for_run_mode_change(AppleRegisterStream *): initiating deferred run mode cha
+[   61.714759] apple-dcp 402e00000.dcp: RTKit: syslog message: UPTSQManager.cpp:148: power_down_M3: request mode change: Auto
+[   61.721791] apple-dcp 402e00000.dcp: RTKit: syslog message: ipeDCP_H16GSC.cpp:13022: set_run_mode_safe: no need to defer: 1 -> 0
+[   61.840377] apple-dcp 3a2e00000.dcp: RTKit: syslog message: ipeDCP_H16GSC.cpp:13042: set_run_mode_safe: deferring: 4 -> 1
+[   61.840379] apple-dcp 3a2e00000.dcp: RTKit: syslog message: ipeDCP_H16GSC.cpp:12957: virtual IOMFBStatus IOMFB::UPPipeDCP_H16GSC::ready_for_run_mode_change(AppleRegisterStream *): initiating deferred run mode cha
+[   61.840434] apple-dcp 3a2e00000.dcp: RTKit: syslog message: UPTSQManager.cpp:148: power_down_M3: request mode change: Auto
+[   61.847390] apple-dcp 3a2e00000.dcp: RTKit: syslog message: ipeDCP_H16GSC.cpp:13022: set_run_mode_safe: no need to defer: 1 -> 0
+=== GPU RT / MESH (Borealis Vulkan) ===
+	apiVersion         = 1.4.363
+	deviceName         = Apple M4 Pro (G16S B1)
+	driverName         = Borealis
+	driverInfo         = Mesa 26.3.0-devel (git-07d1abe6e6), Borealis
+	apiVersion         = 1.4.363
+	deviceName         = llvmpipe (LLVM 23.1.6, 128 bits)
+	driverName         = llvmpipe
+	driverInfo         = Mesa 26.3.0-devel (git-07d1abe6e6) (LLVM 23.1.6)
+	VK_EXT_mesh_shader                                 : extension revision 1
+	VK_EXT_mesh_shader                            : extension revision 1
+	VK_KHR_acceleration_structure                      : extension revision 13
+	VK_KHR_acceleration_structure                 : extension revision 13
+	VK_KHR_deferred_host_operations                    : extension revision 4
+	VK_KHR_deferred_host_operations               : extension revision 4
+	VK_KHR_ray_query                                   : extension revision 1
+	VK_KHR_ray_query                              : extension revision 1
+	VK_KHR_ray_tracing_pipeline                        : extension revision 1
+	VK_KHR_ray_tracing_pipeline                   : extension revision 1
+=== USB / TYPE-C / USB4 ===
+port0: power_role=[sink] data_role=[device] orientation=
+port1: power_role=source [sink] data_role=host [device] orientation=
+port1-partner: power_role= data_role= orientation=
+port2: power_role=source [sink] data_role=host [device] orientation=
+port2-partner: power_role= data_role= orientation=
+port3: power_role=source [sink] data_role=host [device] orientation=
+total 0
+drwxr-xr-x. 2 root root 0 Dec 13 06:19 .
+drwxr-xr-x. 4 root root 0 Dec 13 06:19 ..
+lrwxrwxrwx. 1 root root 0 Dec 13 06:19 0-0 -> ../../../devices/platform/381ac0000.cio/381f00000.nhi/domain0/0-0
+lrwxrwxrwx. 1 root root 0 Dec 13 06:19 0-1 -> ../../../devices/platform/381ac0000.cio/381f00000.nhi/domain0/0-0/0-1
+lrwxrwxrwx. 1 root root 0 Dec 13 06:19 0-1.0 -> ../../../devices/platform/381ac0000.cio/381f00000.nhi/domain0/0-0/0-1/0-1.0
+lrwxrwxrwx. 1 root root 0 Dec 13 06:19 domain0 -> ../../../devices/platform/381ac0000.cio/381f00000.nhi/domain0
