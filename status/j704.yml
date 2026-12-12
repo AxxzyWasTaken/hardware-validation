@@ -161,12 +161,14 @@ features:
   gpu-rt-mesh:
     aura: 1.0.0b19
     by: wyr1028
-    date: '2026-12-05'
-    evidence: https://github.com/wyr1028/j704-m5-linux-report/blob/main/evidence/04-gpu/vulkan-ray-mesh.txt
-    kernel: 1675a62307d2a1033e06be35d8b2a97b06600701
-    note: VK_KHR_ray_query rev1, VK_KHR_acceleration_structure rev13, VK_EXT_mesh_shader
-      rev1 advertised; no payload run; extensions advertised only, no payload run
-    state: partial
+    date: '2026-12-12'
+    evidence: https://github.com/wyr1028/j704-m5-linux-report/blob/main/evidence/04-gpu/ray-mesh-payload/README.txt
+    kernel: ff4104ce635e6a00b6c835c743b99194a16458d0
+    note: minimal payloads pass on Apple M5 G17G with Mesa 26.3.0-devel; a
+      VK_KHR_ray_query compute shader hits a test triangle, and a
+      VK_EXT_mesh_shader pipeline renders a 64x64 triangle. No CTS,
+      validation-layer or real-workload qualification.
+    state: working
   hdmi-cec:
     aura: 1.0.0b19
     by: wyr1028
