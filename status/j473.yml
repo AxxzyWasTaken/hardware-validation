@@ -269,10 +269,12 @@ features:
       with GTX 1080 eGPU active (0 failed units, Enforcing)'
     state: working
   s2idle:
-    date: '2026-12-12'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261212-edge-c12122302-e172b15c.log
-    kernel: e172b15ca8b4
-    note: EDGE cut c12122302-e172b15c
+    aura: dev-4b565ff8bf5d
+    date: '2026-12-13'
+    evidence: https://github.com/aurora-silicon/linux/pull/5747#issuecomment-7653682095
+    kernel: 61fa0b7447f61088cae07f3c4ec635e5a007242b
+    note: Stub 27.2. One 10 s RTC wake. M2 Vulkan and Thunderbolt carrier recovered.
+      Ethernet renegotiated in 2.69 s, 0/3 then 3/3. DCP scanout stop warning.
     state: working
   scaler:
     aura: dev-13ecd872706b
