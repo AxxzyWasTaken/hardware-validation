@@ -92,13 +92,13 @@ features:
   display-audio:
     aura: dev-b93a92cf49ae
     date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/1c932f528e45bb06afc5f76d5a3ff897aa3fec23/evidence/j473/20261213-gnome-msi-dp.md
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/fa603bbc274d23564521de7b56a7f8723efb40f9/evidence/j473/20261213-gnome-msi-dp.md
     kernel: a83e69cc592b
-    note: 27.2. GNOME Shell selected MPG 325CQRXF by name on USB-C DP and restored
-      the original preferences on a83e69cc592b. After reboot the EDID, ELD and sink
-      agreed on card 9. HDMI was disconnected. Earlier a384e81f tests verified both
-      DP and HDMI switches and 618 continuous stereo seconds per output with zero
-      ERR and no sampled XRUNs.
+    note: 27.2. GNOME selected MPG 325CQRXF by name on USB-C DP and restored the original
+      preferences. On a83e69cc592b the same EDID, ELD and PipeWire object bracketed
+      617.975 continuous stereo seconds with ERR 0 and no sampled XRUNs. HDMI was
+      disconnected. Earlier a384e81f tests verified both DP and HDMI switching and
+      618 clean seconds on each output. Digital silence only.
     state: working
   egpu:
     aura: 1.0.0b19
