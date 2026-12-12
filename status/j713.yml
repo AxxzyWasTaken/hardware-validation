@@ -57,10 +57,10 @@ features:
     note: controller powered, 8 s scan sees 27 devices
     state: working
   boot:
-    date: '2026-12-12'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261212-edge-c12122302-e172b15c.log
-    kernel: e172b15ca8b4
-    note: EDGE cut c12122302-e172b15c
+    date: '2026-12-13'
+    evidence: https://github.com/aurora-silicon/linux/pull/5628#issuecomment-7653089095
+    note: k-1213a (7.3.0-trb1213a, 12 disjoint PRs) matched-DTB boot + s2idle (22s)
+      + vkcube x3 + dm-crypt xts-aes-ce + SIO + ANE + ATC + WiFi PASS
     state: working
   cam-privacy-led:
     by: RyanTheTide
