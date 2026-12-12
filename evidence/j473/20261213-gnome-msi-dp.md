@@ -166,3 +166,25 @@ observations. The 13 running samples covered 11.968 seconds and 574,464
 frames with one trigger time and no sampled XRUNs. The default output
 stayed unchanged, both display PCMs closed and power save mode returned
 to 3. The earlier ten-minute run predates these subscriptions.
+
+## Checking errors through the last playback cycle
+
+On the same saved kernel and Aura, the MSI display on DP-2 received a
+six-second stream of digital silence. PipeWire 1.6.11 linked both player
+channels to the named monitor. The display node drove the player at
+48 kHz. ALSA used a 512-frame period and an 8,192-frame ring.
+
+The profiler reported 142 consecutive graph cycles with the player
+attached. Both the driver and player had zero errors throughout. The
+cycles covered 290,816 graph frames, including startup and drain. The
+source supplied 288,000 frames. Six pw-top reports included five running
+samples spanning 3.979 seconds. Neither the ELD nor the jack changed.
+The original default stayed selected, both PCMs closed and power save
+mode returned to 3.
+
+A separate virtual control on the build machine explains the extra
+measurement. A 240 ms pause beginning 5.55 seconds into playback caused
+10 player errors after the last pw-top report. The sink reported zero
+errors and the player exited successfully. The profiler detected the
+late errors. The six-second hardware control supplements the earlier
+ten-minute run. It does not measure analog output.
