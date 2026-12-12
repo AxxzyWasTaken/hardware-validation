@@ -38,10 +38,12 @@ features:
       in 6 s scan, 0 HCI errors'
     state: working
   boot:
-    date: '2026-12-12'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261212-edge-c12122302-e172b15c.log
-    kernel: e172b15ca8b4
-    note: EDGE cut c12122302-e172b15c
+    aura: dev-4b565ff8bf5d
+    date: '2026-12-13'
+    evidence: https://github.com/aurora-silicon/linux/pull/5747#issuecomment-7653682095
+    kernel: 61fa0b7447f61088cae07f3c4ec635e5a007242b
+    note: Stub 27.2. One-shot with matching DTB. SSH in 40 s, all 5943 modules verified.
+      Native M2 Vulkan and Nouveau reload without eGPU. Saved EDGE restored.
     state: working
   cpu-info:
     aura: 1.0.0b19
