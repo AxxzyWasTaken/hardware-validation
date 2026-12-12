@@ -143,13 +143,13 @@ features:
     aura: dev-b93a92cf49ae
     by: RyanTheTide
     date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/282c1598ce64dd2b417ea2be0eaf79acf7e0dc23/evidence/j615/20261212-923daa93-dpaudio-clpc.md#displayport
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/0cfbee0875e9d4af13aa0b381b846cbd2feee55a/evidence/j615/20261212-923daa93-dpaudio-clpc.md#displayport
     issue: https://github.com/aurora-silicon/linux/issues/4301
     kernel: 923daa93ee74
-    note: 27.2. The loaded DCP and SIO drivers match the 923daa93 package. Card 8
-      PCM 0 has a reciprocal display link and TX channel 0x66. Both external EDIDs
-      were empty. The EG02 tunnel previously passed stereo. Direct USB-C and Plugable
-      DP playback on this saved build remain unverified.
+    note: 27.2. Card 8 PCM 0 has the expected DCP and SIO drivers on TX 0x66. With
+      no monitor, its 128-byte ELD read all zero and PipeWire exposed the device with
+      no output sink. EG02 previously passed stereo. Direct USB-C and Plugable DP
+      playback on this saved kernel still need a monitor.
     state: partial
   egpu:
     aura: 1.0.0b19
