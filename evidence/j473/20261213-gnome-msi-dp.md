@@ -96,5 +96,28 @@ Two active stereo links connected the player (91) to the named DP sink
 running samples at 48 kHz. The PCM advanced continuously for 20 measured
 seconds. The DP-2 connector, EDID and ELD product, ALSA card and PipeWire
 sink object matched before and after the check. Both display PCMs closed
-and the default output stayed unchanged. Only the short check measured
-the player's own error count.
+and the default output stayed unchanged.
+
+## Ten minutes with both counters
+
+A new 620-second run on 13 December recorded both counters throughout
+playback on the saved a83e69cc592b kernel with the 27.2 stub and
+Aura dev-b93a92cf49ae. Two active links connected player 95 to MSI sink
+82. Both reported zero errors on all 620 observations. The 619 running
+samples covered **617.995841 seconds** of continuous PCM progress.
+
+| Measurement | Result |
+| --- | --- |
+| Source and sink | S16LE to S24_32, 48 kHz stereo, 2,048-frame graph quantum |
+| ALSA card 9 | Interleaved mmap, S24_LE, 512-frame period, 8,192-frame buffer |
+| Hardware position | 29,663,744 frames at 47,999.909 frames/s |
+| Largest sample gap | 1.002795 seconds |
+| Queued frames | 2,560 to 4,608 |
+| Continuity | One trigger time, zero sampled XRUNs, zero interruptions, player exit 0 |
+
+The DP-2 connector, MPG 325CQRXF name, EDID and ELD format summaries,
+card and sink object matched before and after playback. UCM, timer
+scheduling and stock buffer and clock settings remained in effect.
+The player sent digital silence with fallback, moves and reconnection
+disabled. The default output stayed unchanged, both display PCMs closed
+and the display returned to power save mode 3.
