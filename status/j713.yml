@@ -476,14 +476,14 @@ features:
     state: working
   usb:
     aura: dev-13ecd872706b
-    date: '2026-12-08'
+    date: '2026-12-13'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261208-edge-84734bd0-usb-drswap.log
-    issue: https://github.com/aurora-silicon/linux/issues/4416
+    issue: https://github.com/aurora-silicon/linux/issues/4155
     kernel: 84734bd09c79
     note: 'Released EDGE 84734bd0 (includes #4957): apple,no-data-role-swap active
       on hpm0/hpm1 (1-0a/1-0c), DR_SWAP returns -EOPNOTSUPP in 0.01-0.02 ms, CMD1=00000000,
       LOCK(0000) OK, PMU RTC s2idle PASS, BAD_COUNT=0, TAINTED=4. USB 2 host/gadget
-      work; SuperSpeed device fixture still pending (hands).'
+      work (#4416 closed); SuperSpeed device fixture still pending (hands).'
     state: partial
   usb-pd:
     aura: 1.0.0b19
