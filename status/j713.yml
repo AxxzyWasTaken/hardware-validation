@@ -193,10 +193,10 @@ features:
     state: working
   gpu:
     date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/fedora-aurora/pull/737#issuecomment-7653550811
-    note: fedora-aurora#737 (60f38d9f8e90) F45 packaged VK_LAYER_MESA_device_select
-      live verify PASS (ldd 0 missing, 10005:8132! & 10005:0! filtering, 65536/65536
-      compute, 0 dmesg errs)
+    evidence: https://github.com/aurora-silicon/linux/pull/5719#issuecomment-7655309388
+    note: k-1213c (7.3.0-trb1213c, 14 APPROVED PRs) G16G B0 vkcube x3 + dEQP-VK.synchronization.op.single_queue.binary_semaphore.*
+      1423/1423 (100%) + vk_gemm256 65536/65536 + 1024-pool stress + s2idle (22s)
+      PASS, 0 kerrs
     state: working
   gpu-rt-mesh:
     aura: dev-b93a92cf49ae
