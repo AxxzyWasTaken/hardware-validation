@@ -1,0 +1,51 @@
+EDGE cut c12130702-5f4aa312 on j616s (trial boot): PASS (not promoted: PROMOTE=0) glmark2 23413->23288
+kernel 7.3.0-5f4aa31214b4-49002319352.1-aurora-edge linux 5f4aa31214b4473de2f1383e872f2293d14ab8bf
+aura aura.bin 70a04ab744163791 (#dev-92bd56f8a310)
+uname: kernel=7.3.0-5f4aa31214b4-49002319352.1-aurora-edge
+FEAT stage2=dev-92bd56f8a310
+FEAT trial=m1n1/edgetry.bin
+FEAT mesa=package mesa-vulkan-drivers is not installed
+FEAT enforce=Enforcing
+FEAT failed_units=[]
+FEAT system=running
+FEAT aurora_sep=active/success
+FEAT conn.eDP-1=connected/disabled/3456x2234
+FEAT conn.HDMI-A-1=connected/disabled/3840x2160
+FEAT connectors_connected=2
+FEAT drm_drivers=apple-drm,aurora,
+FEAT dcp_bound=3/3
+FEAT backlight=apple-panel-bl,
+FEAT simpledrm_active=0
+FEAT handoff_errors=0
+FEAT gdm=active
+FEAT gnome_shell_running=yes
+FEAT gnome_shell_cpu=0
+FEAT input_keyboard="Apple MTP keyboard";
+FEAT input_trackpad="Apple MTP keyboard";"Apple MTP multi-touch";"Apple MTP multi-touch Force Click";
+FEAT libinput_internal=Apple MTP keyboard;Apple MTP multi-touch;Apple MTP multi-touch Force Click;Apple SMC power/lid events;
+FEAT wifi_state=connected
+FEAT wifi_driver=brcmfmac
+FEAT wifi_ping=ok
+FEAT bt=1
+FEAT typec_ports=4
+FEAT typec_partners=2
+FEAT usb_devices_nonroot=0
+FEAT tb_domains=1
+FEAT gpu_render_driver=aurora,
+FEAT vulkan_device=Apple M4 Pro (G16S B1)
+FEAT gpu_kernel_errors=0
+FEAT ane_accel=accel0,
+FEAT ane_kernel_errors=0
+FEAT video_nodes=11
+FEAT sound_cards=5
+FEAT sgv2=speakerguardd-v2-seat.path,speakerguardd-v2.service,
+FEAT speakersafetyd=inactive
+FEAT hwmon=15
+FEAT cpus_online=0-13
+FEAT kerr_count=1
+FEAT oops=0
+FEAT dart_faults=0
+glmark2 (3 short off-screen runs): 23288 23229 23381 
+renderer=Apple M4 Pro (G16S B1)
+rtcwake_rc=0 wall=20s success_delta=1 fail_delta=0 last_hw_sleep=
+SLEEP PASS

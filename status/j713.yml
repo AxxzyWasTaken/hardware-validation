@@ -51,9 +51,9 @@ features:
     state: working
   boot:
     date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261213-edge-c12130303-51ff4573.log
-    kernel: 51ff45735c5e
-    note: EDGE cut c12130303-51ff4573
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261213-edge-c12130702-5f4aa312.log
+    kernel: 5f4aa31214b4
+    note: EDGE cut c12130702-5f4aa312
     state: working
   cam-privacy-led:
     by: RyanTheTide
@@ -132,9 +132,9 @@ features:
     state: working
   display:
     date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261213-edge-c12130303-51ff4573.log
-    kernel: 51ff45735c5e
-    note: EDGE cut c12130303-51ff4573
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261213-edge-c12130702-5f4aa312.log
+    kernel: 5f4aa31214b4
+    note: EDGE cut c12130702-5f4aa312
     state: working
   display-audio:
     aura: 1.0.0b19
@@ -176,12 +176,10 @@ features:
       including 1 iCCl. Separate ISP check against 26B123 matched 10/10.
     state: working
   gpu:
-    aura: dev-b93a92cf49ae
     date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/mesa/pull/2565#issuecomment-7660655235
-    kernel: 7.3.0-3ab95c81a636-48483219110.1-aurora-edge
-    note: 'Exact-head mesa#2565 (69cdedd355f4 vs d5a2dec4a6ca) G16G B0 Borealis CTS
-      A/B: 165/168 Pass (3 NotSupported), 0 diffs/dmesg.'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261213-edge-c12130702-5f4aa312.log
+    kernel: 5f4aa31214b4
+    note: EDGE cut c12130702-5f4aa312
     state: working
   gpu-rt-mesh:
     aura: dev-b93a92cf49ae
@@ -343,9 +341,9 @@ features:
     state: working
   s2idle:
     date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261213-edge-c12130303-51ff4573.log
-    kernel: 51ff45735c5e
-    note: EDGE cut c12130303-51ff4573
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261213-edge-c12130702-5f4aa312.log
+    kernel: 5f4aa31214b4
+    note: EDGE cut c12130702-5f4aa312
     state: working
   scaler:
     aura: dev-b93a92cf49ae
@@ -503,9 +501,9 @@ features:
     state: working
   wifi:
     date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261213-edge-c12130303-51ff4573.log
-    kernel: 51ff45735c5e
-    note: EDGE cut c12130303-51ff4573
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261213-edge-c12130702-5f4aa312.log
+    kernel: 5f4aa31214b4
+    note: EDGE cut c12130702-5f4aa312
     state: working
   wifi-6ghz:
     aura: 1.0.0b19
