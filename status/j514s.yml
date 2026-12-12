@@ -1,5 +1,15 @@
 # Status for j514s. Edit with tools/hv set; history: git log -p status/j514s.yml
 features:
+  ane:
+    aura: 1.0.0b20-gfaaeed17
+    by: sithglan
+    date: '2026-12-12'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j514s/20261212-linux5679-28dcab32-dmesg-and-manual.log
+    kernel: 28dcab32468e
+    note: '27.2 stub: ane_t6021 308000000.ane initialized ane 3.2.0 on minor 0 (ABI
+      3, H15 T6030 27.2 preload accepted) and parked cleanly on idle; live ANE inference
+      workload not run yet.'
+    state: partial
   battery:
     aura: 1.0.0b19-gb226aae1
     by: sithglan
@@ -11,14 +21,15 @@ features:
       charge-limit enforcement not exercised (captured on battery).
     state: partial
   bluetooth:
-    aura: 1.0.0b19-gb226aae1
+    aura: 1.0.0b20-gfaaeed17
     by: sithglan
-    date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j514s/20261206-debian-7.3.0-9-with-sleep.log
-    kernel: f5f6446c0265
-    note: hci0 (hci_bcm4377, v12, mfr 15) initialized and configured via btmgmt (SSP,
-      BR/EDR, LE, secure-conn); scanning and pairing not tested.
-    state: partial
+    date: '2026-12-12'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j514s/20261212-linux5679-28dcab32-dmesg-and-manual.log
+    kernel: 28dcab32468e
+    note: '27.2 stub: hci_bcm4377 (0000:01:00.1, MGMT 1.23, RFCOMM/BNEP); paired two
+      Android phones and connected Pixel 10 cleanly with AVRCP input registered in
+      dmesg. Tested by Daniel Huhardeaux.'
+    state: working
   boot:
     aura: 1.0.0b19-gb226aae1
     by: sithglan
@@ -29,16 +40,25 @@ features:
       with user4k=on): boots cleanly to GNOME Wayland desktop, 11/11 CPUs online,
       0 failed systemd units, 0 oops/panics/DART faults.'
     state: working
-  camera:
-    aura: 1.0.0b19-gb226aae1
+  cam-privacy-led:
+    aura: 1.0.0b20-gfaaeed17
     by: sithglan
-    date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j514s/20261206-debian-7.3.0-9-with-sleep.log
-    kernel: f5f6446c0265
-    note: /dev/video0 (apple-isp, sensor 0x558, 6 configs, setfile apple/isp_1921_01XX.dat,
-      per-module LSC 15x15) probed cleanly and exposed in PipeWire via aurora-camera-denoise
-      (FaceTime HD Camera); live frame capture not run yet.
-    state: partial
+    date: '2026-12-12'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j514s/20261212-linux5679-28dcab32-dmesg-and-manual.log
+    kernel: 28dcab32468e
+    note: '27.2 stub: green camera privacy indicator LED confirmed working during
+      live camera video test by Daniel Huhardeaux.'
+    state: working
+  camera:
+    aura: 1.0.0b20-gfaaeed17
+    by: sithglan
+    date: '2026-12-12'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j514s/20261212-linux5679-28dcab32-dmesg-and-manual.log
+    kernel: 28dcab32468e
+    note: '27.2 stub: apple-isp 2c8000000.isp (sensor 0x558, 6 configs, setfile apple/isp_1921_01XX.dat)
+      probed cleanly; live camera video test confirmed working alongside green privacy
+      LED by Daniel Huhardeaux.'
+    state: working
   cpu-info:
     aura: 1.0.0b19-gb226aae1
     by: sithglan
@@ -117,14 +137,15 @@ features:
       vulkaninfo and GL/Vulkan benchmarks not run yet.
     state: partial
   headphones:
-    aura: 1.0.0b19-gb226aae1
+    aura: 1.0.0b20-gfaaeed17
     by: sithglan
-    date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j514s/20261206-debian-7.3.0-9-with-sleep.log
-    kernel: f5f6446c0265
-    note: cs42l84 1-004b rev 36 probed and MacBook Pro J514 Headphone Jack input device
-      present; no headset plugged or tested.
-    state: partial
+    date: '2026-12-12'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j514s/20261212-linux5679-28dcab32-dmesg-and-manual.log
+    kernel: 28dcab32468e
+    note: '27.2 stub: cs42l84 1-004b rev 36 and MacBook Pro J514 Headphone Jack input
+      active; wired headphone jack audio switching confirmed working on plug-in by
+      Daniel Huhardeaux.'
+    state: working
   input:
     aura: 1.0.0b19-gb226aae1
     by: sithglan
@@ -145,25 +166,36 @@ features:
       nodes probed; encode/decode jobs not run yet.
     state: partial
   kbd-backlight:
-    aura: 1.0.0b19-gb226aae1
+    aura: 1.0.0b20-gfaaeed17
     by: sithglan
-    date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j514s/20261206-debian-7.3.0-9-with-sleep.log
-    kernel: f5f6446c0265
-    note: white:kbd_backlight (85/255) present and aurora-kbd-light installed; sysfs
-      write round-trip and visual check not logged yet.
+    date: '2026-12-12'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j514s/20261212-linux5679-28dcab32-dmesg-and-manual.log
+    kernel: 28dcab32468e
+    note: '27.2 stub: keyboard backlight visibly lights up when adjusted; tester noted
+      brightness returning to full automatically after an unidentified event (likely
+      aurora-kbd-light driven by VD6286 ALS, follow-up pending).'
     state: partial
   mics:
-    aura: 1.0.0b19-gb226aae1
+    aura: 1.0.0b20-gfaaeed17
     by: sithglan
-    date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j514s/20261205-speaker-upgrade.log
-    kernel: f5f6446c0265
-    note: 'AppleJ514HPAI (hpai/lpai) probed, aurora-speaker-upgrade provisioned 3-mic
-      blob cd93c0126db3 (verify mic: pass: 3 microphones at 48000 Hz, blob version
-      2, plugin health 0), sgv2.mic.j514 active as default PipeWire source; live recording
-      not exercised yet.'
+    date: '2026-12-12'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j514s/20261212-linux5679-28dcab32-dmesg-and-manual.log
+    kernel: 28dcab32468e
+    note: '27.2 stub: AOP ready (AppleJ514Mic hpai/lpai registered as card0 with no
+      kernel errors), but desktop capture showed a flat meter on Built-in Audio Multichannel
+      because 28dcab32468e carries linux#5132 (AppleJ514Mic) while installed Debian
+      packages (alsa-ucm-conf-aurora 10.aurora2-6, aurora-audio 4.1.aurora2-8, speakerguardd-v2
+      1.0.0~alpha.2-7) still match AppleJ514HPAI; re-test pending aligned userland.'
     state: partial
+  nfc:
+    aura: 1.0.0b20-gfaaeed17
+    by: sithglan
+    date: '2026-12-12'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j514s/20261212-linux5679-28dcab32-dmesg-and-manual.log
+    kernel: 28dcab32468e
+    note: '27.2 stub: apple-stockholm 3-09 bound on SPMI (NCI 1.0 controller, manufacturer
+      0x04, firmware 41010160, 0 RF interfaces, parked off cleanly).'
+    state: working
   notch:
     aura: 1.0.0b19-gb226aae1
     by: sithglan
@@ -250,12 +282,15 @@ features:
       job not run yet.
     state: partial
   sdcard:
-    aura: 1.0.0b19-gb226aae1
+    aura: 1.0.0b20-gfaaeed17
     by: sithglan
-    date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j514s/20261206-debian-7.3.0-9-with-sleep.log
-    kernel: f5f6446c0265
-    note: mmc0 SDXC PCIe host (0000:02:00.0) probed cleanly; no SD card inserted/tested.
+    date: '2026-12-12'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j514s/20261212-linux5679-28dcab32-dmesg-and-manual.log
+    kernel: 28dcab32468e
+    note: '27.2 stub: GL9755 (0000:02:00.0, 17a0:9755) mounted and read 14.8 GiB SDR104
+      SDHC card (ext4), but initial insert failed across two boots until re-inserted
+      after dmesg logged tuning failed at 205 MHz SSC (running SDR104 at 200 MHz without
+      SSC); subsequent re-insert in the same boot worked on the first try.'
     state: partial
   sensors-aop:
     aura: 1.0.0b19-gb226aae1
@@ -307,23 +342,37 @@ features:
       both 1.0.0b19-gb226aae1.
     state: working
   touchid-internal:
-    aura: 1.0.0b19-gb226aae1
+    aura: 1.0.0b20-gfaaeed17
     by: sithglan
-    date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j514s/20261206-debian-7.3.0-9-with-sleep.log
-    kernel: f5f6446c0265
-    note: apple-mesa spi1.0 Touch ID sensor bound (8 MHz), armed by first password
-      since boot, fprintd D-Bus manager active; fingerprint enrollment (fprintd-enroll)
-      and unlock/sudo not tested yet.
+    date: '2026-12-12'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j514s/20261212-linux5679-28dcab32-dmesg-and-manual.log
+    kernel: 28dcab32468e
+    note: '27.2 stub (linux#5679 merged as 4df9896f11b9): DT spi@289108000/spi@289110000
+      use 24 MHz clock-ref (phandle 0x15000000), apple-mesa spi1.0 bound at 8 MHz;
+      fprintd-enroll completed and fprintd-verify matched (#5679), 3 identities survived
+      reboot and enclave verified match with unlock policy satisfied. Tested by Daniel
+      Huhardeaux.'
+    state: working
+  usb:
+    aura: 1.0.0b20-gfaaeed17
+    by: sithglan
+    date: '2026-12-12'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j514s/20261212-linux5679-28dcab32-dmesg-and-manual.log
+    kernel: 28dcab32468e
+    note: '27.2 stub: USB-C hotplug verified on two ports (702280000.usb full-speed
+      USB audio/HID headset Plantronics C310; f02280000.usb high-speed Kingston DT
+      101 G2 flash drive via adapter, ISO 9660 mounted/read while charging) with clean
+      xHCI tear-down; USB 3 SuperSpeed and USB4/Thunderbolt data not tested yet.'
     state: partial
   usb-pd:
-    aura: 1.0.0b19-gb226aae1
+    aura: 1.0.0b20-gfaaeed17
     by: sithglan
-    date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j514s/20261206-debian-7.3.0-9-with-sleep.log
-    kernel: f5f6446c0265
-    note: 4x tps6598x Type-C/MagSafe ports (port0..3) and tps6598x-source-psy-* supplies
-      probed; live sink/source PD charging negotiation not exercised.
+    date: '2026-12-12'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j514s/20261212-linux5679-28dcab32-dmesg-and-manual.log
+    kernel: 28dcab32468e
+    note: '27.2 stub: sn201202x USB-PD controllers bound (1-0a, 1-0c, 2-08); live
+      USB-C charging confirmed working simultaneously with bus-powered USB-A flash
+      drive via adapter; all-port and fast-charge wattage sweep not logged yet.'
     state: partial
   video:
     aura: 1.0.0b19-gb226aae1

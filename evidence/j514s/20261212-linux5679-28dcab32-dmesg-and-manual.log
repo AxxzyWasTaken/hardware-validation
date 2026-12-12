@@ -1,0 +1,183 @@
+# J514s (MacBook Pro 14-inch M3 Pro, T6030) Linux #5679 dmesg, DT & manual hardware checks
+# Kernel: linux-image-7.3.0-10.1-aurora-pr5679_7.3.0-10.1+pr5679-1_arm64.deb
+#         (aurora-silicon/linux 28dcab32468eac806fb73d56ca1cd27c76691536, merged as 4df9896f11b9)
+#         SHA-256: 6e4494afe1ddb89f7c45c4b85b770125a391c6c6929b2aec40e7953c892d28e4
+# Aura:   1.0.0b20-gfaaeed17 / U-Boot 2026.07 07/01/2026
+# Stub:   27.2 (26B123), Debian Aurora default cmdline (user4k=on)
+# Tester: Daniel Huhardeaux (2026-12-12); prior enroll/verify run in linux#5679#issuecomment-7630898778
+# Redacted: hostname, username, filesystem UUIDs, build host, USB serials, Bluetooth device name,
+#           Touch ID identity UUID, ALS sensor serial; firmware/DVFS internal lines omitted.
+
+========================================================================
+== 1. Kernel, cmdline, DMI, and T6030 SPI clock-ref DT verification
+========================================================================
+Linux <host> 7.3.0-10.1-aurora-pr5679 #1 SMP PREEMPT_DYNAMIC Fri Dec 11 17:54:21 CET 2026 aarch64 GNU/Linux
+BOOT_IMAGE=/vmlinuz-7.3.0-10.1-aurora-pr5679 root=UUID=<uuid> ro rootflags=subvol=root plymouth.ignore-serial-consoles user4k=on quiet loglevel=3 rd.udev.log_level=3 systemd.show_status=auto console=tty0 splash
+Apple MacBook Pro (14-inch, M3 Pro, Nov 2023)
+/proc/device-tree/clock-ref/phandle:  15000000
+/proc/device-tree/soc/spi@289108000/clocks:  15000000
+/proc/device-tree/soc/spi@289110000/clocks:  15000000
+
+[    0.000000] Machine model: Apple MacBook Pro (14-inch, M3 Pro, Nov 2023)
+[    0.002265] SMP: Total of 11 processors activated.
+[    0.007369] DMI: Apple Inc. MacBook Pro (14-inch, M3 Pro)/J514s, BIOS aura 1.0.0b20-gfaaeed17 / U-Boot 2026.07 07/01/2026
+
+========================================================================
+== 2. Touch ID (touchid-internal) — post-reboot restore & live match
+========================================================================
+found 1 devices
+Device at /net/reactivated/Fprint/Device/0
+Using device /net/reactivated/Fprint/Device/0
+Fingerprints for user <user> on Apple secure enclave fingerprint sensor (press):
+ - #0: right-thumb
+ - #1: right-index-finger
+
+[   17.640534] apple_sep 29e400000.sep: SEP platform profile: T6030
+[   17.646741] apple_sep 29e400000.sep: xART: APFS-resolved .gl extent (base 0x4d4000); 170 slots, 11 live records, max revision 826, 0 malformed, 0 duplicate, 0 repaired; writes ENABLED
+[   20.760789] apple_sep 29e400000.sep: ready in 3113 ms: 12 endpoints (cntl sbio scrd sse hdcp xars sks xarm hibe pnon skdl stac), key store open
+[   21.214848] apple_sep 29e400000.sep: hwrng: registered after ready-phase survey (attempt 1)
+[   21.777050] apple-mesa spi1.0: sep sensor: CS timing 20 ns programmed in hardware
+[   21.777082] apple-mesa spi1.0: sep sensor: bound, 8000000 Hz, mode 1 (CPOL=0 CPHA=1)
+[   21.851536] apple_sep 29e400000.sep: sbio: user 1000 now has 3 enrolled identities in the enclave
+[   21.949337] apple_sep 29e400000.sep: Touch ID: restored 3 enrolled identity/identities; enrolment survived reboot
+[   21.949759] apple_sep 29e400000.sep: Touch ID: unlock preflight gate passed for user 1000
+[   22.029798] apple_sep 29e400000.sep: Touch ID: waits for the first password since this boot (as macOS after a restart); every verify is refused until then
+[   48.659041] apple_sep 29e400000.sep: Touch ID: armed by the first password since this boot
+[   48.663553] apple_sep 29e400000.sep: sbio: lockout record loaded after the first password: Restored
+[  842.220322] apple-mesa spi1.0: sep sensor: data-ready IRQ 258 configured for interrupt capture
+[  842.220326] apple_sep 29e400000.sep: sensor: data-ready interrupt configured
+[  842.220654] apple_sep 29e400000.sep: verify: match operation opened (OPERATION_DEVICE_LIST, 1 device(s))
+[  844.032351] apple_sep 29e400000.sep: verify: enclave matched identity <identity-uuid> (host index present)
+[  844.032956] apple_sep 29e400000.sep: scrd: unlock policy after the match: satisfied true, generation 2
+[  844.224514] apple_sep 29e400000.sep: verify: lockout record saved after the result (SAVE_LOCKOUT)
+[  844.224910] apple_sep 29e400000.sep: sbio: background result (after a match result): TemplatesUpdated
+[  844.608570] apple_sep 29e400000.sep: sbio: template update persisted (user, then master)
+[  844.616488] apple_sep 29e400000.sep: verify: post-result steps done 583 ms after the touch was finished
+
+Note on 3-slot limit during subsequent enroll attempt (journal excerpt):
+  apple_sep 29e400000.sep: sbio: identity count 3 before CLEAR_STATE for sensor re-registration
+  apple_sep 29e400000.sep: enrol: prerequisites failed before enclave capture: ENOSPC
+  fprintd[18183]: Device reported an error during enroll: SEP fingerprint slots or host store are full; no enrolment was started
+(Enclave holds 3 live identities while user account lists 2; 3rd slot expected from earlier root enrollment.)
+
+========================================================================
+== 3. Camera + privacy LED (camera, cam-privacy-led)
+========================================================================
+[   15.958445] apple-isp 2c8000000.isp: apple,firmware-compat 27.2.0 uses the 26.6.2 layout
+[   16.896933] apple-isp 2c8000000.isp: ch 0: sensor 0x558, 6 configs, platform 0x10, setfile apple/isp_1921_01XX.dat
+[   16.897140] apple-isp 2c8000000.isp: ch 0: per-module LSC 15x15 (8-bit)
+
+Manual test: Camera video test + green privacy LED -> OK.
+
+========================================================================
+== 4. Audio: Headphone jack (headphones) & Built-in microphones (mics)
+========================================================================
+[    0.634420] apple_aop 374c00000.aop: RTKit: syslog message: riggerSPUService.cpp:76: aop-voicetrigger: found aop-audprov service
+[    0.635631] apple_aop 374c00000.aop: RTKit: syslog message: SPU_init.cpp:548: ===( AOP IS READY )===
+[    0.667446] aop_voicetrigger aop_voicetrigger.7.auto: engine state 0x72656479
+[    0.927146] apple-admac 28b200000.dma-controller: Audio DMA Controller
+[    0.968525] apple-admac 374980000.dma-controller: Audio DMA Controller
+[   15.849745] cs42l84 1-004b: Cirrus Logic CS42L84, Revision: 36
+[   16.208427] input: MacBook Pro J514 Headphone Jack as /devices/platform/sound/sound/card1/input9
+[   38.560502] snd-soc-macaudio sound: Speaker protection interface: Speaker Protection (lease); Speaker Volume Unlock refused
+
+Manual test:
+- Wired headphone jack (audio switches cleanly when plugged in) -> OK.
+- Built-in microphone -> flat level meter in GNOME Sound settings. Follow-up diagnostics:
+
+  arecord -l:
+    card 0: AppleJ514Mic [MacBook Pro Microphones], device 0: hpai [HQAI (High Quality Array Interface)]
+    card 0: AppleJ514Mic [MacBook Pro Microphones], device 1: lpai [LPMic (Low-Power Microphone)]
+    card 1: AppleJ514 [MacBook Pro J514], device 0: Primary (*) []
+    card 1: AppleJ514 [MacBook Pro J514], device 2: Speaker Sense (*) []
+
+  wpctl status (Audio Sources / Filters):
+    Sources: * 164. Built-in Audio Multichannel [vol: 1.00]
+    Filters: sgv2.protect.j514 / sgv2.voicing.j514 present; no sgv2.mic.j514 source bound
+
+  dpkg -l alsa-ucm-conf-aurora aurora-audio:
+    alsa-ucm-conf-aurora  10.aurora2-6
+    aurora-audio          4.1.aurora2-8
+
+  Root cause: 28dcab32468e carries linux#5132 (standard ALSA card ID AppleJ514Mic), whereas the
+  installed Debian Aurora packages (alsa-ucm-conf-aurora 10.aurora2-6, aurora-audio 4.1.aurora2-8,
+  speakerguardd-v2 1.0.0~alpha.2-7) still match the older AppleJ514HPAI card ID. Not a J514s
+  hardware/kernel failure; re-test pending aligned userland.
+
+========================================================================
+== 5. Bluetooth (bluetooth)
+========================================================================
+[   16.053057] Bluetooth: Core ver 2.22
+[   16.295991] hci_bcm4377 0000:01:00.1: enabling device (0000 -> 0002)
+[   17.237914] Bluetooth: hci0: HCI LE Coded PHY feature bit is set, but its usage is not supported.
+[   26.055804] Bluetooth: BNEP (Ethernet Emulation) ver 1.3
+[   26.057020] Bluetooth: MGMT ver 1.23
+[   38.954422] Bluetooth: RFCOMM TTY layer initialized
+[ 1150.261872] input: <bt-device> (AVRCP) as /devices/virtual/input/input11
+
+Manual test:
+- Paired & connected Pixel 10 (AVRCP input device registered in dmesg) -> OK.
+- Paired Redmi Note 9T (no active profile connected).
+
+========================================================================
+== 6. SDXC card reader (sdcard)
+========================================================================
+[    1.417465] sdhci-pci 0000:02:00.0: SDHCI controller found [17a0:9755] (rev 1)
+[    1.476862] mmc0: SDHCI controller on PCI [0000:02:00.0] using ADMA 64-bit
+[ 1390.306117] mmc0: new UHS-I speed SDR104 SDHC card at address aaaa
+[ 1390.325143] mmcblk0: mmc0:aaaa SL16G 14.8 GiB
+[ 1390.330951]  mmcblk0: p1 p2
+[ 1397.995736] EXT4-fs (mmcblk0p2): mounted filesystem <uuid> r/w with ordered data mode. Quota mode: none.
+[ 1416.518506] EXT4-fs (mmcblk0p2): unmounting filesystem <uuid>.
+[ 1429.114823] mmc0: tuning failed at 205 MHz SSC, running SDR104 at 200 MHz without SSC
+[ 1429.166480] mmc0: card aaaa removed
+
+Manual test: SDXC card reader mounts & reads -> OK, but initial insert failed across two boots
+until re-inserted after the 205 MHz SSC -> 200 MHz fallback triggered; subsequent re-insert in the
+same boot worked on the first try.
+
+========================================================================
+== 7. USB-C data & power delivery (usb, usb-pd)
+========================================================================
+[    1.023921] sn201202x 2-08: USB4/Thunderbolt router bound, reapplying the cable state
+[    1.023933] sn201202x 1-0a: USB4/Thunderbolt router bound, reapplying the cable state
+[    1.023940] sn201202x 1-0c: USB4/Thunderbolt router bound, reapplying the cable state
+[  856.946102] xhci-hcd xhci-hcd.9.auto: irq 259, io mem 0x702280000
+[  857.788324] usb 1-1: New USB device found, idVendor=047f, idProduct=c022, bcdDevice= 1.28
+[  858.020113] usb 1-1: Product: Plantronics C310
+[  858.020116] usb 1-1: Manufacturer: Plantronics
+[  859.436862] usbcore: registered new interface driver snd-usb-audio
+[  859.504908] plantronics 0003:047F:C022.0005: input,hiddev96,hidraw4: USB HID v1.11 Device [Plantronics Plantronics C310] on usb-xhci-hcd.9.auto-1/input3
+[  887.109364] usb 1-1: USB disconnect, device number 2
+[  887.631189] xhci-hcd xhci-hcd.9.auto: USB bus 1 deregistered
+[ 1587.356977] xhci-hcd xhci-hcd.9.auto: irq 260, io mem 0xf02280000
+[ 1587.721438] usb 1-1: New USB device found, idVendor=0951, idProduct=1642, bcdDevice= 1.00
+[ 1587.724843] usb 1-1: Product: DT 101 G2
+[ 1587.724846] usb 1-1: Manufacturer: Kingston
+[ 1588.790076] scsi 0:0:0:0: Direct-Access     Kingston DT 101 G2        1.00 PQ: 0 ANSI: 4
+[ 1588.791339] sd 0:0:0:0: [sda] 30233588 512-byte logical blocks: (15.5 GB/14.4 GiB)
+[ 1589.134658] ISO 9660 Extensions: Microsoft Joliet Level 3
+[ 1589.139919] ISO 9660 Extensions: RRIP_1991A
+[ 1653.167552] usb 1-1: USB disconnect, device number 2
+[ 1653.688848] xhci-hcd xhci-hcd.9.auto: USB bus 1 deregistered
+
+Manual test: USB-C charging OK; USB-A flash drive via adapter connected & read simultaneously -> OK.
+
+========================================================================
+== 8. Keyboard backlight (kbd-backlight)
+========================================================================
+[    0.597754] apple_aop 374c00000.aop: RTKit: syslog message: ALSVD6286.cpp:142: [ALS1] VD6286 -- Found device with ID: 0x1c, chipID=0xc5807ac, cfsn=<redacted>
+
+Manual test: Keyboard backlight visibly lights up when adjusted -> OK, but returned to full
+brightness after an unidentified event (likely aurora-kbd-light driven by VD6286 ALS; tester
+disabled aurora-kbd-light.service).
+
+========================================================================
+== 9. NFC (nfc) & Neural Engine (ane) probe
+========================================================================
+[   16.036825] apple-stockholm 3-09: NCI 1.0 controller, manufacturer 0x04, firmware 41010160, 0 RF interfaces; parked off
+[   15.909078] ane_t6021 308000000.ane: H16 preload identity H15 T6030 27.2 26B123 (iBoot-filled ranges zeroed) accepted
+[   15.931586] [drm] Initialized ane 3.2.0 for 308000000.ane on minor 0
+[   15.932098] ane_t6021 308000000.ane: [drm] H15 accel node ready (ABI 3, programs switch within one firmware boot)
+[   18.373664] ane_t6021 308000000.ane: H16 ANE: powered down
+[   18.373670] ane_t6021 308000000.ane: H16 ANE: idle: parked until the next request
