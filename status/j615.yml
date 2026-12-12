@@ -183,11 +183,11 @@ features:
     aura: dev-b93a92cf49ae
     by: RyanTheTide
     date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261213-mesa-guard-replay.md
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261213-mesa-guard-controls.md
     kernel: 923daa93ee74
-    note: 'G15G Borealis #1536 original and generated guards matched 32768 outputs
-      and 32768 untouched words per case. Both drivers kept the compute preamble.
-      Prior GPU results linked.'
+    note: 'G15G Borealis #1536 confirmed the prior guard programs in 6/6 cases. Another
+      10 compiler controls matched the simulator. Functional replay and commands linked.
+      No timing on this boot.'
     state: working
   gpu-rt-mesh:
     aura: dev-d25b81542a13
