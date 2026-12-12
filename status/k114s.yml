@@ -206,11 +206,11 @@ features:
   gpu:
     aura: dev-b93a92cf49ae
     date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/mesa/pull/2556#issuecomment-7659064160
+    evidence: https://github.com/aurora-silicon/mesa/pull/2559#issuecomment-7659515161
     kernel: 7.3.0-487fee35a842-48919956020.1-aurora-edge
-    note: mesa#2556 (cc0b9170ec70, 224/364 cmat Pass) + mesa#2555 (81/81 Pass) + mesa#2205
-      (245/489 Pass) + mesa#2412 (146/146 Pass) + mesa#2399 (197/395 Pass) + mesa#2154
-      (557/557 Pass) Borealis Vulkan CTS A/B on G17S B1, 0 diffs/GPU faults.
+    note: mesa#2559 (8994b45cf2bd, 34/38 dynamic_state Pass) + mesa#2556 (224/364
+      cmat Pass) + mesa#2555 (81/81 Pass) + aurora-lily#165 (41/41 Pass) Borealis
+      Vulkan A/B on G17S B1, 0 diffs/GPU faults.
     state: working
   gpu-neural:
     aura: 1.0.0b19
