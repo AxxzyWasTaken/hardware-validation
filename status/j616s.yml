@@ -189,13 +189,11 @@ features:
     state: working
   gpu:
     aura: dev-b93a92cf49ae
-    by: RyanTheTide
     date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261213-mesa1427-ordered.md
+    evidence: https://github.com/aurora-silicon/mesa/pull/2446#issuecomment-7661480749
     kernel: 876e1144deec
-    note: Saved Linux, 27.2 stub. M4 Pro installed Mesa 07d1abe6e6, eight queues.
-      Ordered same-image test 900/900. Both clients passed the two shared strict cases
-      and separate compatibility check. No GPU errors.
+    note: 'Exact-head mesa#2446 (0cd71950f493 vs 09ae90972920) G16S B1 layered/MSAA
+      CTS A/B: 26/28 Pass (2 NotSupported), 0 diffs/dmesg.'
     state: working
   gpu-rt-mesh:
     aura: dev-b93a92cf49ae
