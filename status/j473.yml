@@ -94,13 +94,13 @@ features:
   display-audio:
     aura: dev-b93a92cf49ae
     date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/976031c8390f3597e15cf3c43d54525f5368a65b/evidence/j473/20261213-gnome-msi-dp.md
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/6a528e4298b1a6e3c461c02a322dc481921e0744/evidence/j473/20261213-gnome-msi-dp.md
     kernel: a83e69cc592b
     note: 27.2. GNOME selected MPG 325CQRXF by name on USB-C DP and restored preferences.
-      On a83e69cc592b the sink ran 617.975 continuous seconds with ERR 0 and no sampled
-      XRUNs. A separate 22 s check saw zero errors on both the linked player and sink.
-      Earlier a384e81f tests verified DP and HDMI switching and 618 clean seconds
-      on each output. Digital silence only.
+      On a83e69cc592b the player and sink both had zero ERR over 620 paired samples,
+      617.996 continuous stereo seconds and no sampled XRUNs. Earlier a384e81f tests
+      verified DP and HDMI switching and 618 clean seconds on each output. Digital
+      silence only.
     state: working
   egpu:
     aura: 1.0.0b19
