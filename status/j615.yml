@@ -180,10 +180,14 @@ features:
       missing from this existing installation.
     state: working
   gpu:
-    date: '2026-12-12'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261212-edge-c12122302-e172b15c.log
-    kernel: e172b15ca8b4
-    note: EDGE cut c12122302-e172b15c
+    aura: dev-b93a92cf49ae
+    by: RyanTheTide
+    date: '2026-12-13'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261213-mesa-layer-objects.md
+    kernel: 923daa93ee74
+    note: 'Borealis #2516 at 4208f342715b, 5/5 independent draws and 6/6 multiview.
+      124 flat words plus default Layer zero. Saved boot unchanged. Prior GPU results
+      linked.'
     state: working
   gpu-rt-mesh:
     aura: dev-d25b81542a13
