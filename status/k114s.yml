@@ -215,10 +215,10 @@ features:
     state: working
   gpu:
     date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/mesa/pull/2211#issuecomment-7653007310
-    note: mesa#2211 (9eab7ecfd299 vs 4a60de0bb165 F44) G17S B1 negative-gate A/B PASS
-      (sparse2/4=0, format_props 1186+1186+1110 100%, block_shapes 428/1498 0 fail,
-      0 dmesg errs)
+    evidence: https://github.com/aurora-silicon/mesa/pull/2520#issuecomment-7654400934
+    note: mesa#2520 (3d17eb2ef32c vs 8cf04cb2367f F44) M5 Pro G17S B1 CMAT64_UNGUARDED
+      (_gemm_cmat64_ug) M=N=K=256 guarded FP32 GEMM A/B PASS (0/65536 CPU oracle mismatches,
+      0 new GPU dmesg errs)
     state: working
   gpu-neural:
     aura: 1.0.0b19
