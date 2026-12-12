@@ -1,14 +1,15 @@
 # Status for j616s. Edit with tools/hv set; history: git log -p status/j616s.yml
 features:
   ane:
-    by: M4-272
-    date: '2026-12-10'
-    evidence: evidence/j616s/20261210-m4-272-ane-gpu-27-2-rules.log
-    kernel: 696ced27
-    note: '27.2 stub: computed H16 preload rule accepted (linux#5267, merged 0e606ae1);
-      add128 x1000 PASS. Linux #5486 at b814fc37cf3c in the one-shot gxb1210c batch:
-      12 reopens and six captures passed before and after s2idle, with zero H16 command
-      failures. The peer network was initialized twice. https://github.com/aurora-silicon/linux/pull/5486#issuecomment-7592047226'
+    aura: dev-b93a92cf49ae
+    by: MAC-J616S
+    date: '2026-12-13'
+    evidence: https://github.com/aurora-silicon/linux/pull/5744#issuecomment-7652209273
+    kernel: 3ed37ed1c4cd
+    note: '27.2 stub: H16 preload + park/unpark + DART resume settle + PMGR rollback
+      + coalesced parked postclose (linux#5744, merged 3ed37ed1c4cd): 4-FD 0.2-0.3
+      ms & 32-FD + concurrent Borealis Vulkan 0.8-1.5 ms (0 replays), 4-FD unpark-exec
+      bit-exact PASS, s2idle + post-wake ANE PASS, ZERO_ERRORS.'
     state: working
   av1:
     aura: dev-b93a92cf49ae
@@ -522,14 +523,14 @@ features:
       in ~9.4 s, clean boot (0 WARN/BUG). Monitor audio level not shown.'
     state: working
   tb5:
-    by: FLEET-NOHANDS
-    date: '2026-12-07'
+    by: MAC-J616S
+    date: '2026-12-13'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261128-egpu-summary.txt
-    issue: https://github.com/aurora-silicon/linux/issues/4479
     kernel: 844781f1
     note: 'Intel TBT5 EG02 negotiated USB4 Gen4 80 Gb/s symmetric (1-1 rx=40.0 Gb/s
-      x2, Gen4 training complete, plug2-boot.txt); 120 Gb/s Bandwidth Boost not shown
-      (same basis as k114s, #4479).'
+      x2, Gen4 training complete); T6040 apple_cio_t6040_hw already enables asymmetric
+      120/40 Gb/s (unlike T6050 #4479), awaiting physical >45 Gb/s DP-over-TB5 peer
+      test to prove Bandwidth Boost.'
     state: partial
   touchid-external:
     aura: 1.0.0b19
