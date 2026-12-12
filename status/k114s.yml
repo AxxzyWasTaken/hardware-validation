@@ -336,12 +336,12 @@ features:
     note: 'Saved EDGE 487fee35: apple::kbd_backlight sysfs online (max=255).'
     state: working
   magsafe:
-    aura: 1.0.0b19
-    by: RyanTheTide
-    date: '2026-12-06'
+    aura: dev-b93a92cf49ae
+    date: '2026-12-13'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261206-magsafe.log
-    kernel: f5f6446c0265
-    note: MagSafe 3 PD contract on tipd 1-08, AC online (battery full)
+    kernel: 7.3.0-487fee35a842-48919956020.1-aurora-edge
+    note: MagSafe 3 PD contract on tps6598x-1-08 (port0 sink, usb_power_delivery),
+      macsmc-ac online=1, battery Full 100%.
     state: working
   mic-lid-disconnect:
     aura: 20261210-main-10f2289c
@@ -410,23 +410,19 @@ features:
       PASS on saved EDGE f5f6446c0265
     state: working
   perf-pmu:
-    aura: 1.0.0b19
-    by: RyanTheTide
-    date: '2026-12-08'
+    aura: dev-b93a92cf49ae
+    date: '2026-12-13'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261207-hw-validate-night.log
-    kernel: f5f6446c0265
-    note: 'apple_t6050_pmu: cycles and instructions count on all 3 clusters (cpu0,
-      cpu6, cpu12)'
+    kernel: 7.3.0-487fee35a842-48919956020.1-aurora-edge
+    note: apple_t6050_pmu registered under /sys/bus/event_source/devices/ on saved
+      2026-12-13 EDGE.
     state: working
   power-profiles:
-    aura: 1.0.0b19
-    by: RyanTheTide
-    date: '2026-12-08'
+    aura: dev-b93a92cf49ae
+    date: '2026-12-13'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261207-hw-validate-night.log
-    kernel: f5f6446c0265
-    note: 'tuned-ppd + aurora-power-budget active: power-saver sets platform low-power
-      and caps all 3 clusters (4380->2964, 4608->2880, 4380->2964 MHz); balanced/performance
-      restore full 4380/4608 MHz'
+    kernel: 7.3.0-487fee35a842-48919956020.1-aurora-edge
+    note: tuned-ppd and aurora-power-budget both active on saved 2026-12-13 EDGE.
     state: working
   prores:
     date: '2026-12-13'
@@ -524,13 +520,12 @@ features:
       C with CPU 4.18 -> ~2 GHz, 61.6 C after'
     state: working
   sme:
-    aura: 1.0.0b19
-    by: RyanTheTide
-    date: '2026-12-08'
+    aura: dev-b93a92cf49ae
+    date: '2026-12-13'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261207-hw-validate-night.log
-    kernel: f5f6446c0265
-    note: 'SMSTART/RDSVL/SMSTOP executed in userspace on M5 Pro: streaming vector
-      length 64 bytes (sme/sme2/sme2p1)'
+    kernel: 7.3.0-487fee35a842-48919956020.1-aurora-edge
+    note: CPU Features expose sme/sme2/sme2p1; userspace prctl(PR_SME_GET_VL)=64 bytes
+      (512-bit SVL) live on M5 Pro.
     state: working
   speakers:
     aura: 1.0.0b20-102-g2f575c73
@@ -548,12 +543,12 @@ features:
       silent greeter->user->greeter handover PASS (20261212-speakers-login-screen.log).'
     state: partial
   stub-272:
-    aura: 1.0.0b19
-    by: RyanTheTide
-    date: '2026-12-08'
+    aura: dev-b93a92cf49ae
+    date: '2026-12-13'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261207-hw-validate-night.log
-    kernel: f5f6446c0265
-    note: os-fw-version 27.2, system-fw-version 27.2, stage2 1.0.0b19
+    kernel: 7.3.0-487fee35a842-48919956020.1-aurora-edge
+    note: os-fw-version 27.2, system-fw-version 27.2, iboot2 mBoot-20457.41.3, stage1
+      1.0.0b20-102-g2f575c73, stage2 dev-b93a92cf49ae (boot_id 51ff668a).
     state: working
   tb-display-tunnel:
     aura: 1.0.0b19
@@ -616,30 +611,28 @@ features:
       Device/0 in 1.0 s, open restores Device/1 in 1.0 s'
     state: working
   touchscreen:
-    aura: 1.0.0b19
-    by: RyanTheTide
-    date: '2026-12-08'
+    aura: dev-b93a92cf49ae
+    date: '2026-12-13'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261207-hw-validate-night.log
-    kernel: f5f6446c0265
-    note: Apple MTP touch screen enumerated in libinput with touch capability
+    kernel: 7.3.0-487fee35a842-48919956020.1-aurora-edge
+    note: Apple MTP touch screen (event5), Force Click (event0), keyboard (event3),
+      and multi-touch (event6) enumerated on saved EDGE.
     state: working
   usb:
-    aura: 1.0.0b19
-    by: RyanTheTide
-    date: '2026-12-08'
+    aura: dev-b93a92cf49ae
+    date: '2026-12-13'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261207-hw-validate-night.log
-    kernel: f5f6446c0265
-    note: 'USB-C dock (Plugable UD-ULTC4K): USB 2/3 hubs, Billboard, HID, DisplayLink
-      Ethernet (1000 Mb/s) and Samsung PSSD T7 SuperSpeed SSD enumerated'
+    kernel: 7.3.0-487fee35a842-48919956020.1-aurora-edge
+    note: USB 2/3 root hubs + Realtek hubs + Samsung PSSD T7 (04e8:4001) + Plugable
+      UD-ULTC4K (17e9:6011) live on saved EDGE.
     state: working
   usb-pd:
-    aura: 1.0.0b19
-    by: RyanTheTide
-    date: '2026-12-08'
+    aura: dev-b93a92cf49ae
+    date: '2026-12-13'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261207-hw-validate-night.log
-    kernel: f5f6446c0265
-    note: PD contracts active on port0 MagSafe (sink, online=1), port1 USB-C Left-front
-      (host/sink, online=1) and port3 USB-C Left-back (host/source, partner=yes)
+    kernel: 7.3.0-487fee35a842-48919956020.1-aurora-edge
+    note: tps6598x PD contracts live on port0 (1-08 sink online=1), port1 (1-0a host/sink
+      online=1), and port3 (host/source usb_power_delivery).
     state: working
   usb4-pcie:
     aura: 1.0.0b19
