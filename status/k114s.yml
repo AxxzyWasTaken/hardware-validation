@@ -1,13 +1,11 @@
 # Status for k114s. Edit with tools/hv set; history: git log -p status/k114s.yml
 features:
   ane:
-    aura: 1.0.0b19
-    by: RyanTheTide
-    date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261207-hw-validate-night.log
-    kernel: f5f6446c0265
-    note: 'H17 ANE (/dev/accel/accel0): add64 10/10 exact (4096/4096, max 0 ulp, p50
-      159.2 us)'
+    aura: dev-b93a92cf49ae
+    date: '2026-12-13'
+    evidence: evidence/k114s/20261213-edge-refresh-487fee35.log
+    kernel: 7.3.0-487fee35a842-48919956020.1-aurora-edge
+    note: 'Saved EDGE 487fee35: ane_t6021 bound at /dev/accel/accel0.'
     state: working
   av1:
     aura: dev-b93a92cf49ae
@@ -20,13 +18,11 @@ features:
       faults.
     state: working
   battery:
-    aura: 1.0.0b19
-    by: RyanTheTide
-    date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261207-hw-validate-night.log
-    kernel: f5f6446c0265
-    note: capacity 100% Full, 6 cycles; charge_control_end_threshold 80 written, read
-      back 80, restored 100
+    aura: dev-b93a92cf49ae
+    date: '2026-12-13'
+    evidence: evidence/k114s/20261213-edge-refresh-487fee35.log
+    kernel: 7.3.0-487fee35a842-48919956020.1-aurora-edge
+    note: 'Saved EDGE 487fee35: macsmc-ac online=1, macsmc-battery Full 100%.'
     state: working
   bench-cpu:
     aura: 1.0.0b19
@@ -49,12 +45,11 @@ features:
       26.3.0-45.fc44.aurora (git-07d1abe6e6). Log: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261210-bench-gpu-mesa45-0bb278a5.log'
     state: working
   bluetooth:
-    aura: 1.0.0b19
-    by: RyanTheTide
-    date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261207-hw-validate-night.log
-    kernel: f5f6446c0265
-    note: controller powered, 8 s scan sees 25 devices
+    aura: dev-b93a92cf49ae
+    date: '2026-12-13'
+    evidence: evidence/k114s/20261213-edge-refresh-487fee35.log
+    kernel: 7.3.0-487fee35a842-48919956020.1-aurora-edge
+    note: 'Saved EDGE 487fee35: Bluetooth controller Powered: yes.'
     state: working
   boot:
     aura: dev-b93a92cf49ae
@@ -117,22 +112,19 @@ features:
       apple_t6050_pmu, sme/sme2/sme2p1 and mte flags live.'
     state: working
   cpufreq:
-    aura: 1.0.0b19
-    by: RyanTheTide
-    date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261207-hw-validate-night.log
-    kernel: f5f6446c0265
-    note: 'all 3 clusters reach 100% under 1-core load: policy0 1344->4380, policy12
-      1308->4608, policy6 1644->4380 MHz and idle down'
+    aura: dev-b93a92cf49ae
+    date: '2026-12-13'
+    evidence: evidence/k114s/20261213-edge-refresh-487fee35.log
+    kernel: 7.3.0-487fee35a842-48919956020.1-aurora-edge
+    note: 'Saved EDGE 487fee35: schedutil governor active across 18 CPUs (0-17, 3.50/3.18
+      GHz).'
     state: working
   cpuidle:
-    aura: 1.0.0b19
-    by: RyanTheTide
-    date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261207-hw-validate-night.log
-    kernel: f5f6446c0265
-    note: 'apple_idle governor menu: deep idle entered on all 18 CPUs (96.8-113.8%
-      residency)'
+    aura: dev-b93a92cf49ae
+    date: '2026-12-13'
+    evidence: evidence/k114s/20261213-edge-refresh-487fee35.log
+    kernel: 7.3.0-487fee35a842-48919956020.1-aurora-edge
+    note: 'Saved EDGE 487fee35: 2 idle states active, state1 usage advancing (4406905->4407032).'
     state: working
   crypto-aes:
     aura: 20261210-main-10f2289c
@@ -336,12 +328,11 @@ features:
       probe changed only the first byte per row.
     state: partial
   kbd-backlight:
-    aura: 1.0.0b19
-    by: RyanTheTide
-    date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261207-hw-validate-night.log
-    kernel: f5f6446c0265
-    note: apple::kbd_backlight max=255 set 255->0, verified restored to 0
+    aura: dev-b93a92cf49ae
+    date: '2026-12-13'
+    evidence: evidence/k114s/20261213-edge-refresh-487fee35.log
+    kernel: 7.3.0-487fee35a842-48919956020.1-aurora-edge
+    note: 'Saved EDGE 487fee35: apple::kbd_backlight sysfs online (max=255).'
     state: working
   magsafe:
     aura: 1.0.0b19
@@ -402,16 +393,11 @@ features:
       PASS'
     state: working
   nvme:
-    aura: 1.0.0b19
-    by: MAC-K114S
-    date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/linux/pull/2989#issuecomment-7438496542
-    kernel: f5f6446c02653b0458d25d8f89b6d3977944c492
-    note: 'Corrective #2989 one-shot on root Apple NVMe: FUA=0, flush_interval=0 and
-      write-back cache. Awake fdatasync 256/256 4 KiB blocks verified at 155.4 ops/s
-      and O_DSYNC 256/256 at 163.7 ops/s after sync and eviction. Scratch cleaned.
-      Saved 1675a62307d2/Aura b19 control FUA=0, interval=1000 and 256/256 each. No
-      suspend or simulated power loss.'
+    aura: dev-b93a92cf49ae
+    date: '2026-12-13'
+    evidence: evidence/k114s/20261213-edge-refresh-487fee35.log
+    kernel: 7.3.0-487fee35a842-48919956020.1-aurora-edge
+    note: 'Saved EDGE 487fee35: APPLE SSD AP1024Z 931.8G online, 0 NVMe dmesg errors.'
     state: working
   nvram:
     aura: 1.0.0b19
@@ -478,14 +464,11 @@ features:
     state: working
   scaler:
     aura: dev-b93a92cf49ae
-    by: RyanTheTide
-    date: '2026-12-12'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261212-media-parity-3d1b89eef820.log
-    kernel: 3d1b89eef820
-    note: Saved Edge on the 27.2 stub. Both MSR24 scalers, video16 and video17, produced
-      identical 1080p to 720p NV12 output (4 frames each, PSNR-Y 38.37 dB vs Lanczos)
-      and identical NV12 to AR24 output (B/G/R 35.62/44.05/37.47 dB vs BT.709 limited).
-      Each ran 90/90 AL8V DMA-BUF frames through MCTF.
+    date: '2026-12-13'
+    evidence: evidence/k114s/20261213-edge-refresh-487fee35.log
+    kernel: 7.3.0-487fee35a842-48919956020.1-aurora-edge
+    note: 'Saved EDGE 487fee35: apple-scaler M2M V4L2 registered at /dev/video16 and
+      /dev/video18.'
     state: working
   sdcard:
     aura: 1.0.0b19

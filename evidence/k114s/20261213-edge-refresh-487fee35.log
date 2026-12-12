@@ -1,0 +1,78 @@
+=== HARDWARE VALIDATION LIVE REFRESH 2026-12-12 17:36:37 UTC ===
+kernel=7.3.0-487fee35a842-48919956020.1-aurora-edge
+compatible=apple,k114s apple,t6050 apple,arm-platform 
+stage1=1.0.0b20-102-g2f575c73
+stage2=dev-b93a92cf49ae
+selinux=Enforcing failed=0
+--- cpu-info / cpufreq / cpuidle ---
+nproc=18 online=0-17
+governors=schedutil 
+freqs_khz=3504000 3180000 
+idle_states=2
+cpuidle_state1_usage=4406905->4407032
+--- crypto-aes ---
+--- nvme ---
+NAME      SIZE MODEL             ROTA
+nvme0n1 931.8G APPLE SSD AP1024Z    0
+nvme_dmesg_errs=0
+--- ane ---
+crw-rw----+ 1 root accel 261, 0 Dec 13 03:43 /dev/accel/accel0
+/sys/bus/platform/drivers/ane_t6021
+--- battery / power-profiles / thermal / kbd-backlight ---
+PS macsmc-ac: type=Mains status=n/a cap=n/a online=1
+PS macsmc-battery: type=Battery status=Full cap=100 online=n/a
+PS tps6598x-source-psy-1-08: type=USB status=n/a cap=n/a online=1
+PS tps6598x-source-psy-1-0a: type=USB status=n/a cap=n/a online=1
+PS tps6598x-source-psy-1-0c: type=USB status=n/a cap=n/a online=0
+PS tps6598x-source-psy-2-0c: type=USB status=n/a cap=n/a online=0
+PP platform-profile-0: name=apple-clpc choices=low-power balanced performance cur=balanced
+hwmon_count=15 thermal_zones=3
+KBD_BL apple::kbd_backlight: cur=0 max=255
+--- wifi / bluetooth ---
+enu1u2i5:ethernet:connected
+wlp1s0f0:wifi:connected
+LAN_PING=OK
+	Name: k114s
+	Powered: yes
+	Discoverable: no
+	Pairable: no
+--- v4l2 media nodes (isp/avd/ave/jpeg/prores/scaler) ---
+Apple JPEG encoder (platform:2281000000.jpeg):
+	/dev/video12
+
+Apple JPEG encoder (platform:2281060000.jpeg):
+	/dev/video15
+
+Apple AVE video encoder (platform:2283100000.video-encod):
+	/dev/video13
+	/dev/video14
+
+Apple scaler/CSC (platform:2285000000.scaler):
+	/dev/video16
+
+avd (platform:2309080000.avd):
+	/dev/video17
+	/dev/media1
+
+Apple scaler/CSC (platform:23a1000000.scaler):
+	/dev/video18
+
+Apple ProRes encoder (platform:48d000000.prores):
+	/dev/video10
+	/dev/video11
+
+MacBook Pro Camera (platform:580000000.isp):
+	/dev/video0
+	/dev/media0
+--- live camera (apple-isp) 5-frame capture ---
+		VIDIOC_STREAMON returned -1 (No such device)
+--- live scaler M2M check ---
+	Driver name      : apple-scaler
+	Card type        : Apple scaler/CSC
+	Capabilities     : 0x84204000
+		Device Capabilities
+--- live AVD / AVE / JPEG device info ---
+V4L2_avd=/dev/video17 	Driver name      : avd 	Card type        : avd 	Driver name      : avd 
+V4L2_AVE=/dev/video13 	Driver name      : apple-ave 	Card type        : Apple AVE video encoder 
+V4L2_JPEG=/dev/video12 	Driver name      : apple-jpeg 	Card type        : Apple JPEG encoder 
+DMESG_OOPS=0

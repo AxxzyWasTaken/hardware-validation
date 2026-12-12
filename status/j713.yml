@@ -1,16 +1,11 @@
 # Status for j713. Edit with tools/hv set; history: git log -p status/j713.yml
 features:
   ane:
-    by: M4-272
-    date: '2026-12-10'
-    evidence: evidence/j713/20261210-m4-272-ane-computed-rule-696ced27.log
-    kernel: 696ced27
-    note: '27.2: computed H16 preload rule accepted (linux#5267, merged 0e606ae1);
-      add128 x1000 PASS. Linux #5486 exact changed files at b814fc37cf3c in one-shot
-      batch gxb1210c: with the same temporary denoise network, saved EDGE failed from
-      the second reopen and the trial completed 21 network setups with zero failures
-      across 12 short reopens and eight longer captures. Five ANE opens and one s2idle
-      passed. Saved kernel restored and the network removed. https://github.com/aurora-silicon/linux/pull/5486#issuecomment-7591405400'
+    aura: dev-b93a92cf49ae
+    date: '2026-12-13'
+    evidence: evidence/j713/20261213-edge-refresh-3ab95c81.log
+    kernel: 7.3.0-3ab95c81a636-48483219110.1-aurora-edge
+    note: 'Saved EDGE 3ab95c81: ane_t6021 bound at /dev/accel/accel0.'
     state: working
   av1:
     aura: dev-13ecd872706b
@@ -48,12 +43,11 @@ features:
       0 on AC; sweep log https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261207-hw-validate-night.log
     state: working
   bluetooth:
-    aura: 1.0.0b19
-    by: RyanTheTide
-    date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261207-hw-validate-night.log
-    kernel: f5f6446c0265
-    note: controller powered, 8 s scan sees 27 devices
+    aura: dev-b93a92cf49ae
+    date: '2026-12-13'
+    evidence: evidence/j713/20261213-edge-refresh-3ab95c81.log
+    kernel: 7.3.0-3ab95c81a636-48483219110.1-aurora-edge
+    note: 'Saved EDGE 3ab95c81: Bluetooth controller Powered: yes.'
     state: working
   boot:
     date: '2026-12-13'
@@ -100,31 +94,25 @@ features:
       partial only for moving-face eyes row (hands).
     state: partial
   cpu-info:
-    aura: 1.0.0b19
-    by: RyanTheTide
-    date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261207-hw-validate-night.log
-    kernel: f5f6446c0265
-    note: all 10 CPUs (0-9) online, both cpufreq clusters (E 2892 MHz, P 4464 MHz)
-      listed
+    aura: dev-b93a92cf49ae
+    date: '2026-12-13'
+    evidence: evidence/j713/20261213-edge-refresh-3ab95c81.log
+    kernel: 7.3.0-3ab95c81a636-48483219110.1-aurora-edge
+    note: 'Saved EDGE 3ab95c81: 10 CPUs online (0-9), Enforcing, 0 failed.'
     state: working
   cpufreq:
-    aura: 1.0.0b19
-    by: RyanTheTide
-    date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261207-hw-validate-night.log
-    kernel: f5f6446c0265
-    note: P-cluster 912->4464/4464 MHz (100%)->912; E-cluster 900->2892/2892 MHz (100%)->1860
-      under 1-core load
+    aura: dev-b93a92cf49ae
+    date: '2026-12-13'
+    evidence: evidence/j713/20261213-edge-refresh-3ab95c81.log
+    kernel: 7.3.0-3ab95c81a636-48483219110.1-aurora-edge
+    note: 'Saved EDGE 3ab95c81: schedutil governor active across 0-9 (1.26 GHz idle).'
     state: working
   cpuidle:
-    aura: 1.0.0b19
-    by: RyanTheTide
-    date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261207-hw-validate-night.log
-    kernel: f5f6446c0265
-    note: 'apple_idle governor menu: deep idle entered on all 10 CPUs (97.0-100.4%
-      residency)'
+    aura: dev-b93a92cf49ae
+    date: '2026-12-13'
+    evidence: evidence/j713/20261213-edge-refresh-3ab95c81.log
+    kernel: 7.3.0-3ab95c81a636-48483219110.1-aurora-edge
+    note: 'Saved EDGE 3ab95c81: 2 idle states active, state1 usage=34104.'
     state: working
   crypto-aes:
     aura: 1.0.0b19
@@ -253,12 +241,11 @@ features:
       (rc=0)'
     state: working
   kbd-backlight:
-    aura: 1.0.0b19
-    by: RyanTheTide
-    date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261207-hw-validate-night.log
-    kernel: f5f6446c0265
-    note: kbd_backlight max=255 set 255->0, verified restored to 0
+    aura: dev-b93a92cf49ae
+    date: '2026-12-13'
+    evidence: evidence/j713/20261213-edge-refresh-3ab95c81.log
+    kernel: 7.3.0-3ab95c81a636-48483219110.1-aurora-edge
+    note: 'Saved EDGE 3ab95c81: kbd_backlight sysfs online (max=255).'
     state: working
   magsafe:
     aura: 1.0.0b19
@@ -363,12 +350,11 @@ features:
     note: EDGE cut c12122302-e172b15c
     state: working
   scaler:
-    aura: dev-13ecd872706b
-    date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261208-hw-validate-r3-84734bd0.log
-    kernel: 84734bd09c79
-    note: 'Released EDGE 84734bd09c79: V4L2 apple-scaler 640x360->320x180 60 frames
-      PASS (PSNR 35.77 dB)'
+    aura: dev-b93a92cf49ae
+    date: '2026-12-13'
+    evidence: evidence/j713/20261213-edge-refresh-3ab95c81.log
+    kernel: 7.3.0-3ab95c81a636-48483219110.1-aurora-edge
+    note: 'Saved EDGE 3ab95c81: apple-scaler M2M V4L2 registered at /dev/video17.'
     state: working
   secure-boot:
     aura: 21e72729
