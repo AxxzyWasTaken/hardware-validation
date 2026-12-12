@@ -1,0 +1,40 @@
+=== MEDIA/CRYPTO/PLATFORM FUNCTIONAL REFRESH 2026-12-12 17:37:52 UTC ===
+kernel=7.3.0-3ab95c81a636-48483219110.1-aurora-edge compatible=apple,j713 apple,t8132 apple,arm-platform 
+selinux=Enforcing failed=0
+--- crypto-aes (/proc/crypto + hardware AES-CE) ---
+name         : rfc4106(gcm(aes))
+driver       : rfc4106-gcm-aes-ce
+selftest     : passed
+name         : gcm(aes)
+driver       : gcm-aes-ce
+selftest     : passed
+name         : ctr(aes)
+--
+name         : xts(aes)
+driver       : xts-aes-lib
+selftest     : passed
+name         : xctr(aes)
+--
+name         : essiv(cbc(aes),sha256)
+driver       : essiv-cbc-aes-sha256-ce
+selftest     : passed
+sha256_32m_ms=20.3
+--- AVD hardware decode (VAAPI / v4l2request: H.264, HEVC, AV1) ---
+VAAPI_h264: rc=0 err=libva-v4l2request: detected 1 Request API decoder 
+VAAPI_hevc: rc=234 err=[vist#0:0/hevc @ 0xaaab0282c3c0] Decoding requested, but no decoder found for: hevc Error opening output file -. Error o
+VAAPI_av1: rc=0 err=libva-v4l2request: detected 1 Request API decoder libva-v4l2request: decoding av1 via /dev/video16 [avd] (media /dev/med
+--- AVE hardware H.264 encode (v4l2h264enc) ---
+AVE_H264_ENC: rc=0 bytes=206145 err=libva-v4l2request: detected 1 Request API decoder 
+--- Apple JPEG hardware encode (v4l2jpegenc) ---
+HW_JPEG_ENC: rc=0 bytes=89214 err=
+--- Apple ProRes hardware encode + decode (v4l2proresenc/dec) ---
+HW_PRORES_DEC: rc=0 err=
+--- Wi-Fi & Thermal / Power-profiles ---
+	Interface wld0
+		ssid WiFiOnNeoGoBrr
+		channel 149 (5745 MHz), width: 40 MHz, center1: 5755 MHz
+		txpower 31.00 dBm
+3 packets transmitted, 3 received, 0% packet loss, time 401ms
+rtt min/avg/max/mdev = 2.422/2.776/3.340/0.402 ms
+PP apple-clpc: choices=low-power balanced performance cur=balanced
+DMESG_FAULT_DELTA=0 post_selinux=Enforcing post_failed=0

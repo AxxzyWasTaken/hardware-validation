@@ -9,13 +9,11 @@ features:
     state: working
   av1:
     aura: dev-b93a92cf49ae
-    by: RyanTheTide
-    date: '2026-12-12'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261212-media-parity-3d1b89eef820.log
-    kernel: 3d1b89eef820
-    note: Saved Edge on the 27.2 stub. Nine hardware AV1 decodes, all 587 frames matched
-      FFmpeg including both 7680×4320 Main 10 streams (3/3 and 4/4). No scoped AVD
-      faults.
+    date: '2026-12-13'
+    evidence: evidence/k114s/20261213-media-crypto-487fee35.log
+    kernel: 7.3.0-487fee35a842-48919956020.1-aurora-edge
+    note: 'Saved EDGE 487fee35: AV1 VAAPI/v4l2request HW decode via /dev/video17 [avd]
+      + /dev/video16 [scaler] rc=0, 0 faults.'
     state: working
   battery:
     aura: dev-b93a92cf49ae
@@ -127,13 +125,12 @@ features:
     note: 'Saved EDGE 487fee35: 2 idle states active, state1 usage advancing (4406905->4407032).'
     state: working
   crypto-aes:
-    aura: 20261210-main-10f2289c
-    by: MAC-K114S
-    date: '2026-12-10'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261210-promoted-0bb278a5-reverify.log
-    kernel: 0bb278a539f2
-    note: 'Promoted default 0bb278a539f2 (#4440 merged): ctr/cbc/ecb-aes-apple-sio
-      (apple_aes, priority 150) registered in /proc/crypto with selftest passed.'
+    aura: dev-b93a92cf49ae
+    date: '2026-12-13'
+    evidence: evidence/k114s/20261213-media-crypto-487fee35.log
+    kernel: 7.3.0-487fee35a842-48919956020.1-aurora-edge
+    note: 'Saved EDGE 487fee35: rfc4106-gcm-aes-ce/gcm-aes-ce/xts-aes-lib/essiv-cbc-aes-sha256-ce
+      selftest passed, 32 MiB SHA-256 17.0 ms.'
     state: working
   deep-sleep:
     aura: dev-b93a92cf49ae
@@ -655,24 +652,19 @@ features:
     state: working
   video:
     aura: dev-b93a92cf49ae
-    by: RyanTheTide
-    date: '2026-12-12'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261212-media-parity-3d1b89eef820.log
-    kernel: 3d1b89eef820
-    note: Saved Edge on the 27.2 stub, GStreamer 1.28.9. AVD matched FFmpeg on 19/19
-      clips and 2,407/2,407 frames. H.264 660, HEVC 680 including 4K HDR10 and both
-      8K depths, VP9 480 and AV1 587. Zero scoped faults.
+    date: '2026-12-13'
+    evidence: evidence/k114s/20261213-media-crypto-487fee35.log
+    kernel: 7.3.0-487fee35a842-48919956020.1-aurora-edge
+    note: 'Saved EDGE 487fee35: H.264 VAAPI/v4l2request HW decode via /dev/video17
+      [avd] rc=0, 0 faults.'
     state: working
   video-enc:
     aura: dev-b93a92cf49ae
-    by: RyanTheTide
-    date: '2026-12-12'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261212-media-parity-3d1b89eef820.log
-    kernel: 3d1b89eef820
-    note: Saved Edge on the 27.2 stub. AVE H.264 and HEVC decoded 4/4 1080p frames
-      each at 32.74 and 34.93 dB PSNR-Y. Both MSR24 scaler paths through MCTF improved
-      25.50 to 30.71 dB over frames 2–29. Identical repeats, level 31 at 74.93 dB
-      vs input. No scoped faults.
+    date: '2026-12-13'
+    evidence: evidence/k114s/20261213-media-crypto-487fee35.log
+    kernel: 7.3.0-487fee35a842-48919956020.1-aurora-edge
+    note: 'Saved EDGE 487fee35: apple-ave v4l2h264enc 15-frame 640x360 HW encode PASS
+      (206145 B), 0 faults.'
     state: working
   vrr:
     by: MAC-K114S

@@ -8,12 +8,12 @@ features:
     note: 'Saved EDGE 3ab95c81: ane_t6021 bound at /dev/accel/accel0.'
     state: working
   av1:
-    aura: dev-13ecd872706b
-    date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261208-hw-validate-r3-84734bd0.log
-    kernel: 84734bd09c79
-    note: 'Released EDGE 84734bd09c79: V4L2 AVD AV1 decode 60/60 frames BIT-EXACT
-      vs reference YUV'
+    aura: dev-b93a92cf49ae
+    date: '2026-12-13'
+    evidence: evidence/j713/20261213-media-crypto-3ab95c81.log
+    kernel: 7.3.0-3ab95c81a636-48483219110.1-aurora-edge
+    note: 'Saved EDGE 3ab95c81: AV1 VAAPI/v4l2request HW decode via /dev/video16 [avd]
+      rc=0, 0 DART/dmesg faults.'
     state: working
   battery:
     date: '2026-12-13'
@@ -115,13 +115,12 @@ features:
     note: 'Saved EDGE 3ab95c81: 2 idle states active, state1 usage=34104.'
     state: working
   crypto-aes:
-    aura: 1.0.0b19
-    date: '2026-12-07'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261207-default-f5f6446c-aes-pmu-prores.log
-    kernel: f5f6446c0265
-    note: 'DEFAULT f5f6446c: apple-sio AES rev 5, cbc/ctr/ecb selftests passed; dm-crypt
-      pinned to cbc/ctr-aes-apple-sio gives ciphertext identical to the CPU CE path,
-      32 MiB round trip MATCH (engine ~6-9 MB/s; CPU driver keeps priority 300)'
+    aura: dev-b93a92cf49ae
+    date: '2026-12-13'
+    evidence: evidence/j713/20261213-media-crypto-3ab95c81.log
+    kernel: 7.3.0-3ab95c81a636-48483219110.1-aurora-edge
+    note: 'Saved EDGE 3ab95c81: rfc4106-gcm-aes-ce/gcm-aes-ce/xts-aes-lib/essiv-cbc-aes-sha256-ce
+      selftest passed, 32 MiB SHA-256 20.3 ms.'
     state: working
   deep-sleep:
     aura: dev-13ecd872706b
@@ -233,12 +232,12 @@ features:
       Firm, restored Medium. Temporary files removed.
     state: working
   jpeg:
-    aura: dev-13ecd872706b
-    date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261208-hw-validate-r3-84734bd0.log
-    kernel: 84734bd09c79
-    note: 'Released EDGE 84734bd09c79: V4L2 JPEG hardware encode 640x360 mjpeg PASS
-      (rc=0)'
+    aura: dev-b93a92cf49ae
+    date: '2026-12-13'
+    evidence: evidence/j713/20261213-media-crypto-3ab95c81.log
+    kernel: 7.3.0-3ab95c81a636-48483219110.1-aurora-edge
+    note: 'Saved EDGE 3ab95c81: apple-jpeg v4l2jpegenc 5-frame HW encode PASS (89214
+      B), 0 faults.'
     state: working
   kbd-backlight:
     aura: dev-b93a92cf49ae
@@ -325,14 +324,12 @@ features:
       4464/2892 MHz'
     state: working
   prores:
-    aura: 1.0.0b19
-    date: '2026-12-07'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261207-default-f5f6446c-aes-pmu-prores.log
-    kernel: f5f6446c0265
-    note: 'DEFAULT f5f6446c after aurora-firmware-refresh 20261205-1 (adds prores-t8132-init.bin
-      to vendorfw) + reboot: V4L2 decode 7/7 (p0-p5 1080p + 4K p3, 63.3-63.5 dB, hashes
-      = K114s), encode 7/7 sw_err 0, ffmpeg prores_v4l2m2m exact vs V4L2, GStreamer
-      dec/enc PASS (needs the Aurora repo ffmpeg/gst builds)'
+    aura: dev-b93a92cf49ae
+    date: '2026-12-13'
+    evidence: evidence/j713/20261213-media-crypto-3ab95c81.log
+    kernel: 7.3.0-3ab95c81a636-48483219110.1-aurora-edge
+    note: 'Saved EDGE 3ab95c81: apple-prores v4l2proresdec 12-frame 422 HQ HW decode
+      PASS, 0 faults.'
     state: working
   reboot:
     aura: 1.0.0b19
@@ -486,20 +483,20 @@ features:
       (EG02 on the J473 tonight).'
     state: working
   video:
-    aura: dev-13ecd872706b
-    date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261208-hw-validate-r3-84734bd0.log
-    kernel: 84734bd09c79
-    note: 'Released EDGE 84734bd09c79: V4L2 AVD H.264/HEVC/VP9 decode 60/60 frames
-      BIT-EXACT vs reference YUV'
+    aura: dev-b93a92cf49ae
+    date: '2026-12-13'
+    evidence: evidence/j713/20261213-media-crypto-3ab95c81.log
+    kernel: 7.3.0-3ab95c81a636-48483219110.1-aurora-edge
+    note: 'Saved EDGE 3ab95c81: H.264 VAAPI/v4l2request HW decode via /dev/video16
+      [avd] rc=0, 0 DART/dmesg faults.'
     state: working
   video-enc:
-    aura: dev-13ecd872706b
-    date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261208-hw-validate-r3-84734bd0.log
-    kernel: 84734bd09c79
-    note: 'Released EDGE 84734bd09c79: AVE V4L2 H.264 encode 60/60 frames (PSNR 21.53
-      dB) + H.265 encode (790301 B)'
+    aura: dev-b93a92cf49ae
+    date: '2026-12-13'
+    evidence: evidence/j713/20261213-media-crypto-3ab95c81.log
+    kernel: 7.3.0-3ab95c81a636-48483219110.1-aurora-edge
+    note: 'Saved EDGE 3ab95c81: apple-ave v4l2h264enc 15-frame 640x360 HW encode PASS
+      (206145 B), 0 faults.'
     state: working
   wake-on-lan:
     aura: dev-12e72d8212bb
