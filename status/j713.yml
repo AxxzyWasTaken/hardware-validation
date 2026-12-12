@@ -176,7 +176,7 @@ features:
   gpu:
     aura: dev-b93a92cf49ae
     date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/aurora-lily/pull/164#issuecomment-7657701449
+    evidence: https://github.com/aurora-silicon/aurora-lily/pull/164#issuecomment-7658175615
     kernel: 7.3.0-3ab95c81a636-48483219110.1-aurora-edge
     note: aurora-lily#164 (af008c32a9b7) native Borealis Vulkan A/B PASS (44/44, 26
       GPU kernels, 0 GPU faults); also mesa#2399 (197/395 Pass) & mesa#2536 (162/166
