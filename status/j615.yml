@@ -183,11 +183,11 @@ features:
     aura: dev-b93a92cf49ae
     by: RyanTheTide
     date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261213-mesa-compute-feature.md
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261213-mesa-guard-replay.md
     kernel: 923daa93ee74
-    note: 'G15G advertises compute TI spill launch on this boot. Mesa #1536 preamble
-      control only. Prior #2516 shader objects, graphics libraries, multiview and
-      transform feedback passed.'
+    note: 'G15G Borealis #1536 original and generated guards matched 32768 outputs
+      and 32768 untouched words per case. Both drivers kept the compute preamble.
+      Prior GPU results linked.'
     state: working
   gpu-rt-mesh:
     aura: dev-d25b81542a13
