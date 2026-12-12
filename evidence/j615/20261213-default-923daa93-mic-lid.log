@@ -1,0 +1,39 @@
+KERNEL=7.3.0-923daa93ee74-48721539396.1-aurora-edge
+AURA=dev-b93a92cf49ae
+BOOT=f2a343f9-1c72-44a0-ab83-25b60ba5fb6a
+SELINUX=Enforcing FAILED=0
+SGV2=speakerguardd-v2-1.0.0~alpha.2-0.75.20261211gitb9a33b4ca07f.fc45.aarch64
+USER1000=user
+[PRE]  ├─ Sources:
+[PRE]  │      37. MacBook Air Microphone raw array (internal) [vol: 1.00]
+[PRE]  │  
+[PRE]  ├─ Filters:
+[PRE]  ├─ Sources:
+[PRE]  │  *  221. FaceTime HD Camera                 
+[PRE]  │  
+[PRE]  ├─ Filters:
+[PRE] DEFAULT_SOURCE=sgv2.mic.j615
+[CLOSED]  ├─ Sources:
+[CLOSED]  │      37. MacBook Air Microphone raw array (internal) [vol: 1.00]
+[CLOSED]  │  
+[CLOSED]  ├─ Sources:
+[CLOSED]  │  *  221. FaceTime HD Camera                 
+[CLOSED]  │  
+[CLOSED] DEFAULT_SOURCE=sgv2.voicing.j615.monitor
+[OPEN]  ├─ Sources:
+[OPEN]  │      37. MacBook Air Microphone raw array (internal) [vol: 1.00]
+[OPEN]  │  
+[OPEN]  ├─ Sources:
+[OPEN]  │  *  221. FaceTime HD Camera                 
+[OPEN]  │  
+[OPEN] DEFAULT_SOURCE=sgv2.mic.j615
+[POST]  ├─ Sources:
+[POST]  │      37. MacBook Air Microphone raw array (internal) [vol: 1.00]
+[POST]  │  
+[POST]  ├─ Filters:
+[POST]  ├─ Sources:
+[POST]  │  *  221. FaceTime HD Camera                 
+[POST]  │  
+[POST]  ├─ Filters:
+[POST] DEFAULT_SOURCE=sgv2.mic.j615
+POST_HEALTH SELINUX=Enforcing FAILED=0

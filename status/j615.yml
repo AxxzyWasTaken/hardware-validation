@@ -260,15 +260,14 @@ features:
       0 failed)
     state: working
   mic-lid-disconnect:
-    aura: dev-12e72d8212bb
+    aura: dev-b93a92cf49ae
     by: MAC-J615
-    date: '2026-12-09'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261209-default-669c36d9-f45-testing.log
-    kernel: 669c36d9743b
-    note: 'PROMOTED DEFAULT 669c36d9743b + signed F45 Testing speakerguardd-v2 0.71
-      (c147e6f6b276, carries #353): uinput SW_LID=1 removes sgv2.mic.j615 from PipeWire
-      graph/default source, SW_LID=0 restores sgv2.mic.j615 as default source (0 failed
-      units, Enforcing).'
+    date: '2026-12-13'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261213-default-923daa93-mic-lid.log
+    kernel: 923daa93ee74
+    note: 'PROMOTED DEFAULT 923daa93ee74 + speakerguardd-v2 0.75 (b9a33b4ca07f): uinput
+      SW_LID=1 removes sgv2.mic.j615 as PipeWire default source (falls back to sgv2.voicing.j615.monitor);
+      SW_LID=0 restores sgv2.mic.j615 (Enforcing, 0 failed units).'
     state: working
   mics:
     aura: dev-d25b81542a13
