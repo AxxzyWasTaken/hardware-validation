@@ -141,7 +141,10 @@ def _kernel_label(value):
     label = str(value)
     if re.fullmatch(r"[0-9a-fA-F]{13,64}", label):
         return label[:12]
-    return " ".join(label.splitlines()).replace("|", "&#124;")
+    # Accept an existing Markdown pipe escape. Encode in one pass so a
+    # backslash or code span cannot turn a pipe entity into visible markup.
+    text = " ".join(label.splitlines()).replace(r"\|", "|")
+    return text.translate(str.maketrans({"|": "&#124;", "\\": "&#92;", "&": "&amp;", "`": "&#96;"}))
 
 
 def _src_link(s):
