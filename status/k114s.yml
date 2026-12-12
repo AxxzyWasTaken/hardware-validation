@@ -215,9 +215,10 @@ features:
     state: working
   gpu:
     date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/mesa/pull/2218#issuecomment-7652628867
-    kernel: 487fee35a842
-    note: mesa#2218 ef15415eb073 F44 315 PASS / 0 FAIL CTS A/B
+    evidence: https://github.com/aurora-silicon/mesa/pull/2211#issuecomment-7653007310
+    note: mesa#2211 (9eab7ecfd299 vs 4a60de0bb165 F44) G17S B1 negative-gate A/B PASS
+      (sparse2/4=0, format_props 1186+1186+1110 100%, block_shapes 428/1498 0 fail,
+      0 dmesg errs)
     state: working
   gpu-neural:
     aura: 1.0.0b19
