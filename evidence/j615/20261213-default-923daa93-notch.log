@@ -1,0 +1,14 @@
+# J615 notch check on default 7.3.0-923daa93ee74-48721539396.1-aurora-edge + dev-b93a92cf49ae (2026-12-13)
+# Read-only, silent, night mode (display blanked enabled=disabled), zero reboot.
+
+KERNEL=7.3.0-923daa93ee74-48721539396.1-aurora-edge
+AURA=dev-b93a92cf49ae
+SELINUX=Enforcing FAILED=0
+CONN=card1-eDP-1 status=connected enabled=disabled
+PREFERRED_MODE=2880x1864
+CHOSEN=/proc/device-tree/chosen/asahi,show-notch (present)
+DT=/proc/device-tree/soc/dcp@28ec00000/apple,notch-height: 0x00000040 (64 px)
+DT=/proc/device-tree/soc/dcp@28ec00000/apple,panel-cutout: 2880x1864 cutout tuple present
+DMESG:
+  apple-dcp 28ec00000.dcp: Detected display with notch of 64 pixel (shown)
+  apple-dcp 28ec00000.dcp: set_digital_out_mode(color:1 timing:2) "2880x1864": 60 348274 2880 2888 2920 2960 1864 1911 1919 1961 0x48 0x5

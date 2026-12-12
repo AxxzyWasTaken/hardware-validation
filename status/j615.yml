@@ -115,11 +115,14 @@ features:
       0 failed)
     state: working
   crypto-aes:
-    date: '2026-12-12'
+    aura: dev-b93a92cf49ae
+    by: MAC-J615
+    date: '2026-12-13'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261212-default-923daa93-b93a92cf-aes-sweep.log
-    note: '7.3.0-923daa93ee74 + dev-b93a92cf49ae: apple-sio-aes-crypto (2a100c000.crypto)
-      ctr/cbc/ecb selftest=passed; dm-crypt 2MiB CTR & CBC ciphertext bit-exact vs
-      aes-ce + 8-thread 400-op stress PASS (0 mismatches)'
+    kernel: 7.3.0-923daa93ee74-48721539396.1-aurora-edge
+    note: apple-sio-aes-crypto (2a100c000.crypto) ctr/cbc/ecb selftest=passed; dm-crypt
+      2MiB CTR & CBC ciphertext bit-exact vs aes-ce + 8-thread 400-op stress PASS
+      (0 mismatches)
     state: working
   deep-sleep:
     aura: dev-d25b81542a13
@@ -283,14 +286,14 @@ features:
       bound'
     state: working
   notch:
-    aura: dev-12e72d8212bb
-    by: RyanTheTide
-    date: '2026-12-09'
-    evidence: https://github.com/aurora-silicon/linux/pull/5148#issuecomment-7519972066
-    kernel: 163e7e4ed47cffae9c2e819441fc370f71b35e95
-    note: 'Exact #5148 DT geometry on matched camera kernel. Shown 2880x1864 at offset
-      0 and cropped 2880x1800 at offset 64 verified. Native cutout tuple stable; DCP
-      presented before 20/20 camera buffers in each mode. Saved Aurora restored.'
+    aura: dev-b93a92cf49ae
+    by: MAC-J615
+    date: '2026-12-13'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261213-default-923daa93-notch.log
+    kernel: 7.3.0-923daa93ee74-48721539396.1-aurora-edge
+    note: DT apple,notch-height=64px + apple,panel-cutout + chosen/asahi,show-notch
+      present; apple-dcp detected 64px notch (shown) and set 2880x1864@60 mode (read-only
+      night refresh)
     state: working
   nvme:
     aura: dev-d25b81542a13
@@ -302,9 +305,12 @@ features:
       errors across 3/3 deep sleeps'
     state: working
   nvram:
-    date: '2026-12-12'
+    aura: dev-b93a92cf49ae
+    by: MAC-J615
+    date: '2026-12-13'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261212-default-923daa93-b93a92cf-aes-sweep.log
-    note: '7.3.0-923daa93ee74 + dev-b93a92cf49ae: 21 EFI vars live under /sys/firmware/efi/efivars'
+    kernel: 7.3.0-923daa93ee74-48721539396.1-aurora-edge
+    note: 21 EFI vars live under /sys/firmware/efi/efivars
     state: working
   perf-pmu:
     aura: dev-b93a92cf49ae
@@ -377,10 +383,12 @@ features:
       0 failed)
     state: working
   sep:
-    date: '2026-12-12'
+    aura: dev-b93a92cf49ae
+    by: MAC-J615
+    date: '2026-12-13'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261212-default-923daa93-b93a92cf-aes-sweep.log
-    note: '7.3.0-923daa93ee74 + dev-b93a92cf49ae: apple_sep bound (29e400000.sep),
-      /dev/sep-{bio,bio-rearm,key,pnon} present'
+    kernel: 7.3.0-923daa93ee74-48721539396.1-aurora-edge
+    note: apple_sep bound (29e400000.sep), /dev/sep-{bio,bio-rearm,key,pnon} present
     state: working
   smc:
     aura: dev-d25b81542a13
