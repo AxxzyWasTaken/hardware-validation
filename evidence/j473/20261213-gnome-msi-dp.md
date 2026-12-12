@@ -33,8 +33,8 @@ earlier connector labels in GNOME and monitor names in PipeWire.
 
 ## Checking the monitor identity after a reboot
 
-A separate silent check on the same saved kernel matched all three
-128-byte EDID blocks on DP-2 by checksum and read MPG 325CQRXF from
+A separate silent check on the same saved kernel verified the checksums of all three
+128-byte EDID blocks on DP-2 and read MPG 325CQRXF from
 the display name descriptor. Card 9 reported the same product through
 ELD and had its jack on. PipeWire assigned node 82 to the sink above.
 With that sink held constant, the probe rejected an intentionally
@@ -44,3 +44,13 @@ returned to mode 3.
 
 The older playback logs assign USB-C to card 8 and HDMI to card 9.
 Look up the live card and controller each time before selecting a sink.
+
+| Kernel | ALSA card | Controller | ELD product |
+| --- | --- | --- | --- |
+| a384e81f | 8 | 238330000.audio-controller | MPG 325CQRXF |
+| a384e81f | 9 | 238334000.audio-controller | QG270 S3 |
+| a83e69cc592b | 8 | 238330000.audio-controller | Jack off, empty ELD |
+| a83e69cc592b | 9 | 238334000.audio-controller | MPG 325CQRXF |
+
+In particular, the same sink name that played to the Acer in the earlier
+HDMI test selected the MSI in the later GNOME test.
