@@ -205,7 +205,7 @@ features:
   gpu:
     aura: dev-b93a92cf49ae
     date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/mesa/pull/2399#issuecomment-7657450593
+    evidence: https://github.com/aurora-silicon/mesa/pull/2399#issuecomment-7657701449
     kernel: 7.3.0-487fee35a842-48919956020.1-aurora-edge
     note: mesa#2399 (657e98162aed) target M5 Pro G17S B1 Borealis Vulkan CTS A/B PASS
       (197/395 Pass, 0 diffs/dmesg) + mesa#2154 (557/557 PASS) + aurora-lily#162/#163
