@@ -1,6 +1,6 @@
 # M3 Air compute pipeline controls
 
-On J615, G15G C0, Fedora 45, saved Linux , Aura , I checked [Mesa 1536](https://github.com/aurora-silicon/mesa/issues/1536) with the [same two verified ARM64 overlays](https://github.com/aurora-silicon/hardware-validation/blob/2a9ca633b5e10f0bca1ac28c8e29865a9a62cf49/evidence/j615/20261213-mesa-guard-replay.md). The DRM query reported  and .
+On J615, G15G C0, Fedora 45, saved Linux `923daa93ee74`, Aura `dev-b93a92cf49ae`, I checked [Mesa 1536](https://github.com/aurora-silicon/mesa/issues/1536) with the [same two verified ARM64 overlays](https://github.com/aurora-silicon/hardware-validation/blob/2a9ca633b5e10f0bca1ac28c8e29865a9a62cf49/evidence/j615/20261213-mesa-guard-replay.md). The DRM query reported `SOFT_FAULTS=1` and `COMPUTE_TI_SPILL_LAUNCH=1`.
 
 | Compiler settings | Pipelines | Result |
 | --- | ---: | --- |
