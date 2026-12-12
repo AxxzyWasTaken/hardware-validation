@@ -20,7 +20,7 @@ Every feature the board tracks, and which series it applies to. A series only sh
 | Audio over HDMI / DisplayPort (incl. multichannel) | `display-audio` | 1/11 | 2/12 | 1/12 | 3/12 | 1/14 | 0/3 | 1/1 |  |
 | HDCP 2.2 on external outputs (DRM Content Protection reaches Enabled; Type 1 where the sink supports it) | `hdcp` | 0/11 | 0/12 | 0/12 | 2/12 | 0/14 | 1/3 | 0/1 |  |
 | GPU full clocks + GL/Vulkan | `gpu` | 4/11 | 2/12 | 3/12 | 3/12 | 5/14 | 1/3 | 1/1 |  |
-| GPU hardware ray tracing + mesh shading (Vulkan ray query / mesh shader) (only j613, j615, j504, j433, j434, j514s, j516s, j514c, j516c, j514m, j516m, j575d, j616s, j713, j604, j715, j773g, j623, j624, j614s, j773s, j614c, j616c, j575c, k114s, j813, j815, j704, j714s, j714c, j716s, j716c, j873s, j775c, j775d, k114c, k116s, k116c, j804, j873g, j833ct, j700) | `gpu-rt-mesh` |  |  | 3/12 | 2/12 | 4/14 | 0/3 | 1/1 |  |
+| GPU hardware ray tracing + mesh shading (Vulkan ray query / mesh shader) (only j613, j615, j504, j433, j434, j514s, j516s, j514c, j516c, j514m, j516m, j575d, j616s, j713, j604, j715, j773g, j623, j624, j614s, j773s, j614c, j616c, j575c, k114s, j813, j815, j704, j714s, j714c, j716s, j716c, j873s, j775c, j775d, k114c, k116s, k116c, j804, j873g, j833ct, j700) | `gpu-rt-mesh` |  |  | 3/12 | 3/12 | 4/14 | 0/3 | 1/1 |  |
 | GPU Neural Accelerators (per-core matrix units, compute) (only k114s, j813, j815, j704, j714s, j714c, j716s, j716c, j873s, j775c, j775d, k114c, k116s, k116c, j804, j873g, j833ct) | `gpu-neural` |  |  |  |  | 4/14 | 0/3 |  |  |
 | Speakers (speakerguardd v2) | `speakers` | 3/11 | 2/12 | 4/12 | 4/12 | 2/14 | 1/3 | 1/1 |  |
 | Headphone jack | `headphones` | 2/11 | 1/12 | 0/12 | 1/12 | 3/14 | 0/3 | 1/1 |  |
