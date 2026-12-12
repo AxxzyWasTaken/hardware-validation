@@ -74,13 +74,9 @@ features:
     state: partial
   camera:
     aura: dev-b93a92cf49ae
-    by: RyanTheTide
-    date: '2026-12-12'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/20261212-camera-isp.md
-    kernel: 3ab95c81a636
-    note: Saved V4L2 20/20, installed Aurora denoise 12/12 and trial V4L2 20/20. One
-      upload and one shading preparation per stream. The selected file matches the
-      boot archive. Optical effect unverified.
+    date: '2026-12-13'
+    evidence: https://github.com/aurora-silicon/linux/pull/5686#issuecomment-7656214733
+    kernel: d0bef0f99260
     state: working
   capture-privacy-overlay:
     aura: dev-b93a92cf49ae
@@ -192,11 +188,10 @@ features:
       including 1 iCCl. Separate ISP check against 26B123 matched 10/10.
     state: working
   gpu:
+    aura: dev-b93a92cf49ae
     date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/linux/pull/5719#issuecomment-7655309388
-    note: k-1213c (7.3.0-trb1213c, 14 APPROVED PRs) G16G B0 vkcube x3 + dEQP-VK.synchronization.op.single_queue.binary_semaphore.*
-      1423/1423 (100%) + vk_gemm256 65536/65536 + 1024-pool stress + s2idle (22s)
-      PASS, 0 kerrs
+    evidence: https://github.com/aurora-silicon/linux/pull/5786#issuecomment-7656214451
+    kernel: d0bef0f99260
     state: working
   gpu-rt-mesh:
     aura: dev-b93a92cf49ae
