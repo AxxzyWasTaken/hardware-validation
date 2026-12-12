@@ -12,3 +12,5 @@ The following contributor results compare the drafts with upstream Mesa. The has
 The table refers to pass and failure changes in the 12,618-case CTS subset. The reported Radeon breakdown was 10,145 passes, 2,472 unsupported cases and one warning per mode. Neither GPU exercises the Borealis default in #1408.
 
 For #1407 with render-pass tracking forced, the contributor reported older-fence waits 53% faster at zero timeout and 50% faster at infinite timeout on RTX. The corresponding Radeon results were 51.7% and 53.2% faster, with 18.9% faster frames for infinite waits. These benchmark results do not establish the ordering of the ready signal when the batch ring fills.
+
+The #1407 author states that the measurements predate the minimized release logic. Its depth load flag and placement of the release step changed. The comparison remains historical until rerun on the reviewed revision.
