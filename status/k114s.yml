@@ -153,13 +153,14 @@ features:
     state: working
   display-audio:
     aura: dev-b93a92cf49ae
-    date: '2026-12-12'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261212-gnome-acer-dp.md
+    date: '2026-12-13'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/681985dbf5133ff3e0e0fbf45f0829c2260bdbfb/evidence/k114s/20261212-gnome-acer-dp.md
     kernel: 3d1b89eef820
-    note: Acer DP, named QG270 S3, switched through the GNOME Shell greeter menu and
-      restored on 3d1b89eef820. Earlier 0bb278a539f2 runs measured 618 continuous
-      seconds on each of Acer DP and S90F HDMI with zero ERR or sampled XRUNs. Logged-in
-      desktop and HDMI switching remain unverified.
+    note: The GNOME greeter switched to Acer QG270 S3 on DP and restored the original
+      output on 3d1b89eef820. Earlier 0bb278a539f2 runs measured 618 continuous seconds
+      each on Acer DP and S90F HDMI with zero ERR or sampled XRUNs. On saved 487fee35a842
+      all three playback cards and their ADMAC bindings matched the package with no
+      displays connected. Logged-in desktop and HDMI switching remain unverified.
     state: working
   egpu:
     aura: dev-10f2289c6eb7
