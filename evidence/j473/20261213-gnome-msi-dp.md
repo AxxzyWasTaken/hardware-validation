@@ -54,3 +54,32 @@ Look up the live card and controller each time before selecting a sink.
 
 In particular, the same sink name that played to the Acer in the earlier
 HDMI test selected the MSI in the later GNOME test.
+
+## Ten-minute playback on the named MSI output
+
+A separate 620-second digital silence stream on a83e69cc592b targeted
+the MSI sink by its exact live node name. The stream disabled fallback
+and reconnection. Native HDMI was disconnected. The source was stereo
+S16LE at 48 kHz.
+
+Before and after playback, the enabled DP-2 connector, card 9 and
+PipeWire node 82 matched, including the PipeWire object identifier.
+The 384-byte EDID and the ALSA ELD both named MPG 325CQRXF and
+advertised two-channel LPCM at 32, 44.1, 48 and 96 kHz.
+
+| Measurement | Result |
+| --- | --- |
+| PipeWire | 619 running samples, ERR 0 throughout, 2,048-frame quantum |
+| ALSA | S24_LE, 48 kHz, two channels, interleaved mmap |
+| Period and buffer | 512 and 8,192 frames |
+| Hardware position | 29,662,720 frames over 617.974537 s, or 47,999.906 frames/s |
+| Largest gap between running samples | 1.002717 s |
+| Sampled queue depth | 2,560 to 4,608 frames |
+| Continuity | One ALSA trigger time, zero sampled XRUNs, zero interruptions |
+
+UCM and timer scheduling were active. PipeWire had no period override,
+extra headroom, start delay, forced graph rate or forced quantum.
+The probe exited successfully. The original default stayed selected,
+both display PCMs closed, and the display returned to power save mode 3.
+This test measured the digital playback path only. It did not measure
+the monitor’s analog output.
