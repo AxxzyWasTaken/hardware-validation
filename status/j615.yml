@@ -142,14 +142,14 @@ features:
   display-audio:
     aura: dev-b93a92cf49ae
     by: RyanTheTide
-    date: '2026-12-12'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/a83893d4af35478da66212c9613dfc9c7b80cadb/evidence/j615/20261212-923daa93-dpaudio-clpc.md#displayport
+    date: '2026-12-13'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/282c1598ce64dd2b417ea2be0eaf79acf7e0dc23/evidence/j615/20261212-923daa93-dpaudio-clpc.md#displayport
     issue: https://github.com/aurora-silicon/linux/issues/4301
     kernel: 923daa93ee74
-    note: On 923daa93 the live SIO TX 0x66 route and reciprocal DCP audio link are
-      present. ALSA exposes Apple USB-C DisplayPort playback 8,0. Both DP connectors
-      had zero EDID bytes. The EG02 tunnel previously passed stereo, direct USB-C
-      DP Alt Mode playback remains untested.
+    note: 27.2. The loaded DCP and SIO drivers match the 923daa93 package. Card 8
+      PCM 0 has a reciprocal display link and TX channel 0x66. Both external EDIDs
+      were empty. The EG02 tunnel previously passed stereo. Direct USB-C and Plugable
+      DP playback on this saved build remain unverified.
     state: partial
   egpu:
     aura: 1.0.0b19
