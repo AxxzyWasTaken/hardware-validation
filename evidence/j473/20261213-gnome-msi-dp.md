@@ -30,3 +30,17 @@ per route gave 617.964 and 617.985 seconds respectively, one PCM trigger
 per route, zero PipeWire errors and no sampled XRUNs. The measured rates
 were 47,999.908 and 47,999.906 frames per second. Those tests used the
 earlier connector labels in GNOME and monitor names in PipeWire.
+
+## Checking the monitor identity after a reboot
+
+A separate silent check on the same saved kernel matched all three
+128-byte EDID blocks on DP-2 by checksum and read MPG 325CQRXF from
+the display name descriptor. Card 9 reported the same product through
+ELD and had its jack on. PipeWire assigned node 82 to the sink above.
+With that sink held constant, the probe rejected an intentionally
+incorrect expected product (QG270 S3) before opening a stream. Both
+display PCMs were closed after the check and display power saving
+returned to mode 3.
+
+The older playback logs assign USB-C to card 8 and HDMI to card 9.
+Look up the live card and controller each time before selecting a sink.
