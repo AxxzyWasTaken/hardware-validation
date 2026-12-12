@@ -131,6 +131,12 @@ features:
     note: DP audio reaches the MSI (line-out capture, +15 dB tone); generic output
       name (#4621)
     state: working
+  egpu:
+    by: RyanTheTide
+    date: '2026-12-13'
+    note: Thunderbolt 4 capable (every Thunderbolt Mac is applicable); no Thunderbolt
+      eGPU attached on this lab unit (needs hands).
+    state: untested
   ext-display:
     aura: 1.0.0b19
     by: RyanTheTide
@@ -146,6 +152,12 @@ features:
     by: RyanTheTide
     date: '2026-12-05'
     note: 'needs hands: Apple''s maximum number of external monitors attached at once'
+    state: untested
+  factory-data:
+    by: RyanTheTide
+    date: '2026-12-13'
+    note: Pending saved-ESP FactoryData comparison (https://github.com/aurora-silicon/aurora-installer/pull/399)
+      once the active J316s AVE test slot releases.
     state: untested
   gpu:
     date: '2026-12-12'
@@ -427,6 +439,12 @@ features:
     date: '2026-12-05'
     note: no Thunderbolt/USB4 dock or tunnelled display attached at sweep time; needs
       a TB dock/eGPU passthrough monitor (hands)
+    state: untested
+  touchid-external:
+    by: RyanTheTide
+    date: '2026-12-13'
+    note: No Magic Keyboard with Touch ID tested on J316s (needs hands); external
+      Touch ID driver tracked in https://github.com/aurora-silicon/linux/issues/4426.
     state: untested
   touchid-internal:
     aura: 1.0.0b19

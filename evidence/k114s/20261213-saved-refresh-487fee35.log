@@ -1,0 +1,114 @@
+=== K114S SAVED-BOOT READ-ONLY REFRESH (487fee35a842) ===
+2026-12-13T00:06:36+11:00
+UNAME=7.3.0-487fee35a842-48919956020.1-aurora-edge
+STAGE2=dev-b93a92cf49ae
+OS_FW=27.2
+SYS_FW=27.2
+GETENFORCE=Enforcing
+FAILED_UNITS=0
+GRUB_SAVED=saved_entry=70e36b2ba01b46258c69ca005845f8cf-7.3.0-487fee35a842-48919956020.1-aurora-edge boot_success=1 
+--- sensors-aop ---
+iio:device0 (aop-sensors-als-temp): in_temp_input=21898 
+iio:device1 (aop-sensors-als): in_colortemp_input=13908.069335 in_illuminance_input=0.000000 
+iio:device2 (aop-sensors-accel): in_accel_x_raw=59360 in_accel_y_raw=448 in_accel_z_raw=-26912 
+iio:device3 (aop-sensors-devmotion6): in_rot_quaternion_raw=902526784 -4606201 581675008 0  
+iio:device4 (aop-sensors-gyro): in_anglvel_x_raw=25141 in_anglvel_y_raw=-8339 in_anglvel_z_raw=-2294 
+DT_LAS_NODES=0
+--- cpu-info / cpufreq / cpuidle / sme / mte ---
+CPU(s):                                  18
+Model name:                              Apple M5 Pro
+BIOS Model name:                         Apple M5 Pro T6050 CPU @ 4.6GHz
+Flags:                                   fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm jscvt fcma lrcpc dcpop sha3 asimddp sha512 asimdfhm dit uscat ilrcpc flagm sb paca pacg dcpodp flagm2 frint i8mm bf16 bti mte ecv afp rpres sme smei16i64 smef64f64 smei8i32 smef16f32 smeb16f32 smef32f32 ebf16 cssc sme2 sme2p1 smei16i32 smebi32i32 smeb16b16 smef16f16 hbc mtefar mtestoreonly apple_apflg
+Model name:                              Apple M5 Pro
+policy0: drv=apple-cpufreq min=300000 max=4380000 cur=2964000
+policy12: drv=apple-cpufreq min=300000 max=4608000 cur=2880000
+policy6: drv=apple-cpufreq min=300000 max=4380000 cur=2964000
+CPUIDLE_DRIVER=apple_idle STATES=2
+PERF_PMU=apple_t6050_pmu breakpoint kprobe software tracepoint uprobe 
+Features	: fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm jscvt fcma lrcpc dcpop sha3 asimddp sha512 asimdfhm dit uscat ilrcpc flagm sb paca pacg dcpodp flagm2 frint i8mm bf16 bti mte ecv afp rpres sme smei16i64 smef64f64 smei8i32 smef16f32 smeb16f32 smef32f32 ebf16 cssc sme2 sme2p1 smei16i32 smebi32i32 smeb16b16 smef16f16 hbc mtefar mtestoreonly apple_apflg
+AT_HWCAP2=0x17e53fbe6181 MTE=1
+PR_GET_TAGGED_ADDR_CTRL=0x7fff3
+tag_readback: granule0=5 (expect 5) granule1=9 (expect 9)
+matching_tag_rw=OK
+mismatch_fault=SIGSEGV(SEGV_MTESERR) PASS
+--- smc / battery / magsafe / usb-pd ---
+macsmc-ac: type=Mains online=1 status= cap= cycles=
+macsmc-battery: type=Battery online= status=Full cap=100 cycles=7
+tps6598x-source-psy-1-08: type=USB online=1 status= cap= cycles=
+tps6598x-source-psy-1-0a: type=USB online=1 status= cap= cycles=
+tps6598x-source-psy-1-0c: type=USB online=0 status= cap= cycles=
+tps6598x-source-psy-2-0c: type=USB online=0 status= cap= cycles=
+SMC_HWMON=/sys/class/hwmon/hwmon1/name
+SMC_TEMP_COUNT=284
+--- nvram / sep / nfc / crypto-aes ---
+total 0
+drwxr-xr-x. 2 root root    0 Dec 12 20:14 .
+drwxr-xr-x. 4 root root    0 Dec 12 20:14 ..
+-rw-r--r--. 1 root root    5 Dec 12 20:14 AuditMode-8be4df61-93ca-11d2-aa0d-00e098032b8c
+-rw-r--r--. 1 root root  144 Dec 12 20:14 Boot0000-8be4df61-93ca-11d2-aa0d-00e098032b8c
+EFIVARS_COUNT=19
+/sys/bus/spmi/drivers/apple-stockholm:
+total 0
+drwxr-xr-x. 2 root root     0 Dec 12 20:14 .
+drwxr-xr-x. 6 root root     0 Dec 12 20:14 ..
+lrwxrwxrwx. 1 root root     0 Dec 13 00:06 3-09 -> ../../../../devices/platform/soc/290914000.spmi/spmi-3/3-09
+--w-------. 1 root root 16384 Dec 13 00:06 bind
+lrwxrwxrwx. 1 root root     0 Dec 12 20:14 module -> ../../../../module/apple_stockholm
+--w-------. 1 root root 16384 Dec 13 00:06 uevent
+--w-------. 1 root root 16384 Dec 13 00:06 unbind
+driver       : rfc4106-gcm-aes-ce
+driver       : gcm-aes-ce
+driver       : cts-cbc-aes-ce
+driver       : xts-aes-ce
+driver       : xctr-aes-ce
+driver       : ctr-aes-ce
+driver       : cbc-aes-ce
+driver       : ecb-aes-ce
+driver       : ccm-aes-ce
+--- wifi / bluetooth / input / kbd-backlight ---
+	Interface wlp1s0f0
+		type managed
+	Powered: yes
+	Discoverable: no
+	Pairable: no
+INPUT_DEVS=10
+apple::kbd_backlight: cur=0 max=255
+--- display / connectors (read-only) ---
+card1-eDP-1: status=connected enabled=disabled modes=3024x1986,5040x3312,5040x3312,
+--- media / v4l2 / ane ---
+Apple JPEG encoder (platform:2281000000.jpeg):
+	/dev/video10
+
+Apple JPEG encoder (platform:2281060000.jpeg):
+	/dev/video13
+
+Apple AVE video encoder (platform:2283100000.video-encod):
+	/dev/video14
+	/dev/video15
+
+Apple scaler/CSC (platform:2285000000.scaler):
+	/dev/video16
+
+avd (platform:2309080000.avd):
+	/dev/video18
+	/dev/media1
+
+Apple scaler/CSC (platform:23a1000000.scaler):
+	/dev/video17
+
+Apple ProRes encoder (platform:48d000000.prores):
+	/dev/video11
+	/dev/video12
+
+MacBook Pro Camera (platform:580000000.isp):
+	/dev/video0
+	/dev/media0
+crw-rw----+ 1 root accel 261, 0 Dec 12 20:14 /dev/accel/accel0
+lrwxrwxrwx. 1 root root       0 Dec 12 20:14 /sys/class/accel/accel0/device/driver -> ../../../../bus/platform/drivers/ane_t6021
+--- nvme (read-only info) ---
+NAME    MODEL               SIZE ROTA
+nvme0n1 APPLE SSD AP1024Z 931.8G    0
+--- FINAL HEALTH ---
+GETENFORCE=Enforcing FAILED=0
+saved_entry=70e36b2ba01b46258c69ca005845f8cf-7.3.0-487fee35a842-48919956020.1-aurora-edge
+boot_success=1

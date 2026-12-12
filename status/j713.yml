@@ -451,6 +451,12 @@ features:
     note: no Thunderbolt/USB4 dock or tunnelled display attached at sweep time; needs
       a TB dock/eGPU passthrough monitor (hands)
     state: untested
+  touchid-external:
+    by: RyanTheTide
+    date: '2026-12-13'
+    note: No Magic Keyboard with Touch ID tested on J713 (needs hands); external Touch
+      ID driver tracked in https://github.com/aurora-silicon/linux/issues/4426.
+    state: untested
   touchid-internal:
     aura: 1.0.0b19
     by: RyanTheTide

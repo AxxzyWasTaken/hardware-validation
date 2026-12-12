@@ -1,0 +1,206 @@
+# K114s (MacBook Pro 14" M5 Pro, T6050, G17S B1) signed-default gpu-rt-mesh verification
+# Kernel: 7.3.0-487fee35a842-48919956020.1-aurora-edge | Stage 2: dev-b93a92cf49ae | FW: 27.2/27.2
+# Package: mesa-aurora-vulkan-drivers-26.3.0-45.fc44.aurora.aarch64 (rpm -V clean, Borealis ICD only)
+
+=== METADATA ===
+2026-12-13T00:05:49+11:00
+UNAME=7.3.0-487fee35a842-48919956020.1-aurora-edge
+CMDLINE=BOOT_IMAGE=(hd0,gpt5)/vmlinuz-7.3.0-487fee35a842-48919956020.1-aurora-edge rhgb quiet loglevel=3 rd.udev.log_level=3 systemd.show_status=auto user4k=on plymouth.ignore-serial-consoles root=UUID=92f8d532-95f0-463f-a714-afa920fae150 rootflags=subvol=root reserve_mem=4M:4096:oops ramoops.mem_name=oops ramoops.record_size=262144 ramoops.console_size=262144 ramoops.pmsg_size=0 ramoops.ecc=1 printk.always_kmsg_dump=1
+STAGE2=dev-b93a92cf49ae
+OS_FW=27.2
+SYS_FW=27.2
+GETENFORCE=Enforcing
+FAILED_UNITS=0
+RPM_MESA=mesa-aurora-vulkan-drivers-26.3.0-45.fc44.aurora.aarch64
+mesa-aurora-dri-drivers-26.3.0-45.fc44.aurora.aarch64
+mesa-aurora-libOpenCL-26.3.0-45.fc44.aurora.aarch64
+RPM_V_VULKAN=rc=0
+ICD_JSON={
+    "ICD": {
+        "api_version": "1.4.363",
+        "library_arch": "64",
+        "library_path": "/usr/lib64/libvulkan_asahi.so"
+    },
+    "file_format_version": "1.0.1"
+}
+GPU_DMESG_BEFORE=0
+=== VULKANINFO (Borealis ICD ONLY) ===
+'DISPLAY' environment variable not set... skipping surface info
+==========
+VULKANINFO
+==========
+
+Vulkan Instance Version: 1.4.341
+
+
+Instance Extensions: count = 25
+-------------------------------
+VK_EXT_acquire_drm_display             : extension revision 1
+VK_EXT_acquire_xlib_display            : extension revision 1
+VK_EXT_debug_report                    : extension revision 10
+VK_EXT_debug_utils                     : extension revision 2
+VK_EXT_direct_mode_display             : extension revision 1
+VK_EXT_display_surface_counter         : extension revision 1
+VK_EXT_headless_surface                : extension revision 1
+VK_EXT_surface_maintenance1            : extension revision 1
+VK_EXT_swapchain_colorspace            : extension revision 5
+VK_KHR_device_group_creation           : extension revision 1
+VK_KHR_display                         : extension revision 23
+VK_KHR_external_fence_capabilities     : extension revision 1
+VK_KHR_external_memory_capabilities    : extension revision 1
+VK_KHR_external_semaphore_capabilities : extension revision 1
+VK_KHR_get_display_properties2         : extension revision 1
+VK_KHR_get_physical_device_properties2 : extension revision 2
+VK_KHR_get_surface_capabilities2       : extension revision 1
+VK_KHR_portability_enumeration         : extension revision 1
+VK_KHR_surface                         : extension revision 25
+VK_KHR_surface_maintenance1            : extension revision 1
+VK_KHR_surface_protected_capabilities  : extension revision 1
+VK_KHR_wayland_surface                 : extension revision 6
+VK_KHR_xcb_surface                     : extension revision 6
+VK_KHR_xlib_surface                    : extension revision 6
+VK_LUNARG_direct_driver_loading        : extension revision 1
+
+Instance Layers:
+----------------
+
+Devices:
+========
+GPU0:
+	apiVersion         = 1.4.363
+	driverVersion      = 26.2.99
+	vendorID           = 0x10005
+	deviceID           = 0x6050
+	deviceType         = PHYSICAL_DEVICE_TYPE_INTEGRATED_GPU
+	deviceName         = Apple M5 Pro (G17S B1)
+	driverID           = UNKNOWN_VkDriverId_value35
+	driverName         = Borealis
+	driverInfo         = Mesa 26.3.0-devel (git-07d1abe6e6), Borealis, derived from Honeykrisp
+	conformanceVersion = 0.0.0.0
+	deviceUUID         = 64b64a7a-201e-0a9a-df19-765515b6d7c6
+	driverUUID         = 094c3415-b52e-21af-62a5-b589362d4371
+=== EXACT 4 EXTENSIONS & FEATURES (Borealis ICD ONLY) ===
+	apiVersion        = 1.4.363 (4211051)
+	deviceName        = Apple M5 Pro (G17S B1)
+	driverName                                           = Borealis
+	driverInfo                                           = Mesa 26.3.0-devel (git-07d1abe6e6), Borealis, derived from Honeykrisp
+	VK_EXT_mesh_shader                            : extension revision 1
+	VK_KHR_acceleration_structure                 : extension revision 13
+	VK_KHR_ray_query                              : extension revision 1
+	VK_KHR_ray_tracing_pipeline                   : extension revision 1
+VkPhysicalDeviceAccelerationStructureFeaturesKHR:
+-------------------------------------------------
+	accelerationStructure                                 = true
+	accelerationStructureCaptureReplay                    = false
+	accelerationStructureIndirectBuild                    = false
+	accelerationStructureHostCommands                     = false
+	descriptorBindingAccelerationStructureUpdateAfterBind = true
+
+VkPhysicalDeviceMeshShaderFeaturesEXT:
+--------------------------------------
+	taskShader                             = true
+	meshShader                             = true
+	multiviewMeshShader                    = true
+	primitiveFragmentShadingRateMeshShader = false
+	meshShaderQueries                      = true
+
+VkPhysicalDeviceRayQueryFeaturesKHR:
+------------------------------------
+	rayQuery = true
+
+VkPhysicalDeviceRayTracingPipelineFeaturesKHR:
+----------------------------------------------
+	rayTracingPipeline                                    = true
+	rayTracingPipelineShaderGroupHandleCaptureReplay      = true
+	rayTracingPipelineShaderGroupHandleCaptureReplayMixed = true
+	rayTracingPipelineTraceRaysIndirect                   = true
+	rayTraversalPrimitiveCulling                          = true
+
+=== GPUBENCH-RT-VK --test rt.rays & --test rt.scene (trace=pipeline) ===
+=== rt.rays (coherent, default) ===
+device: Apple M5 Pro (G17S B1) (Mesa 26.3.0-devel (git-07d1abe6e6), Borealis, derived from Honeykrisp)
+{"schema":"gpubench-result/1","lane":"rt","test":"rt.rays","params":{"kind":"coherent","rays":262144,"preset":"medium","mesh-tris":20000,"meshes":10,"instances":256,"water-tris":32768,"seed":1234,"tmax":400,"alpha":true},"mode":"queue","depth":1,"status":"ok","warmup_ms":300,"runs":5,"run_ms":250,"primary":"mrays_s","metrics":{"us_per_submit":{"unit":"us","better":"lower","median":157,"p5":157,"p95":157.7,"n":5,"samples":[157,157,157,157.8,157.6]},"mrays_s":{"unit":"Mray/s","better":"higher","median":1669.33,"p5":1661.79,"p95":1669.50,"n":5,"samples":[1669.54,1669.37,1669.33,1661.37,1663.44]},"latency_us":{"unit":"us","better":"lower","median":152.8,"p5":133.4,"p95":190.1,"n":7950},"record_cpu_us":{"unit":"us","better":"lower","median":0.959,"p5":0.875,"p95":1.041,"n":7950},"submit_cpu_us":{"unit":"us","better":"lower","median":7.893,"p5":7.75,"p95":8.5,"n":7950},"gpu_us":{"unit":"us","better":"lower","median":53.21,"p5":52.67,"p95":54.04,"n":4759},"gpu_gap_us":{"unit":"us","better":"lower","median":100.8,"p5":78.7,"p95":138.8,"n":4758},"us_per_submit_timed":{"unit":"us","better":"lower","median":157.7,"p5":157.4,"p95":157.8,"n":3,"samples":[157.7,157.4,157.8]},"mrays_s_gpu":{"unit":"Mray/s","better":"higher","median":4926.78,"p5":4850.75,"p95":4977.39,"n":4759}},"counts":{"submits":7950,"submits_timed":4759},"info":{"api":"vulkan","device":"Apple M5 Pro (G17S B1)","driver":"Mesa 26.3.0-devel (git-07d1abe6e6), Borealis, derived from Honeykrisp","scene_unique_tris":231820,"scene_instanced_tris":5128474,"scene_instances":272,"scene_build_gpu_ms":4.95},"elapsed_s":2.337}
+=== rt.scene (trace=pipeline) ===
+device: Apple M5 Pro (G17S B1) (Mesa 26.3.0-devel (git-07d1abe6e6), Borealis, derived from Honeykrisp)
+rt.scene: 231820 unique tris, 5128474 instanced tris, 272 instances, 26 BLAS
+pipelines created in 49.7 ms
+{"schema":"gpubench-result/1","lane":"rt","test":"rt.scene","params":{"preset":"medium","res":"1920x1080","mesh-tris":20000,"meshes":10,"instances":256,"water-tris":32768,"seed":1234,"tmax":400,"alpha":true,"blas":"refit","dyn-patches":4,"tlas":"rebuild","moving":0.1,"reflective":0.5,"rpp":1,"bounces":1,"shadows":true,"trace":"pipeline","camera":"fixed"},"mode":"queue","depth":2,"status":"ok","warmup_ms":1500,"runs":5,"run_ms":1000,"primary":"fps","metrics":{"fps":{"unit":"fps","better":"higher","median":460.2,"p5":460.1,"p95":460.5,"n":5,"samples":[460.2,460.4,460.2,460,460.5]},"fps_1pct_low":{"unit":"fps","better":"higher","median":452,"p5":451.4,"p95":452.8,"n":5,"samples":[452.3,452.9,451.3,451.6,452]},"frame_ms":{"unit":"ms","better":"lower","median":2.172,"p5":2.149,"p95":2.198,"n":2305},"latency_us":{"unit":"us","better":"lower","median":4329.90,"p5":4289.62,"p95":4371.97,"n":2305},"record_cpu_us":{"unit":"us","better":"lower","median":15.54,"p5":14.39,"p95":15.85,"n":2305},"submit_cpu_us":{"unit":"us","better":"lower","median":24.93,"p5":23.23,"p95":36.51,"n":2305},"fps_timed":{"unit":"fps","better":"higher","median":461.1,"p5":461.1,"p95":461.1,"n":3,"samples":[461.1,461.1,461.1]},"gpu_us":{"unit":"us","better":"lower","median":2167.75,"p5":2146.55,"p95":2192.29,"n":1386},"gpu_update_us":{"unit":"us","better":"lower","median":5.458,"p5":5.208,"p95":5.792,"n":1386},"gpu_as_us":{"unit":"us","better":"lower","median":142.5,"p5":140.2,"p95":147.1,"n":1386},"gpu_raster_us":{"unit":"us","better":"lower","median":1301.17,"p5":1284.96,"p95":1321.65,"n":1386},"gpu_rt_us":{"unit":"us","better":"lower","median":661.9,"p5":646.2,"p95":679.1,"n":1386},"gpu_composite_us":{"unit":"us","better":"lower","median":55.42,"p5":54.92,"p95":55.92,"n":1386},"mrays_s":{"unit":"Mray/s","better":"higher","median":3291.75,"p5":3207.99,"p95":3371.23,"n":1386}},"counts":{"frames":2305,"frames_timed":1386},"info":{"api":"vulkan","device":"Apple M5 Pro (G17S B1)","driver":"Mesa 26.3.0-devel (git-07d1abe6e6), Borealis, derived from Honeykrisp","scene":{"unique_tris":231820,"instanced_tris":5128474,"vertices":119794,"blas":26,"tlas_instances":272,"moving_instances":22,"dyn_patches":4,"draws":26},"as":{"blas_bytes":60854298,"tlas_bytes":92679,"init_scratch_bytes":63985664,"frame_scratch_bytes":2508160,"tlas_build_scratch_bytes":82772,"init_deform_gpu_ms":0.02562,"init_blas_gpu_ms":4.811,"init_tlas_gpu_ms":0.1108,"init_wall_ms":12.1,"blas_flags":"refit","tlas_flags":"rebuild"},"rays":{"primary_shadow":1188365,"reflection":664200,"secondary_shadow":326092,"per_frame":2178657,"reflective_pixel_frac":0.3203},"image_crc32":"ef87a587","timestamps":"on"},"thermal_before":{"macsmc_soc_die":40.9,"macsmc-battery":24.1,"soc-die-thermal":40.9},"thermal_after":{"macsmc_soc_die":53.9,"macsmc-battery":24.1,"soc-die-thermal":53.9},"elapsed_s":9.554}
+=== GPU DMESG ===
+0
+UNAME=7.3.0-487fee35a842-48919956020.1-aurora-edge ENFORCE=Enforcing FAILED=0
+=== GPUBENCH-RT-VK rt.scene (trace=query) ===
+{"schema":"gpubench-result/1","lane":"rt","test":"rt.scene","params":{"preset":"medium","res":"1920x1080","mesh-tris":20000,"meshes":10,"instances":256,"water-tris":32768,"seed":1234,"tmax":400,"alpha":true,"blas":"refit","dyn-patches":4,"tlas":"rebuild","moving":0.1,"reflective":0.5,"rpp":1,"bounces":1,"shadows":true,"trace":"query","camera":"fixed"},"mode":"queue","depth":2,"status":"ok","warmup_ms":1500,"runs":5,"run_ms":1000,"primary":"fps","metrics":{"fps":{"unit":"fps","better":"higher","median":463.7,"p5":463.4,"p95":464.2,"n":5,"samples":[463.6,463.9,463.7,463.4,464.3]},"fps_1pct_low":{"unit":"fps","better":"higher","median":454.1,"p5":427.6,"p95":454.7,"n":5,"samples":[453.4,421.1,454.7,454.1,454.4]},"frame_ms":{"unit":"ms","better":"lower","median":2.155,"p5":2.131,"p95":2.185,"n":2321},"latency_us":{"unit":"us","better":"lower","median":4296.01,"p5":4253.43,"p95":4344.44,"n":2321},"record_cpu_us":{"unit":"us","better":"lower","median":15.27,"p5":14.14,"p95":15.52,"n":2321},"submit_cpu_us":{"unit":"us","better":"lower","median":24.83,"p5":23.21,"p95":35.64,"n":2321},"fps_timed":{"unit":"fps","better":"higher","median":464.8,"p5":464.6,"p95":465.1,"n":3,"samples":[464.6,464.8,465.1]},"gpu_us":{"unit":"us","better":"lower","median":2149.96,"p5":2126.86,"p95":2176.01,"n":1396},"gpu_update_us":{"unit":"us","better":"lower","median":5.667,"p5":5.375,"p95":5.959,"n":1396},"gpu_as_us":{"unit":"us","better":"lower","median":143.7,"p5":140.9,"p95":148.1,"n":1396},"gpu_raster_us":{"unit":"us","better":"lower","median":1299.54,"p5":1283.01,"p95":1319.42,"n":1396},"gpu_rt_us":{"unit":"us","better":"lower","median":646.1,"p5":626.8,"p95":664.6,"n":1396},"gpu_composite_us":{"unit":"us","better":"lower","median":55.25,"p5":54.79,"p95":55.79,"n":1396},"mrays_s":{"unit":"Mray/s","better":"higher","median":3371.99,"p5":3278.02,"p95":3476.00,"n":1396}},"counts":{"frames":2321,"frames_timed":1396},"info":{"api":"vulkan","device":"Apple M5 Pro (G17S B1)","driver":"Mesa 26.3.0-devel (git-07d1abe6e6), Borealis, derived from Honeykrisp","scene":{"unique_tris":231820,"instanced_tris":5128474,"vertices":119794,"blas":26,"tlas_instances":272,"moving_instances":22,"dyn_patches":4,"draws":26},"as":{"blas_bytes":60854298,"tlas_bytes":92679,"init_scratch_bytes":63985664,"frame_scratch_bytes":2508160,"tlas_build_scratch_bytes":82772,"init_deform_gpu_ms":0.02471,"init_blas_gpu_ms":4.878,"init_tlas_gpu_ms":0.1122,"init_wall_ms":239,"blas_flags":"refit","tlas_flags":"rebuild"},"rays":{"primary_shadow":1188365,"reflection":664200,"secondary_shadow":326092,"per_frame":2178657,"reflective_pixel_frac":0.3203},"image_crc32":"3d294d0e","timestamps":"on"},"thermal_before":{"macsmc_soc_die":37.6,"macsmc-battery":24.0,"soc-die-thermal":37.6},"thermal_after":{"macsmc_soc_die":50.6,"macsmc-battery":24.0,"soc-die-thermal":50.6},"elapsed_s":9.778}
+=== DEQP-VK MESH SHADER DRAW ===
+
+Test case 'dEQP-VK.mesh_shader.ext.smoke.shader_objects.shared_frag_shader_extra_input'..
+  Pass (Pass)
+
+Test case 'dEQP-VK.mesh_shader.ext.smoke.shader_objects.shared_frag_shader_mesh_first'..
+  Pass (Pass)
+
+Test case 'dEQP-VK.mesh_shader.ext.smoke.shader_objects.shared_frag_shader_mesh_first_extra_input'..
+  Pass (Pass)
+
+Test case 'dEQP-VK.mesh_shader.ext.smoke.shader_objects.shared_frag_shader_primid'..
+  Pass (Pass)
+
+Test case 'dEQP-VK.mesh_shader.ext.smoke.shader_objects.shared_frag_shader_primid_extra_input'..
+  Pass (Pass)
+
+Test case 'dEQP-VK.mesh_shader.ext.smoke.shader_objects.shared_frag_shader_primid_mesh_first'..
+  Pass (Pass)
+
+Test case 'dEQP-VK.mesh_shader.ext.smoke.shader_objects.shared_frag_shader_primid_mesh_first_extra_input'..
+  Pass (Pass)
+
+DONE!
+
+Test run totals:
+  Passed:        61/67 (91.0%)
+  Failed:        0/67 (0.0%)
+  Not supported: 6/67 (9.0%)
+  Warnings:      0/67 (0.0%)
+  Waived:        0/67 (0.0%)
+=== DEQP-VK RAY TRACING PIPELINE trace_rays_cmds ===
+  Pass (Pass)
+
+Test case 'dEQP-VK.ray_tracing_pipeline.trace_rays_cmds.indirect_gpu.0_0_0'..
+  Pass (Pass)
+
+Test case 'dEQP-VK.ray_tracing_pipeline.trace_rays_cmds.indirect_gpu.0_1_1'..
+  Pass (Pass)
+
+Test case 'dEQP-VK.ray_tracing_pipeline.trace_rays_cmds.indirect_gpu.11_13_1'..
+  Pass (Pass)
+
+Test case 'dEQP-VK.ray_tracing_pipeline.trace_rays_cmds.indirect_gpu.11_13_5'..
+  Pass (Pass)
+
+Test case 'dEQP-VK.ray_tracing_pipeline.trace_rays_cmds.indirect_gpu.11_1_1'..
+  Pass (Pass)
+
+Test case 'dEQP-VK.ray_tracing_pipeline.trace_rays_cmds.indirect_gpu.1_0_1'..
+  Pass (Pass)
+
+Test case 'dEQP-VK.ray_tracing_pipeline.trace_rays_cmds.indirect_gpu.1_1_0'..
+  Pass (Pass)
+
+Test case 'dEQP-VK.ray_tracing_pipeline.trace_rays_cmds.indirect_gpu.8_1_1'..
+  Pass (Pass)
+
+Test case 'dEQP-VK.ray_tracing_pipeline.trace_rays_cmds.indirect_gpu.8_8_1'..
+  Pass (Pass)
+
+Test case 'dEQP-VK.ray_tracing_pipeline.trace_rays_cmds.indirect_gpu.8_8_8'..
+  Pass (Pass)
+
+DONE!
+
+Test run totals:
+  Passed:        30/30 (100.0%)
+  Failed:        0/30 (0.0%)
+  Not supported: 0/30 (0.0%)
+  Warnings:      0/30 (0.0%)
+  Waived:        0/30 (0.0%)
+=== GPU DMESG AFTER ===
+GPU_DMESG_AFTER=0

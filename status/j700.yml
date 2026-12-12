@@ -133,9 +133,8 @@ features:
       Vulkan used the A18 Pro GPU. Zero GPU faults, oops, WARN or firmware refusals.
       The saved default was restored. The run covered boot and display on 26.6.2.
       Sleep remains unverified. The 27.2 diagnostic trials with AVE DART disabled
-      reached SSH but the DCP crashed and display binding failed with -19.
-      See the stub-272 evidence for the two diagnostic runs.
-      Earlier 26.6.2 result at https://github.com/aurora-silicon/linux/pull/5017#issuecomment-7594262167'
+      reached SSH but the DCP crashed and display binding failed with -19. See the
+      stub-272 evidence for the two diagnostic runs. Earlier 26.6.2 result at https://github.com/aurora-silicon/linux/pull/5017#issuecomment-7594262167'
     state: working
   display-audio:
     aura: 1.0.0b19
@@ -156,6 +155,12 @@ features:
     note: 'MSI over USB-C DP: 2560x1440 @ 144 Hz, HDR (BT2020, 12 bpc); Neo drives
       one external display (Ryan confirmed on the panel)'
     state: working
+  factory-data:
+    by: RyanTheTide
+    date: '2026-12-13'
+    note: Pending saved-ESP FactoryData comparison (https://github.com/aurora-silicon/aurora-installer/pull/399)
+      once the J700 27.2 handover completes.
+    state: untested
   gpu:
     date: '2026-12-10'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261210-kernel-aurora-58-refresh.log
@@ -345,6 +350,12 @@ features:
       The trial reached SSH with AVE DART omitted. Linux DCP crashed and display binding
       failed with -19. This row covers the two firmware versions only.
     state: working
+  touchid-external:
+    by: RyanTheTide
+    date: '2026-12-13'
+    note: No Magic Keyboard with Touch ID tested on J700 (needs hands); external Touch
+      ID driver tracked in https://github.com/aurora-silicon/linux/issues/4426.
+    state: untested
   touchid-internal:
     aura: 1.0.0b19
     by: RyanTheTide

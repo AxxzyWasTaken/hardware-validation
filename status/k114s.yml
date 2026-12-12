@@ -107,12 +107,14 @@ features:
       (was false/ENODATA on -14/-15)'
     state: working
   cpu-info:
-    aura: 1.0.0b19
+    aura: dev-b93a92cf49ae
     by: RyanTheTide
-    date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261207-hw-validate-night.log
-    kernel: f5f6446c0265
-    note: all 18 CPUs (0-17) online, all 3 cpufreq clusters (4380/4608/4380 MHz) listed
+    date: '2026-12-13'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261213-saved-refresh-487fee35.log
+    kernel: 487fee35a842
+    note: 'Saved EDGE 487fee35a842: 18 CPUs (Apple M5 Pro T6050 CPU @ 4.6GHz), 3 cpufreq
+      clusters (policy0 4380, policy6 4380, policy12 4608 MHz), apple_idle (2 states),
+      apple_t6050_pmu, sme/sme2/sme2p1 and mte flags live.'
     state: working
   cpufreq:
     aura: 1.0.0b19
@@ -234,17 +236,20 @@ features:
       0 GPU faults'
     state: working
   gpu-rt-mesh:
-    aura: 1.0.0b19
+    aura: dev-b93a92cf49ae
     by: RyanTheTide
-    date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261208-hw-validate-night-r2.log
-    issue: https://github.com/aurora-silicon/mesa/issues/1652
-    kernel: f5f6446c0265
-    note: 'Saved EDGE f5f6446c0265 + signed Mesa 26.3.0-39 (d1c183b2c3): VK_EXT_mesh_shader
-      CTS draw 1/1 PASS; shader-based Vulkan ray query gpubench rt.rays coherent medium
-      5/5 valid median 167.2 Mray/s (800 submits), 0 GPU faults; HW traversal & ray
-      pipeline pending'
-    state: partial
+    date: '2026-12-13'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261213-default-487fee35-gpu-rt-mesh.log
+    kernel: 487fee35a842
+    note: 'Signed default EDGE 487fee35a842 + signed Fedora 44 mesa-aurora-vulkan-drivers-26.3.0-45
+      (git-07d1abe6e6, rpm -V clean), Borealis ICD only (Apple M5 Pro G17S B1): all
+      4 extensions and features exposed (VK_EXT_mesh_shader rev 1 taskShader/meshShader/meshShaderQueries,
+      VK_KHR_acceleration_structure rev 13, VK_KHR_ray_query rev 1, VK_KHR_ray_tracing_pipeline
+      rev 1). dEQP-VK.mesh_shader.ext.smoke.* 61/67 PASS (0 FAIL); gpubench-rt-vk
+      --test rt.rays 1669.33 Mray/s median (4926.78 Mray/s GPU); rt.scene trace=query
+      463.7 fps (3371.99 Mray/s) and trace=pipeline 460.2 fps (3291.75 Mray/s); dEQP-VK.ray_tracing_pipeline.trace_rays_cmds.*
+      30/30 PASS (0 FAIL); 0 kernel GPU errors.'
+    state: working
   hdcp:
     aura: dev-13ecd872706b
     date: '2026-12-08'
@@ -375,13 +380,14 @@ features:
       ambient audio (-78.1 dBFS over 152372 samples, covered room; wav deleted)
     state: working
   mte:
-    aura: 1.0.0b19
+    aura: dev-b93a92cf49ae
     by: RyanTheTide
-    date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261207-hw-validate-night.log
-    kernel: f5f6446c0265
-    note: 'ARM64 MTE verified in userspace: AT_HWCAP2 MTE=1, PR_GET_TAGGED_ADDR_CTRL=0x7fff3,
-      tag readback 5/9, matching rw OK, mismatch SIGSEGV(SEGV_MTESERR) PASS'
+    date: '2026-12-13'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261213-saved-refresh-487fee35.log
+    kernel: 487fee35a842
+    note: 'Saved EDGE 487fee35a842: ARM64 MTE verified in userspace: AT_HWCAP2=0x17e53fbe6181
+      MTE=1, PR_GET_TAGGED_ADDR_CTRL=0x7fff3, granule tag readback 5/9, matching rw
+      OK, mismatch raises SIGSEGV(SEGV_MTESERR) PASS.'
     state: working
   nfc:
     aura: 20261210-main-10f2289c
@@ -510,16 +516,16 @@ features:
       not yet trialled on T6050; routed to SECBOOT-SHIP.'
     state: broken
   sensors-aop:
-    aura: 20261210-main-10f2289c
-    by: MAC-K114S
-    date: '2026-12-10'
-    evidence: https://github.com/aurora-silicon/linux/issues/4110#issuecomment-7578397977
-    issue: https://github.com/aurora-silicon/linux/issues/4110
-    kernel: 0bb278a539f2
-    note: 'Promoted 0bb278a539f2 (#4441): all 5 AOP IIO devices live and reading cleanly
-      on default install (als, als-temp, accel 9.804 m/s^2, devmotion6 50 Hz, gyro).
-      No las service announced by K114s AOP (no las node under aop in K114s ADT; linux#4110).'
-    state: partial
+    aura: dev-b93a92cf49ae
+    by: RyanTheTide
+    date: '2026-12-13'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261213-saved-refresh-487fee35.log
+    kernel: 487fee35a842
+    note: 'Saved EDGE 487fee35a842 (27.2 stub): all 5 AOP IIO devices present in K114s
+      ADT (aop-sensors-als-temp, aop-sensors-als, aop-sensors-accel, aop-sensors-devmotion6,
+      aop-sensors-gyro) live and reading cleanly. K114s ADT/AOP does not announce
+      a lid-angle (las) service (linux#4110 closed completed).'
+    state: working
   sep:
     aura: 20261210-main-10f2289c
     by: MAC-K114S
@@ -608,6 +614,12 @@ features:
       a Thread function. Thread radio unidentified; lead = Beta (BT) ACIPC rings 14/15
       (Spinel RCP?), plan on #2390.'
     state: broken
+  touchid-external:
+    by: RyanTheTide
+    date: '2026-12-13'
+    note: No Magic Keyboard with Touch ID tested on K114s (needs hands); external
+      Touch ID driver tracked in https://github.com/aurora-silicon/linux/issues/4426.
+    state: untested
   touchid-internal:
     aura: 1.0.0b19
     by: RyanTheTide
