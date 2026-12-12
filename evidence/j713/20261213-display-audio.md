@@ -35,3 +35,19 @@ the packaged J713 device tree. All four external connectors reported
 zero EDID bytes and both audio jacks were off. No playback or GNOME
 selection took place on this visit. The playback result above applies
 to the earlier kernel.
+
+## Disconnected monitor names on 13 December
+
+At 10:09 and 10:10 AEDT on the same saved 3ab95c81 kernel, each PCM
+exposed the [ELD control](https://github.com/aurora-silicon/linux/blob/3ab95c81a636/drivers/gpu/drm/apple/audio.c#L2003-L2036).
+All 128 bytes read zero on each card. For each observation the jack
+reported off both before and after reading the desktop PipeWire graph.
+
+| ALSA card | PCM ELD bytes set | PipeWire ALSA devices for card | Output sinks for card |
+| --- | ---: | ---: | ---: |
+| 8 | 0 of 128 | 1 | 0 |
+| 9 | 0 of 128 | 1 | 0 |
+
+All four external connectors were disconnected. These reads verify that
+the controls exist and have no stale name at idle. Naming after hotplug
+and playback on this build still need a powered external monitor.

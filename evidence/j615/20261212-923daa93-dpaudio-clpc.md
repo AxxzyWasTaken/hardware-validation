@@ -39,6 +39,16 @@ J615 device tree. This establishes that the saved boot has the playback
 drivers and PCM missing from the original report. The Plugable dock was
 absent during the visit. No PCM was opened and no GNOME selection was tested.
 
+### Disconnected monitor name on 13 December
+
+At 10:10 AEDT on the same kernel, all 128 bytes of the card 8 PCM
+`ELD` control read zero. The HDMI/DP jack reported off before and after
+reading the active desktop's PipeWire graph. The graph contained one
+ALSA device for card 8 and no sink for that card. Both DP connectors
+were disconnected. This establishes the baseline for checking whether
+a stale name survives a dock unplug. The dock was absent throughout,
+so the unplug and reconnect test is still open.
+
 ## GPU limit
 
 Ran `glmark2-es2-wayland --off-screen -b terrain:duration=8` three times under Wayland on Apple M3 (G15G C0). Only the kernel `apple-clpc` platform profile changed for the middle run. The desktop stayed balanced with zero profile holds. This checks the [kernel GPU limit](https://github.com/aurora-silicon/linux/issues/4306). It leaves the desktop profile switch untested.
