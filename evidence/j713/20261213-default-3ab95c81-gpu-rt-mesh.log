@@ -1,0 +1,161 @@
+=== 0. SYSTEM & PACKAGE PROVENANCE ===
+DATE=2026-12-12T13:03:37+00:00
+KERNEL=7.3.0-3ab95c81a636-48483219110.1-aurora-edge
+CMDLINE=BOOT_IMAGE=(hd0,gpt5)/vmlinuz-7.3.0-3ab95c81a636-48483219110.1-aurora-edge root=UUID=8e752aa9-0c72-48b4-bbb6-19b39a3d9750 ro rootflags=subvol=root rhgb quiet loglevel=3 rd.udev.log_level=3 systemd.show_status=auto plymouth.ignore-serial-consoles panic=10 systemd.watchdog_sec=60
+COMPAT=apple,j713 apple,t8132 apple,arm-platform 
+AURA_STAGE2=dev-b93a92cf49ae
+OSFW=27.2
+SYSFW=27.2
+GRUB_SAVED=saved_entry=ff2dc8b6098d48e3bee7933f68d3f4c4-7.3.0-3ab95c81a636-48483219110.1-aurora-edge
+GRUB_NEXT=next_entry=
+GRUB_BOOT_SUCCESS=boot_success=1
+SELINUX=Enforcing FAILED=0
+mesa-aurora-dri-drivers-26.3.0-45.fc45.aurora.aarch64
+mesa-aurora-filesystem-26.3.0-45.fc45.aurora.aarch64
+mesa-aurora-libOpenCL-26.3.0-45.fc45.aurora.aarch64
+mesa-aurora-va-drivers-26.3.0-45.fc45.aurora.aarch64
+mesa-aurora-vulkan-drivers-26.3.0-45.fc45.aurora.aarch64
+mesa-aurora-vulkan-lavapipe-26.3.0-45.fc45.aurora.aarch64
+RPM_V_RC=0
+GPU_ERR_PRE=0
+=== 1. VULKANINFO BOREALIS (GPU0 ONLY, NO ENV OVERRIDES) ===
+GPU0:
+	apiVersion        = 1.4.363 (4211051)
+	driverVersion     = 26.2.99 (109060195)
+	vendorID          = 0x10005
+	deviceID          = 0x8132
+	deviceType        = PHYSICAL_DEVICE_TYPE_INTEGRATED_GPU
+	deviceName        = Apple M4 (G16G B0)
+	maxTaskWorkGroupTotalCount            = 4194304
+	maxTaskWorkGroupCount: count = 3
+	maxTaskWorkGroupInvocations           = 1024
+	maxTaskWorkGroupSize: count = 3
+	maxMeshWorkGroupTotalCount            = 4194304
+	maxMeshWorkGroupCount: count = 3
+	maxMeshWorkGroupInvocations           = 1024
+	maxMeshWorkGroupSize: count = 3
+	driverName                                           = Borealis
+	driverInfo                                           = Mesa 26.3.0-devel (git-07d1abe6e6), Borealis, derived from Honeykrisp
+	VK_EXT_mesh_shader                            : extension revision 1
+	VK_KHR_acceleration_structure                 : extension revision 13
+	VK_KHR_ray_query                              : extension revision 1
+	VK_KHR_ray_tracing_pipeline                   : extension revision 1
+VkPhysicalDeviceAccelerationStructureFeaturesKHR:
+-------------------------------------------------
+	accelerationStructure                                 = true
+	accelerationStructureCaptureReplay                    = true
+	accelerationStructureIndirectBuild                    = true
+	accelerationStructureHostCommands                     = true
+	descriptorBindingAccelerationStructureUpdateAfterBind = true
+
+VkPhysicalDeviceMeshShaderFeaturesEXT:
+--------------------------------------
+	taskShader                             = true
+	meshShader                             = true
+	multiviewMeshShader                    = true
+	primitiveFragmentShadingRateMeshShader = false
+	meshShaderQueries                      = true
+
+VkPhysicalDeviceRayQueryFeaturesKHR:
+------------------------------------
+	rayQuery = true
+
+VkPhysicalDeviceRayTracingPipelineFeaturesKHR:
+----------------------------------------------
+	rayTracingPipeline                                    = true
+	rayTracingPipelineShaderGroupHandleCaptureReplay      = true
+	rayTracingPipelineShaderGroupHandleCaptureReplayMixed = true
+	rayTracingPipelineTraceRaysIndirect                   = true
+	rayTraversalPrimitiveCulling                          = true
+
+=== 2. GPUBENCH-RT-VK (rt.rays, DEFAULT ENV) ===
+gpubench-rt-vk: ray-tracing benchmarks (Solar Bay-style scene and RT micro-tests)
+
+Executor interface:
+  --info | --list | --test rt.scene|rt.asbuild|rt.rays|rt.trav
+  --depths 1,2,..  --mode queue  --param key=value (repeatable)
+  --warmup-ms N  --runs N  --run-ms N  --timestamps on|off  --device N
+Run controls: --frames N (fixed submissions per window), --png PATH, --shader-stats, --tag T,
+  --stamps pass|frame (rt.scene timed pass: per-pass stamps, default, or frame start/end only),
+  --window [--window-seconds N], --verbose, --preset-file PATH, --list-presets
+Scene parameters (--param k=v or --k v):
+  preset=raster|light|medium|solarbay|heavy|extreme  res=WxH|720p|1080p|1440p|2160p
+  mesh-tris meshes instances water-tris  blas=static|refit|rebuild dyn-patches
+  tlas=static|refit|rebuild moving  reflective rpp bounces shadows tmax alpha
+  trace=query|pipeline camera=fixed|orbit seed
+rt.asbuild: kind=blas|refit|tlas build=fasttrace|fastbuild tris=N compact=0|1
+rt.rays: kind=coherent|incoherent rays=N (+ scene geometry parameters)
+rt.trav: kind=miss|single|comb|grid|gap tris=N eps=E rays=N (synthetic geometry, common/trav.h)
+unexpected argument -f
+device: Apple M4 (G16G B0) (Mesa 26.3.0-devel (git-07d1abe6e6), Borealis, derived from Honeykrisp)
+{"schema":"gpubench-result/1","lane":"rt","test":"rt.rays","params":{"kind":"coherent","rays":262144,"preset":"medium","mesh-tris":20000,"meshes":10,"instances":256,"water-tris":32768,"seed":1234,"tmax":400,"alpha":true},"mode":"queue","depth":1,"status":"ok","warmup_ms":300,"runs":5,"run_ms":250,"primary":"mrays_s","metrics":{"us_per_submit":{"unit":"us","better":"lower","median":499.5,"p5":446.8,"p95":504.1,"n":5,"samples":[439.4,476.7,505,499.5,500.5]},"mrays_s":{"unit":"Mray/s","better":"higher","median":524.8,"p5":520.1,"p95":587.3,"n":5,"samples":[596.6,549.9,519.1,524.8,523.8]},"latency_us":{"unit":"us","better":"lower","median":493.5,"p5":429.2,"p95":526.5,"n":2591},"record_cpu_us":{"unit":"us","better":"lower","median":4.125,"p5":1.041,"p95":4.333,"n":2591},"submit_cpu_us":{"unit":"us","better":"lower","median":30.81,"p5":6.75,"p95":32.74,"n":2591},"gpu_us":{"unit":"us","better":"lower","median":245.5,"p5":243,"p95":249.1,"n":1485},"gpu_gap_us":{"unit":"us","better":"lower","median":255.8,"p5":228.2,"p95":329.1,"n":1484},"us_per_submit_timed":{"unit":"us","better":"lower","median":506.8,"p5":502.9,"p95":507.6,"n":3,"samples":[507.7,502.4,506.8]},"mrays_s_gpu":{"unit":"Mray/s","better":"higher","median":1067.80,"p5":1052.44,"p95":1078.78,"n":1485}},"counts":{"submits":2591,"submits_timed":1485},"info":{"api":"vulkan","device":"Apple M4 (G16G B0)","driver":"Mesa 26.3.0-devel (git-07d1abe6e6), Borealis, derived from Honeykrisp","scene_unique_tris":231820,"scene_instanced_tris":5128474,"scene_instances":272,"scene_build_gpu_ms":6.682},"elapsed_s":2.542}
+=== 3. DEQP-VK DEVICE PROOF (GPU0, DEFAULT ENV) ===
+Writing test log into /var/lib/aurora-test/mac-j713-rt-mesh/device.qpa
+dEQP Core vulkan-cts-1.4.7.1-2-g3fd4ea318fe2a2ec320371ef555a78b947bc9edc (0x3fd4ea31) starting..
+  target implementation = 'Default'
+
+Test case 'dEQP-VK.info.device'..
+  Pass (Not validated)
+
+DONE!
+
+Test run totals:
+  Passed:        1/1 (100.0%)
+  Failed:        0/1 (0.0%)
+  Not supported: 0/1 (0.0%)
+  Warnings:      0/1 (0.0%)
+  Waived:        0/1 (0.0%)
+#sessionInfo deviceName Apple M4 (G16G B0)
+deviceName: Apple M4 (G16G B0)
+=== 4. DEQP-VK MESH SHADER SMOKE & DRAW (GPU0, DEFAULT ENV) ===
+
+Test case 'dEQP-VK.mesh_shader.ext.smoke.shader_objects.shared_frag_shader_primid_mesh_first'..
+  Pass (Pass)
+
+Test case 'dEQP-VK.mesh_shader.ext.smoke.shader_objects.shared_frag_shader_primid_mesh_first_extra_input'..
+  Pass (Pass)
+
+DONE!
+
+Test run totals:
+  Passed:        61/67 (91.0%)
+  Failed:        0/67 (0.0%)
+  Not supported: 6/67 (9.0%)
+  Warnings:      0/67 (0.0%)
+  Waived:        0/67 (0.0%)
+Writing test log into /var/lib/aurora-test/mac-j713-rt-mesh/mesh_draw.qpa
+dEQP Core vulkan-cts-1.4.7.1-2-g3fd4ea318fe2a2ec320371ef555a78b947bc9edc (0x3fd4ea31) starting..
+  target implementation = 'Default'
+
+Test case 'dEQP-VK.mesh_shader.ext.misc.single_triangle'..
+  Pass (Pass)
+
+DONE!
+
+Test run totals:
+  Passed:        1/1 (100.0%)
+  Failed:        0/1 (0.0%)
+  Not supported: 0/1 (0.0%)
+  Warnings:      0/1 (0.0%)
+  Waived:        0/1 (0.0%)
+=== 5. DEQP-VK RAY TRACING PIPELINE trace_rays_cmds (GPU0, DEFAULT ENV) ===
+
+Test case 'dEQP-VK.ray_tracing_pipeline.trace_rays_cmds.indirect_gpu.8_8_1'..
+  Pass (Pass)
+
+Test case 'dEQP-VK.ray_tracing_pipeline.trace_rays_cmds.indirect_gpu.8_8_8'..
+  Pass (Pass)
+
+DONE!
+
+Test run totals:
+  Passed:        30/30 (100.0%)
+  Failed:        0/30 (0.0%)
+  Not supported: 0/30 (0.0%)
+  Warnings:      0/30 (0.0%)
+  Waived:        0/30 (0.0%)
+=== 6. POST-RUN KERNEL GPU ERRORS & HEALTH ===
+GPU_ERR_POST=0
+GPU_ERR_NEW=0
+DMESG_NEW_GPU_LINES:
+SELINUX_POST=Enforcing FAILED_POST=0

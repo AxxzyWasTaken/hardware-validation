@@ -198,14 +198,18 @@ features:
     note: EDGE cut c12122302-e172b15c
     state: working
   gpu-rt-mesh:
-    aura: dev-13ecd872706b
-    date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261208-hw-validate-r3-84734bd0.log
-    issue: https://github.com/aurora-silicon/mesa/issues/1652
-    kernel: 84734bd09c79
-    note: 'Released EDGE 84734bd09c79 + Borealis Mesa 26.3.0: gpubench-rt-vk rt.rays
-      523.6 Mray/s (1038.7 Mray/s gpu), 0 GPU faults; HW mesh shader absent'
-    state: partial
+    aura: dev-b93a92cf49ae
+    date: '2026-12-13'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261213-default-3ab95c81-gpu-rt-mesh.log
+    kernel: 3ab95c81a636
+    note: 'Signed default EDGE 3ab95c81a636 + mesa-aurora-vulkan-drivers 26.3.0-45
+      (git-07d1abe6e6), default cmdline, zero overlays: Borealis Apple M4 (G16G B0)
+      exposes VK_EXT_mesh_shader (taskShader/meshShader/meshShaderQueries), VK_KHR_acceleration_structure,
+      VK_KHR_ray_query, VK_KHR_ray_tracing_pipeline; dEQP-VK.mesh_shader.ext.smoke.*
+      61/67 PASS (0 FAIL, 6 Not supported), single_triangle 1/1 PASS, gpubench-rt-vk
+      rt.rays 524.8 Mray/s (1067.80 Mray/s GPU), dEQP-VK.ray_tracing_pipeline.trace_rays_cmds.*
+      30/30 PASS, 0 GPU faults.'
+    state: working
   hdcp:
     aura: dev-13ecd872706b
     date: '2026-12-08'
