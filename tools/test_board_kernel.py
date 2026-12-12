@@ -18,6 +18,10 @@ class BoardKernelTest(unittest.TestCase):
             ("f5f6446c", "f5f6446c"),
             ("f5f6446c02653b0458d25d8f89b6d3977944c492", "f5f6446c0265"),
             ("7.3.0-58.fc44 | trial\nA", "7.3.0-58.fc44 &#124; trial A"),
+            (r"a\|b", "a&#124;b"),
+            (r"a\\|b", "a&#92;&#124;b"),
+            ("7.3.0-aurora&#124;A", "7.3.0-aurora&amp;#124;A"),
+            ("7.3.0-aurora`a|b`", "7.3.0-aurora&#96;a&#124;b&#96;"),
             (None, ""),
         ]
         board = {"id": "j700", "name": "MacBook Neo", "group": "A18 Pro"}
