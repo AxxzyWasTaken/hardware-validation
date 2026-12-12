@@ -57,11 +57,13 @@ features:
       0 failed units.'
     state: working
   boot:
+    aura: dev-b93a92cf49ae
     date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/linux/pull/5477#issuecomment-7655685894
-    note: k-1213b (7.3.0-trb1213b, cloud-build 48983888977, 12 disjoint PRs) matched-DTB
-      boot + glmark2 (23388-23484) + s2idle (22s) + CLPC + ANE + WiFi + DART PASS,
-      0 kerrs/warnings
+    evidence: https://github.com/aurora-silicon/u-boot/pull/95#issuecomment-7656577859
+    kernel: 7.3.0-876e1144deec-48614616166.1-aurora-edge
+    note: 'u-boot#95 (f0e858c173db, 2nd family T6040) Stage 2 aura-try one-shot PASS:
+      dual-display eDP-1+HDMI-A-1 handoff_errors=0, simpledrm_active=0, glmark2=23404,
+      Enforcing, 0 failed, byte-identical restore.'
     state: working
   cam-privacy-led:
     aura: dev-13ecd872706b

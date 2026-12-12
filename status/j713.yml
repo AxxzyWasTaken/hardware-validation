@@ -21,13 +21,12 @@ features:
       vs reference YUV'
     state: working
   battery:
-    aura: 1.0.0b19
-    by: RyanTheTide
-    date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261207-hw-validate-night.log
-    kernel: f5f6446c0265
-    note: capacity 100% Full, 113 cycles; charge_control_end_threshold 80 written,
-      read back 80, restored 100
+    date: '2026-12-13'
+    evidence: https://github.com/aurora-silicon/fedora-aurora/pull/740#issuecomment-7656589034
+    kernel: 7.3.0-3ab95c81a636-48483219110.1-aurora-edge
+    note: 'fedora-aurora#740 (0a1a6e202f63) F45 upower-1.91.5-5 process-local check:
+      6 UPower devices, macsmc-battery fully-charged (48.29/50.33 Wh), 0 RPM/ldd errs,
+      Enforcing.'
     state: working
   bench-cpu:
     aura: 1.0.0b19
