@@ -199,10 +199,11 @@ features:
       missing from this existing installation.
     state: working
   gpu:
-    date: '2026-12-12'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261212-edge-c12122302-e172b15c.log
-    kernel: e172b15ca8b4
-    note: EDGE cut c12122302-e172b15c
+    date: '2026-12-13'
+    evidence: https://github.com/aurora-silicon/mesa/pull/2211#issuecomment-7652236518
+    kernel: 876e1144deec
+    note: mesa#2211 sparse MSAA 2x/4x (+22 CTS PASS) + mesa#2150 1024-pool budget
+      PASS
     state: working
   gpu-rt-mesh:
     aura: dev-13ecd872706b
