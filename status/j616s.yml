@@ -188,10 +188,12 @@ features:
       missing from this existing installation.
     state: working
   gpu:
+    aura: dev-b93a92cf49ae
     date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261213-edge-c12130303-51ff4573.log
-    kernel: 51ff45735c5e
-    note: EDGE cut c12130303-51ff4573
+    evidence: https://github.com/aurora-silicon/mesa/pull/2412#issuecomment-7658512447
+    kernel: 7.3.0-876e1144deec-48614616166.1-aurora-edge
+    note: mesa#2412 (4722d2872ec0, 146/146 Pass) + mesa#2205 (245/489 Pass) + aurora-lily#164
+      (44/44 Pass) Borealis Vulkan A/B on G16S B1, 0 diffs/dmesg.
     state: working
   gpu-rt-mesh:
     aura: dev-b93a92cf49ae
