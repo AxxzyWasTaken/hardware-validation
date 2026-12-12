@@ -189,13 +189,11 @@ features:
     state: working
   gpu:
     aura: dev-b93a92cf49ae
-    by: RyanTheTide
     date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261213-mesa2567-coverage.md
+    evidence: https://github.com/aurora-silicon/mesa/pull/2562#issuecomment-7661397858
     kernel: 876e1144deec
-    note: Saved Linux, 27.2 stub. Per-process Mesa b9dd1cf063e matched Lavapipe on
-      40 draw pairs with discard, demote and derivatives. No GPU errors. Separate
-      from the J614c game report.
+    note: 'Exact-head mesa#2562 (76d7410c7ba2 vs 5bf782e98684) G16S B1 Borealis CTS
+      A/B: 109->117/123 Pass (8/8 Fail->Pass mesh shared_frag), 0 regressions/dmesg.'
     state: working
   gpu-rt-mesh:
     aura: dev-b93a92cf49ae

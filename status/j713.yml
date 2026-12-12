@@ -176,10 +176,12 @@ features:
       including 1 iCCl. Separate ISP check against 26B123 matched 10/10.
     state: working
   gpu:
+    aura: dev-b93a92cf49ae
     date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261213-edge-c12130702-5f4aa312.log
+    evidence: https://github.com/aurora-silicon/mesa/pull/2562#issuecomment-7661397858
     kernel: 5f4aa31214b4
-    note: EDGE cut c12130702-5f4aa312
+    note: 'Exact-head mesa#2562 (76d7410c7ba2 vs 5bf782e98684) G16G B0 Borealis CTS
+      A/B: 109->117/123 Pass (8/8 Fail->Pass mesh shared_frag), 0 regressions/dmesg.'
     state: working
   gpu-rt-mesh:
     aura: dev-b93a92cf49ae
