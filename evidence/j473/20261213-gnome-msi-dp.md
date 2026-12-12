@@ -83,3 +83,18 @@ The probe exited successfully. The original default stayed selected,
 both display PCMs closed, and the display returned to power save mode 3.
 This test measured the digital playback path only. It did not measure
 the monitor’s analog output.
+
+## Separate player and sink counters
+
+The 620-second test above recorded the sink error counter and ALSA
+position. A player can miss a deadline while the sink continues to run.
+A separate 22-second check on the same kernel recorded both counters
+on the MSI display.
+
+Two active stereo links connected the player (91) to the named DP sink
+(82). Both reported zero errors in all 22 observations, including 21
+running samples at 48 kHz. The PCM advanced continuously for 20 measured
+seconds. The DP-2 connector, EDID and ELD product, ALSA card and PipeWire
+sink object matched before and after the check. Both display PCMs closed
+and the default output stayed unchanged. Only the short check measured
+the player's own error count.
