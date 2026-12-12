@@ -205,8 +205,11 @@ features:
   gpu:
     aura: dev-b93a92cf49ae
     date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/aurora-lily/pull/162#issuecomment-7656278423
-    kernel: 487fee35a842
+    evidence: https://github.com/aurora-silicon/mesa/pull/2154#issuecomment-7656935381
+    kernel: 7.3.0-487fee35a842-48919956020.1-aurora-edge
+    note: 'mesa#2154 (fd0b2c3fd375 vs 88637cb79822) Borealis Vulkan CTS A/B on G17S
+      B1 (shader cache disabled): 557/557 PASS (float16, float_controls, fma, compute),
+      0 diffs/dmesg faults; also aurora-lily#162/#163 PASS.'
     state: working
   gpu-neural:
     aura: 1.0.0b19
