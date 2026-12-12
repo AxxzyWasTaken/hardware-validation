@@ -1488,7 +1488,7 @@
    "chip_name": "M3 Pro",
    "gpu_gen": "G15S",
    "validation": {
-    "working": 13,
+    "working": 19,
     "applicable": 67,
     "page": "https://github.com/aurora-silicon/hardware-validation/blob/main/Boards/j514s.md"
    }
