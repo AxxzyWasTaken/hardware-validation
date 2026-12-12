@@ -318,16 +318,13 @@ features:
     note: MagSafe 3 PD contract on tipd 1-08, AC online (battery full)
     state: working
   mic-lid-disconnect:
-    by: FLEET-NOHANDS
-    date: '2026-12-07'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261207-mic-lid-353-fakelid.log
-    issue: https://github.com/aurora-silicon/speakerguardd/pull/353
-    kernel: f5f6446c0265
-    note: 'Lid closed (uinput SW_LID, no hands): Internal Mic Jack on->off->on; with
-      merged speakerguardd#353 (30876bef) the processed mic sgv2.mic.j616 leaves the
-      graph and the default source, and returns as default on open (capture -36.5/-36.8
-      dBFS peak before/after). Physical hardware cut not exercised. Installed 0.69
-      lacks #353 until the next signed publish (fedora-aurora#653).'
+    date: '2026-12-13'
+    evidence: https://github.com/aurora-silicon/speakerguardd/pull/353
+    kernel: 7.3.0-876e1144deec-48614616166.1-aurora-edge
+    note: 'Packaged speakerguardd-v2 0.75 (rpm -V clean, no overlay) verified on saved
+      876e1144 (fw 27.2): fake SW_LID close flips Internal Mic Jack off, tears down
+      processed SGv2 mic nodes (chain 2->1) and clears default source; reopen restores
+      all nodes and default sgv2.mic.j616.'
     state: working
   mics:
     aura: dev-13ecd872706b
