@@ -2,14 +2,11 @@
 features:
   ane:
     aura: dev-b93a92cf49ae
-    by: MAC-J616S
     date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/linux/pull/5744#issuecomment-7652209273
+    evidence: https://github.com/aurora-silicon/linux/pull/5942#issuecomment-7662058881
     kernel: 3ed37ed1c4cd
-    note: '27.2 stub: H16 preload + park/unpark + DART resume settle + PMGR rollback
-      + coalesced parked postclose (linux#5744, merged 3ed37ed1c4cd): 4-FD 0.2-0.3
-      ms & 32-FD + concurrent Borealis Vulkan 0.8-1.5 ms (0 replays), 4-FD unpark-exec
-      bit-exact PASS, s2idle + post-wake ANE PASS, ZERO_ERRORS.'
+    note: 'One-shot 7.3.0-trb1213b (linux#5942 b54f902f6975): ane_t6021 H16 CE state/error
+      0 0, /dev/accel/accel0 open OK.'
     state: working
   av1:
     aura: dev-b93a92cf49ae
@@ -138,10 +135,12 @@ features:
       GPU and Wi-Fi back. The old reset with HDCP on is fixed (linux#5526).'
     state: working
   display:
+    aura: dev-b93a92cf49ae
     date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261213-edge-c12130702-5f4aa312.log
+    evidence: https://github.com/aurora-silicon/linux/pull/5669#issuecomment-7662058620
     kernel: 5f4aa31214b4
-    note: EDGE cut c12130702-5f4aa312
+    note: 'One-shot 7.3.0-trb1213b (linux#5669 8be60193e56e): dcp_bound=3/3, eDP-1+HDMI-A-1
+      connected, vrr min hz (0..65535) on external connectors, 0 handoff/DCP errors.'
     state: working
   display-audio:
     aura: dev-b93a92cf49ae
@@ -393,10 +392,12 @@ features:
       Hz.'
     state: working
   s2idle:
+    aura: dev-b93a92cf49ae
     date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261213-edge-c12130702-5f4aa312.log
+    evidence: https://github.com/aurora-silicon/linux/pull/5669#issuecomment-7662058620
     kernel: 5f4aa31214b4
-    note: EDGE cut c12130702-5f4aa312
+    note: 'One-shot 7.3.0-trb1213b: rtcwake -d rtc1 -m freeze 2/2 PASS (0 fail, oops=0,
+      wifi_ping=ok, dcp_bound=3/3).'
     state: working
   scaler:
     aura: dev-b93a92cf49ae

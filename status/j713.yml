@@ -3,9 +3,10 @@ features:
   ane:
     aura: dev-b93a92cf49ae
     date: '2026-12-13'
-    evidence: evidence/j713/20261213-edge-refresh-3ab95c81.log
+    evidence: https://github.com/aurora-silicon/linux/pull/5942#issuecomment-7662058881
     kernel: 7.3.0-3ab95c81a636-48483219110.1-aurora-edge
-    note: 'Saved EDGE 3ab95c81: ane_t6021 bound at /dev/accel/accel0.'
+    note: 'One-shot 7.3.0-trb1213b (linux#5942 b54f902f6975): ane_t6021 H16 CE state/error
+      0 0, /dev/accel/accel0 open OK.'
     state: working
   av1:
     aura: dev-b93a92cf49ae
@@ -131,10 +132,12 @@ features:
       PASS (dt=17s, success 2->3, fail 0->0, 0 oops)'
     state: working
   display:
+    aura: dev-b93a92cf49ae
     date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261213-edge-c12130702-5f4aa312.log
+    evidence: https://github.com/aurora-silicon/linux/pull/5669#issuecomment-7662058620
     kernel: 5f4aa31214b4
-    note: EDGE cut c12130702-5f4aa312
+    note: 'One-shot 7.3.0-trb1213b (linux#5669 8be60193e56e): dcp_bound=3/3, eDP-1
+      60Hz connected, vrr min hz (0..65535) on DP-1..4, 0 handoff errors.'
     state: working
   display-audio:
     aura: 1.0.0b19
@@ -334,18 +337,20 @@ features:
     state: working
   reboot:
     aura: 1.0.0b19
-    by: RyanTheTide
-    date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261207-hw-validate-night.log
+    date: '2026-12-13'
+    evidence: https://github.com/aurora-silicon/linux/pull/5669#issuecomment-7662058620
     kernel: f5f6446c0265
-    note: clean reboot of saved f5f6446c0265 in journal (boot -1 ended in systemd-shutdown);
-      Apple SoC Watchdog active (60 s)
+    note: Clean one-shot aura-try reboot into 7.3.0-trb1213b (boot_id=0cc65546, 41s)
+      and byte-identical restore to saved 7.3.0-3ab95c81a636 (boot_id=fa37b394, 41s,
+      Enforcing, 0 failed).
     state: working
   s2idle:
+    aura: dev-b93a92cf49ae
     date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261213-edge-c12130702-5f4aa312.log
+    evidence: https://github.com/aurora-silicon/linux/pull/5669#issuecomment-7662058620
     kernel: 5f4aa31214b4
-    note: EDGE cut c12130702-5f4aa312
+    note: 'One-shot 7.3.0-trb1213b: rtcwake -d rtc1 -m freeze 2/2 PASS (0 fail, oops=0,
+      wifi_ping=ok, dcp_bound=3/3).'
     state: working
   scaler:
     aura: dev-b93a92cf49ae
