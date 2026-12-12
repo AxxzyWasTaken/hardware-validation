@@ -54,10 +54,10 @@ features:
       restore PASS across 3/3 deep sleeps'
     state: working
   boot:
-    date: '2026-12-12'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261212-edge-c12122302-e172b15c.log
-    kernel: e172b15ca8b4
-    note: EDGE cut c12122302-e172b15c
+    date: '2026-12-13'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261213-edge-c12130303-51ff4573.log
+    kernel: 51ff45735c5e
+    note: EDGE cut c12130303-51ff4573
     state: working
   cam-privacy-led:
     aura: dev-13ecd872706b
@@ -131,10 +131,10 @@ features:
       3->6, 6 coprocessors stopped, 0 failed units, Enforcing)'
     state: working
   display:
-    date: '2026-12-12'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261212-edge-c12122302-e172b15c.log
-    kernel: e172b15ca8b4
-    note: EDGE cut c12122302-e172b15c
+    date: '2026-12-13'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261213-edge-c12130303-51ff4573.log
+    kernel: 51ff45735c5e
+    note: EDGE cut c12130303-51ff4573
     state: working
   display-audio:
     aura: dev-b93a92cf49ae
@@ -180,14 +180,10 @@ features:
       missing from this existing installation.
     state: working
   gpu:
-    aura: dev-b93a92cf49ae
-    by: RyanTheTide
     date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261213-mesa-guard-controls.md
-    kernel: 923daa93ee74
-    note: 'G15G Borealis #1536 confirmed the prior guard programs in 6/6 cases. Another
-      10 compiler controls matched the simulator. Functional replay and commands linked.
-      No timing on this boot.'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261213-edge-c12130303-51ff4573.log
+    kernel: 51ff45735c5e
+    note: EDGE cut c12130303-51ff4573
     state: working
   gpu-rt-mesh:
     aura: dev-d25b81542a13
@@ -347,10 +343,10 @@ features:
       Stage 2 3d22b2e0fa4b02ec.'
     state: working
   s2idle:
-    date: '2026-12-12'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261212-edge-c12122302-e172b15c.log
-    kernel: e172b15ca8b4
-    note: EDGE cut c12122302-e172b15c
+    date: '2026-12-13'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261213-edge-c12130303-51ff4573.log
+    kernel: 51ff45735c5e
+    note: EDGE cut c12130303-51ff4573
     state: working
   scaler:
     aura: dev-b93a92cf49ae
@@ -500,10 +496,10 @@ features:
       2/2 (SMC.OutboxNotEmpty wifibt, brcmfmac hot resume, SSH back 1 s)'
     state: working
   wifi:
-    date: '2026-12-12'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261212-edge-c12122302-e172b15c.log
-    kernel: e172b15ca8b4
-    note: EDGE cut c12122302-e172b15c
+    date: '2026-12-13'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261213-edge-c12130303-51ff4573.log
+    kernel: 51ff45735c5e
+    note: EDGE cut c12130303-51ff4573
     state: working
   wifi-6ghz:
     aura: 1.0.0b19

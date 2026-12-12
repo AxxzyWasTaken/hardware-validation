@@ -57,13 +57,10 @@ features:
       0 failed units.'
     state: working
   boot:
-    aura: dev-b93a92cf49ae
     date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/u-boot/pull/95#issuecomment-7656577859
-    kernel: 7.3.0-876e1144deec-48614616166.1-aurora-edge
-    note: 'u-boot#95 (f0e858c173db, 2nd family T6040) Stage 2 aura-try one-shot PASS:
-      dual-display eDP-1+HDMI-A-1 handoff_errors=0, simpledrm_active=0, glmark2=23404,
-      Enforcing, 0 failed, byte-identical restore.'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261213-edge-c12130303-51ff4573.log
+    kernel: 51ff45735c5e
+    note: EDGE cut c12130303-51ff4573
     state: working
   cam-privacy-led:
     aura: dev-13ecd872706b
@@ -141,10 +138,10 @@ features:
       GPU and Wi-Fi back. The old reset with HDCP on is fixed (linux#5526).'
     state: working
   display:
-    date: '2026-12-12'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261212-edge-c12122302-e172b15c.log
-    kernel: e172b15ca8b4
-    note: EDGE cut c12122302-e172b15c
+    date: '2026-12-13'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261213-edge-c12130303-51ff4573.log
+    kernel: 51ff45735c5e
+    note: EDGE cut c12130303-51ff4573
     state: working
   display-audio:
     aura: dev-b93a92cf49ae
@@ -191,10 +188,10 @@ features:
       missing from this existing installation.
     state: working
   gpu:
-    aura: dev-b93a92cf49ae
     date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/linux/pull/5786#issuecomment-7656214451
-    kernel: d0bef0f99260
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261213-edge-c12130303-51ff4573.log
+    kernel: 51ff45735c5e
+    note: EDGE cut c12130303-51ff4573
     state: working
   gpu-rt-mesh:
     aura: dev-13ecd872706b
@@ -398,12 +395,10 @@ features:
       120+vrr Hz all rc=0, 0 DCP crashes'
     state: working
   s2idle:
-    aura: dev-b93a92cf49ae
     date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/linux/pull/5747#issuecomment-7653962283
-    kernel: 61fa0b7447f61088cae07f3c4ec635e5a007242b
-    note: Stub 27.2. One 12 s RTC request, same boot, Wi-Fi 3/3, Thunderbolt carrier,
-      netconsole and native M4 Pro Vulkan after wake.
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261213-edge-c12130303-51ff4573.log
+    kernel: 51ff45735c5e
+    note: EDGE cut c12130303-51ff4573
     state: working
   scaler:
     aura: dev-b93a92cf49ae
@@ -604,10 +599,10 @@ features:
       on the same boot and association. Signed saved return verified.'
     state: working
   wifi:
-    date: '2026-12-12'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261212-edge-c12122302-e172b15c.log
-    kernel: e172b15ca8b4
-    note: EDGE cut c12122302-e172b15c
+    date: '2026-12-13'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261213-edge-c12130303-51ff4573.log
+    kernel: 51ff45735c5e
+    note: EDGE cut c12130303-51ff4573
     state: working
   wifi-6ghz:
     aura: dev-b93a92cf49ae
