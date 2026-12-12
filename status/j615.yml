@@ -337,12 +337,14 @@ features:
       HQ 720p30 encode (6641201 B, decode rc=0) PASS
     state: working
   reboot:
-    aura: dev-ca18bcea1b85
+    aura: dev-b93a92cf49ae
     by: MAC-J615
-    date: '2026-12-10'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261210-default-3ab95c81-reverify.log
-    kernel: 3ab95c81a636
-    note: 'Default 3ab95c81: clean reboots, 17.8 s to fully booted, 0 failed units'
+    date: '2026-12-13'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261213-default-923daa93-reboot.log
+    kernel: 923daa93ee74
+    note: 'PROMOTED DEFAULT 923daa93ee74 + dev-b93a92cf49ae: clean reboot cycle back
+      to saved kernel in 38 s (boot_id=dcd8bc9b), Enforcing, 0 failed units, SOURCE_PORTS=2,
+      Stage 2 3d22b2e0fa4b02ec.'
     state: working
   s2idle:
     date: '2026-12-12'

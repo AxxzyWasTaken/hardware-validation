@@ -1,0 +1,12 @@
+2026-12-13 02:33:07 [j615] battery: capacity=0% ac=1
+2026-12-13 02:35:28 [j615] pre: saved_kernel=7.3.0-923daa93ee74-48721539396.1-aurora-edge stage2=3d22b2e0fa4b02ec head_vmlinuz=18e0443aa5a98ab7
+2026-12-13 02:35:36 [j615] Staging exact head 73bd99a41b87 (7.3.0+, sha=18e0443aa5a98ab7)
+18e0443aa5a98ab708a41b0358ddf3e15e134b3d42eba62850fe69f4a360b4cb  /boot/vmlinuz-7.3.0+
+2026-12-13 02:36:32 [j615] ON TRIAL KERNEL: 7.3.0+ boot_id=b768f466-78fb-4d03-b0c0-229b2eea236b cur_v='#1 SMP PREEMPT_DYNAMIC Sat, 12 Dec 2026 05:55:10 +0100'
+2026-12-13 02:37:17 [j615] TEST_RC=0
+2026-12-13 02:37:17 [j615] CLEANUP: restoring saved kernel 7.3.0-923daa93ee74-48721539396.1-aurora-edge
+2026-12-13 02:37:55 [j615] restored boot_id=dcd8bc9b-c3cf-47bf-a35c-ee21d5452e77 kernel=7.3.0-923daa93ee74-48721539396.1-aurora-edge
+disarmed
+2026-12-13 02:37:56 [j615] FINAL: 7.3.0-923daa93ee74-48721539396.1-aurora-edge Enforcing 0 saved_entry=69a6cf506c21409daae09715a0f96ba4-7.3.0-923daa93ee74-48721539396.1-aurora-edge ls: cannot access '/boot/efi/aura-try': No such file or directory 3d22b2e0fa4b02ec SOURCE_PORTS=2 
+2026-12-13 02:37:56 [j615] NIGHT_REBLANK: m3-mba kbd=0  sessions: user=psm3
+2026-12-13 02:37:56 [j615] RELEASED
