@@ -176,11 +176,11 @@ features:
   gpu:
     aura: dev-b93a92cf49ae
     date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/aurora-lily/pull/164#issuecomment-7658175615
+    evidence: https://github.com/aurora-silicon/mesa/pull/2556#issuecomment-7659064160
     kernel: 7.3.0-3ab95c81a636-48483219110.1-aurora-edge
-    note: aurora-lily#164 (af008c32a9b7) native Borealis Vulkan A/B PASS (44/44, 26
-      GPU kernels, 0 GPU faults); also mesa#2399 (197/395 Pass) & mesa#2536 (162/166
-      Pass) on G16G B0.
+    note: mesa#2556 (cc0b9170ec70, 84/364 cmat Pass) + mesa#2205 (245/489 Pass) +
+      mesa#2412 (146/146 Pass) + aurora-lily#164 (44/44 Pass) Borealis Vulkan A/B
+      on G16G B0, 0 diffs/dmesg.
     state: working
   gpu-rt-mesh:
     aura: dev-b93a92cf49ae
