@@ -1,0 +1,42 @@
+=== META ===
+2026-12-13T02:03:16+11:00
+7.3.0-876e1144deec-48614616166.1-aurora-edge
+bcd8d4d6-bc3e-49ba-81e1-eaa983f68ac0
+stage2=dev-b93a92cf49ae
+=== KBD-BACKLIGHT ===
+total 0
+drwxr-xr-x.  2 root root 0 Dec 13 01:14 .
+drwxr-xr-x. 81 root root 0 Dec 13 01:14 ..
+lrwxrwxrwx.  1 root root 0 Dec 13 01:14 apple::kbd_backlight -> ../../devices/platform/led-controller/leds/apple::kbd_backlight
+lrwxrwxrwx.  1 root root 0 Dec 13 01:14 input5::capslock -> ../../devices/platform/514b14000.fifo/514b28000.input/0019:05AC:035A.0003/input/input5/input5::capslock
+lrwxrwxrwx.  1 root root 0 Dec 13 01:14 input5::compose -> ../../devices/platform/514b14000.fifo/514b28000.input/0019:05AC:035A.0003/input/input5/input5::compose
+lrwxrwxrwx.  1 root root 0 Dec 13 01:14 input5::kana -> ../../devices/platform/514b14000.fifo/514b28000.input/0019:05AC:035A.0003/input/input5/input5::kana
+lrwxrwxrwx.  1 root root 0 Dec 13 01:14 input5::numlock -> ../../devices/platform/514b14000.fifo/514b28000.input/0019:05AC:035A.0003/input/input5/input5::numlock
+lrwxrwxrwx.  1 root root 0 Dec 13 01:14 input5::scrolllock -> ../../devices/platform/514b14000.fifo/514b28000.input/0019:05AC:035A.0003/input/input5/input5::scrolllock
+led=/sys/class/leds/apple::kbd_backlight brightness=0 max=255
+=== POWER-PROFILES (tuned / ppd) ===
+active
+active
+inactive
+Current active profile: aurora-performance
+s "performance"
+=== SDCARD ===
+02:00.0 SD Host controller [0805]: Genesys Logic, Inc GL9755 SD Host Controller [17a0:9755] (rev 02)
+total 0
+drwxr-xr-x.  2 root root 0 Dec 13 01:14 .
+drwxr-xr-x. 81 root root 0 Dec 13 01:14 ..
+lrwxrwxrwx.  1 root root 0 Dec 13 02:03 mmc0 -> ../../devices/platform/1cb0000000.pcie/pci0000:00/0000:00:01.0/0000:02:00.0/mmc_host/mmc0
+=== TOUCHID-INTERNAL ===
+found 1 devices
+Device at /net/reactivated/Fprint/Device/1
+Using device /net/reactivated/Fprint/Device/1
+Fingerprints for user user on Apple secure enclave fingerprint sensor (press):
+ - #0: right-index-finger
+=== MICS (PW source / sgv2 mic node, silent) ===
+47	sgv2.voicing.j616.monitor	PipeWire	float32le 12ch 48000Hz	SUSPENDED
+249	sgv2.mic.j616	PipeWire	float32le 1ch 48000Hz	SUSPENDED
+=== HEALTH ===
+Enforcing
+  UNIT LOAD ACTIVE SUB DESCRIPTION
+
+0 loaded units listed.

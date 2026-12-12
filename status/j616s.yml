@@ -296,12 +296,12 @@ features:
       36.82–37.53 dB.
     state: working
   kbd-backlight:
-    aura: 1.0.0b19
-    by: RyanTheTide
-    date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261207-hw-validate-night.log
-    kernel: f5f6446c0265
-    note: apple::kbd_backlight max=255 set 255->0, verified restored to 0
+    aura: dev-b93a92cf49ae
+    date: '2026-12-13'
+    evidence: evidence/j616s/20261213-fw272-saved-refresh2-876e1144.log
+    kernel: 7.3.0-876e1144deec-48614616166.1-aurora-edge
+    note: 'fw 27.2 saved EDGE 876e1144deec: apple::kbd_backlight LED exposed (0-255,
+      held at 0 under night rules).'
     state: working
   magsafe:
     aura: dev-b93a92cf49ae
@@ -320,12 +320,12 @@ features:
       all nodes and default sgv2.mic.j616.'
     state: working
   mics:
-    aura: dev-13ecd872706b
-    date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261208-hw-validate-r3-84734bd0.log
-    kernel: 84734bd09c79
-    note: 'Released EDGE 84734bd09c79: internal mic silent capture RMS -56.7 dBFS
-      (151552 samples, WAV deleted); CS42L84 DCID debugfs active (#4929)'
+    aura: dev-b93a92cf49ae
+    date: '2026-12-13'
+    evidence: evidence/j616s/20261213-fw272-saved-refresh2-876e1144.log
+    kernel: 7.3.0-876e1144deec-48614616166.1-aurora-edge
+    note: 'fw 27.2 saved EDGE 876e1144deec: processed sgv2.mic.j616 PipeWire source
+      active on speakerguardd-v2 0.75.'
     state: working
   nfc:
     aura: dev-b93a92cf49ae
@@ -366,13 +366,12 @@ features:
     note: 'fw 27.2 saved EDGE 876e1144deec: apple_t6040_pmu registered in /sys/bus/event_source/devices.'
     state: working
   power-profiles:
-    aura: 1.0.0b19
-    by: MAC-J616S
-    date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261206-mac-j616s-edge-f60af8d4-platform.log
-    kernel: f60af8d4def343a431f79c2c8cc770c4389e7ace
-    note: Published Edge f60af8d4 boot 998e3c4c passed all three desktop-to-Apple-CLPC
-      mappings and restored the original performance profile.
+    aura: dev-b93a92cf49ae
+    date: '2026-12-13'
+    evidence: evidence/j616s/20261213-fw272-saved-refresh2-876e1144.log
+    kernel: 7.3.0-876e1144deec-48614616166.1-aurora-edge
+    note: 'fw 27.2 saved EDGE 876e1144deec: tuned + tuned-ppd active (aurora-performance
+      / UPower.PowerProfiles=performance).'
     state: working
   prores:
     aura: dev-b93a92cf49ae
@@ -416,13 +415,12 @@ features:
       across two defaults and a level 31 control. No scoped faults.
     state: working
   sdcard:
-    aura: 1.0.0b19
-    by: RyanTheTide
-    date: '2026-12-07'
-    evidence: evidence/j616s/20261207-sdcard.log
-    kernel: f5f6446c0265
-    note: 'Samsung 64 GB SDXC hot-plug, SDR104 205 MHz: 93 MB/s read, 26 MB/s write,
-      2 GiB write/readback sha match, no errors'
+    aura: dev-b93a92cf49ae
+    date: '2026-12-13'
+    evidence: evidence/j616s/20261213-fw272-saved-refresh2-876e1144.log
+    kernel: 7.3.0-876e1144deec-48614616166.1-aurora-edge
+    note: 'fw 27.2 saved EDGE 876e1144deec: GL9755 [17a0:9755] PCIe SD host bound
+      at mmc0.'
     state: working
   secure-boot:
     aura: 698ae1db
@@ -522,12 +520,12 @@ features:
       only the internal sensor; enrol/verify on the keyboard impossible (linux#4426)'
     state: broken
   touchid-internal:
-    aura: 1.0.0b19
-    by: RyanTheTide
-    date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261206-touchid.log
-    kernel: f5f6446c0265
-    note: verify-match after the post-boot password re-arm (Ryan touched)
+    aura: dev-b93a92cf49ae
+    date: '2026-12-13'
+    evidence: evidence/j616s/20261213-fw272-saved-refresh2-876e1144.log
+    kernel: 7.3.0-876e1144deec-48614616166.1-aurora-edge
+    note: 'fw 27.2 saved EDGE 876e1144deec: fprintd Device/1 active with enrolled
+      right-index-finger on Apple SEP.'
     state: working
   touchid-lid-disable:
     aura: dev-b93a92cf49ae
