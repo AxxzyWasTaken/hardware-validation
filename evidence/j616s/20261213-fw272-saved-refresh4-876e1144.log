@@ -1,0 +1,80 @@
+=== IDENTITY ===
+2026-12-13T10:10:03+11:00
+7.3.0-876e1144deec-48614616166.1-aurora-edge
+3df09421-dcc5-448e-b475-d0d3d5401b4b
+Enforcing
+=== USB / xHCI / TYPE-C / USB4 ===
+usb1: speed=480Mb product=xHCI Host Controller manufacturer=Linux 7.3.0-876e1144deec-48614616166.1-aurora-edge xhci-hcd
+usb2: speed=10000Mb product=xHCI Host Controller manufacturer=Linux 7.3.0-876e1144deec-48614616166.1-aurora-edge xhci-hcd
+/sys/bus/pci/drivers/xhci_hcd/bind
+/sys/bus/pci/drivers/xhci_hcd/module
+/sys/bus/pci/drivers/xhci_hcd/new_id
+/sys/bus/pci/drivers/xhci_hcd/remove_id
+/sys/bus/pci/drivers/xhci_hcd/uevent
+/sys/bus/pci/drivers/xhci_hcd/unbind
+/sys/bus/platform/drivers/dwc3-apple/382280000.usb
+/sys/bus/platform/drivers/dwc3-apple/38a280000.usb
+/sys/bus/platform/drivers/dwc3-apple/392280000.usb
+/sys/bus/platform/drivers/dwc3-apple/bind
+/sys/bus/platform/drivers/dwc3-apple/module
+/sys/bus/platform/drivers/dwc3-apple/uevent
+/sys/bus/platform/drivers/dwc3-apple/unbind
+/sys/bus/platform/drivers/dwc3/bind
+/sys/bus/platform/drivers/dwc3/module
+/sys/bus/platform/drivers/dwc3/uevent
+port0: power_role=[sink] data_role=[device]
+port1: power_role=source [sink] data_role=host [device]
+port1-partner: power_role= data_role=
+port2: power_role=[source] sink data_role=[host] device
+port2-partner: power_role= data_role=
+port3: power_role=source [sink] data_role=host [device]
+total 0
+drwxr-xr-x. 2 root root 0 Dec 13 09:41 .
+drwxr-xr-x. 4 root root 0 Dec 13 09:41 ..
+lrwxrwxrwx. 1 root root 0 Dec 13 09:42 0-0 -> ../../../devices/platform/381ac0000.cio/381f00000.nhi/domain0/0-0
+lrwxrwxrwx. 1 root root 0 Dec 13 09:42 0-1 -> ../../../devices/platform/381ac0000.cio/381f00000.nhi/domain0/0-0/0-1
+lrwxrwxrwx. 1 root root 0 Dec 13 09:42 0-1.0 -> ../../../devices/platform/381ac0000.cio/381f00000.nhi/domain0/0-0/0-1/0-1.0
+lrwxrwxrwx. 1 root root 0 Dec 13 09:42 domain0 -> ../../../devices/platform/381ac0000.cio/381f00000.nhi/domain0
+=== NOTCH ===
+3456x2234
+4608x2980
+4608x2980
+4608x2980
+4608x2980
+3976x2572
+[    2.044977] apple-dcp 402e00000.dcp: Detected display with notch of 74 pixel (shown)
+[    3.078651] apple-dcp 402e00000.dcp: set_digital_out_mode(color:1 timing:2) "3456x2234": 120 1042130 3456 3464 3496 3536 2234 2352 2360 2456 0x48 0x5
+[    3.078876] apple-dcp 402e00000.dcp: RTKit: syslog message: ifiedPipeline.cpp:11936: Already set to timingID: 2 colorID: 1. 3456x2234 link: 1
+[   11.252607] apple-dcp 3a2e00000.dcp: mode 3840x2160@120: 1188000 kHz against one engine's 1438000000 Hz: one engine
+[   11.331161] apple-dcp 3a2e00000.dcp: set_digital_out_mode(color:230 timing:159) "3840x2160": 120 1188000 3840 4016 4104 4400 2160 2168 2178 2250 0x40 0x0
+[   11.331973] apple-dcp 3a2e00000.dcp: RTKit: syslog message: ifiedPipeline.cpp:11995: IOMFB: vblank_duration_us 333 (v_total 2250 height 2160 line_time 3)
+[   11.545955] apple-dcp 3a2e00000.dcp: RTKit: syslog message: UPBlock_DSC_v2.cpp:889: compute_encoder: n_hor_slices = 4 slicew = 960 framew = 3840 sliceh = 2160 frameh = 2160
+[   11.555470] apple-dcp 3a2e00000.dcp: RTKit: syslog message: ifiedPipeline.cpp:11504: virtual IOMFBStatus UnifiedPipeline::mode_set_gated(uint32_t, uint32_t): 3840x2160@120 Hz DSC=YES VRR=YES link: 1
+package aurora-gnome-shell-notch-extension is not installed
+package gnome-shell-extension-aurora-notch is not installed
+=== WAKE-ON-LAN / WOWLAN ===
+WoWLAN is enabled:
+ * wake up on magic packet
+=== CAPTURE PRIVACY OVERLAY / CAM PRIVACY LED ===
+aurora-camera-denoise-0.1.0-16.fc45.aarch64
+aurora-camera-denoise-framing-0.1.0-16.fc45.aarch64
+libappindicator-gtk3-12.10.1-11.fc45.aarch64
+total 0
+drwxr-xr-x.  2 root root 0 Dec 13 09:41 .
+drwxr-xr-x. 81 root root 0 Dec 13 09:41 ..
+lrwxrwxrwx.  1 root root 0 Dec 13 09:42 apple::kbd_backlight -> ../../devices/platform/led-controller/leds/apple::kbd_backlight
+lrwxrwxrwx.  1 root root 0 Dec 13 09:42 input5::capslock -> ../../devices/platform/514b14000.fifo/514b28000.input/0019:05AC:035A.0003/input/input5/input5::capslock
+lrwxrwxrwx.  1 root root 0 Dec 13 09:42 input5::compose -> ../../devices/platform/514b14000.fifo/514b28000.input/0019:05AC:035A.0003/input/input5/input5::compose
+lrwxrwxrwx.  1 root root 0 Dec 13 09:42 input5::kana -> ../../devices/platform/514b14000.fifo/514b28000.input/0019:05AC:035A.0003/input/input5/input5::kana
+lrwxrwxrwx.  1 root root 0 Dec 13 09:42 input5::numlock -> ../../devices/platform/514b14000.fifo/514b28000.input/0019:05AC:035A.0003/input/input5/input5::numlock
+lrwxrwxrwx.  1 root root 0 Dec 13 09:42 input5::scrolllock -> ../../devices/platform/514b14000.fifo/514b28000.input/0019:05AC:035A.0003/input/input5/input5::scrolllock
+[    0.054936] apple-t6041-display: routes enabled, waiting for the PMP
+[    1.297742] apple-t6041-display: stage 0 enabled
+[    1.306411] apple-t6041-display: stage 1 enabled
+[    1.318555] apple-t6041-display: processors and display subsystem enabled
+[    2.044247] apple-display-crossbar 39b24c000.mux: dpphy: T602X route 0, clocks disabled
+[    2.047194] apple-drm display-subsystem: bound 402e00000.dcp (ops dcp_comp_ops [appledrm])
+[    2.050893] apple-drm display-subsystem: bound 3a2e00000.dcp (ops dcp_comp_ops [appledrm])
+[    2.077557] apple-drm display-subsystem: bound audio-controller-1 (ops dcpaud_comp_ops [appledrm])
+[    2.079900] apple-drm display-subsystem: bound 602e00000.dcp (ops dcp_comp_ops [appledrm])
+[    2.082040] apple-drm display-subsystem: bound audio-controller-2 (ops dcpaud_comp_ops [appledrm])

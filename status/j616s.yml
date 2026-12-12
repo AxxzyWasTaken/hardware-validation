@@ -328,12 +328,12 @@ features:
       bound and parked off.'
     state: working
   notch:
-    aura: 1.0.0b19
-    date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/fedora-aurora/pull/689#issuecomment-7506271685
-    kernel: 669c36d9743b
-    note: 'GNOME split top bar (fedora-aurora#689 ea2626cc5d07): shown+cropped+calendar
-      PASS'
+    aura: dev-b93a92cf49ae
+    date: '2026-12-13'
+    evidence: evidence/j616s/20261213-fw272-saved-refresh4-876e1144.log
+    kernel: 876e1144deec
+    note: 'fw 27.2 saved EDGE 876e1144deec: apple-dcp 402e00000.dcp detects 74 px
+      notch (shown) on 3456x2234@120 eDP-1.'
     state: working
   nvme:
     date: '2026-12-13'
@@ -531,13 +531,13 @@ features:
       preserved).'
     state: working
   usb:
-    aura: dev-3e3cc5689ead
-    by: MAC-J616S
-    date: '2026-12-10'
-    evidence: evidence/j616s/20261210-usb-right-drop-5c54ae5a.log
-    issue: https://github.com/aurora-silicon/linux/issues/5237
-    kernel: 7.3.0-5c54ae5ad223-48282995863.1-aurora-edge
-    note: 'USB-C Right partner drop x2: 0 soft reset failed, PHY restart ok (#5261)'
+    aura: dev-b93a92cf49ae
+    date: '2026-12-13'
+    evidence: evidence/j616s/20261213-fw272-saved-refresh4-876e1144.log
+    kernel: 876e1144deec
+    note: 'fw 27.2 saved EDGE 876e1144deec: 3x dwc3-apple (382280000/38a280000/392280000.usb),
+      xHCI usb1 480Mb + usb2 10000Mb, 4 Type-C ports (port1/port2 partners active),
+      USB4 domain0 (0-0/0-1/0-1.0).'
     state: working
   usb-pd:
     aura: dev-b93a92cf49ae
@@ -586,13 +586,12 @@ features:
       DCP programs SDP_FTR_VRR InfoFrame (0x4c1d8f00).'
     state: working
   wake-on-lan:
-    aura: 1.0.0b19
-    date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261206-mac-j616s-wowlan-nightly2.log
-    kernel: f5f6446c0265
-    note: 'Current public Nightly .2: no-packet control reached PMU RTC at 27.19s.
-      Both 12s unicast magic packets woke via Broadcom IRQ 193, after 0.70s/0.74s,
-      on the same boot and association. Signed saved return verified.'
+    aura: dev-b93a92cf49ae
+    date: '2026-12-13'
+    evidence: evidence/j616s/20261213-fw272-saved-refresh4-876e1144.log
+    kernel: 876e1144deec
+    note: 'fw 27.2 saved EDGE 876e1144deec: iw phy0 wowlan show confirms WoWLAN enabled
+      (wake up on magic packet).'
     state: working
   wifi:
     date: '2026-12-13'
