@@ -11,7 +11,3 @@ Graphical target active, system running, zero failed units, Enforcing, keyboard 
 On the same saved boot with the same two driver builds, Vulkan CTS 1.4.7.1 passed 3/3 on each arm. The 128-component cases covered monolithic, fast library and optimized library pipelines. The [case list and per-driver results](https://gist.github.com/RyanTheTide/09fd89b24cbe582546bfde28c12c8e89) use `./deqp-vk --deqp-caselist-file=xfb.txt --deqp-log-images=disable`. No new GPU errors or denials. These cases check transform feedback, without measuring the packed word count.
 
 [Prior board receipt](https://github.com/aurora-silicon/mesa/pull/2150#issuecomment-7652321299) · [Previous GPU notes](https://github.com/aurora-silicon/hardware-validation/blob/266d3a18c84054c86eb35df677c8d2a7d1627587/status/k114s.yml)
-
-## Transform feedback
-
-On the same saved boot with the same two driver builds, Vulkan CTS 1.4.7.1 passed 3/3 on each arm. The 128-component cases covered monolithic, fast library and optimized library pipelines. The [case list and per-driver results](https://gist.github.com/RyanTheTide/09fd89b24cbe582546bfde28c12c8e89) use `./deqp-vk --deqp-caselist-file=xfb.txt --deqp-log-images=disable`. No new GPU errors or denials. These cases check transform feedback, without measuring the packed word count.
