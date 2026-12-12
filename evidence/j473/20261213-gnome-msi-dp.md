@@ -273,3 +273,21 @@ The PCM stayed on one trigger time across all seven reads. There were
 zero sampled XRUNs. Playback closed, the original default stayed selected
 and display power save mode returned to 3. The 620-second test above
 predates per-read peak logging.
+
+## Checking the output after a display wake
+
+At 09:10 AEDT on the same saved J473 kernel, a read-only check found
+**MPG 325CQRXF** on DP-2, ALSA card 9. GNOME Quick Settings displayed
+**MPG 325CQRXF – DisplayPort**. Selecting it changed the PulseAudio
+default, the active PipeWire output and the configured output to the
+same named sink. Restoring the original output also restored the
+configured preference and WirePlumber's saved output history. The
+monitor sink was suspended before and after selection. This check sent
+no audio and returned the display to power save mode 3.
+
+The earlier six-second check and this selection shared the same boot,
+login session, monitor, connector, ALSA card and PipeWire node ID 82.
+The PipeWire object serial changed from 111 to 140. The menu result
+matched the fresh route with serial 140. Pairing it with the earlier
+playback log correctly failed. A node ID alone cannot establish that
+the same sink instance survived a display wake.
