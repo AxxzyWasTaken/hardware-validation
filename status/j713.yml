@@ -140,13 +140,13 @@ features:
     aura: 1.0.0b19
     by: RyanTheTide
     date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/253314094b68c947007c9bbd83a6f9c3508b02d4/evidence/j713/20261213-display-audio.md
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/0cfbee0875e9d4af13aa0b381b846cbd2feee55a/evidence/j713/20261213-display-audio.md
     issue: https://github.com/aurora-silicon/linux/issues/4621
     kernel: f5f6446c0265
-    note: MSI line-out captured 440 Hz on f5f6446c on Dec 6. The label was generic.
-      The Dec 13 inventory on 3ab95c81 matched loaded DCP and SIO modules for both
-      PCMs. No display was connected for that inventory. GNOME naming and sustained
-      playback still need a connected test on the saved kernel.
+    note: MSI line-out captured 440 Hz on f5f6446c on Dec 6 with a generic label.
+      On Dec 13 both DCP and SIO bindings matched the saved 3ab95c81 kernel. Both
+      disconnected cards had a zeroed 128-byte ELD and no PipeWire sink. GNOME naming
+      and sustained playback still need a connected test on the saved kernel.
     state: working
   egpu:
     aura: 1.0.0b19
