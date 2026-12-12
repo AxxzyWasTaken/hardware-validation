@@ -183,11 +183,11 @@ features:
     aura: dev-b93a92cf49ae
     by: RyanTheTide
     date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261213-mesa-layer-objects.md
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261213-mesa-layer-library.md
     kernel: 923daa93ee74
-    note: 'Borealis #2516 at 4208f342715b, 5/5 independent draws and 6/6 multiview.
-      124 flat words plus default Layer zero. Saved boot unchanged. Prior GPU results
-      linked.'
+    note: 'Borealis #2516 at 4208f342715b passed 3/3 transform feedback, 5/5 pipeline
+      library draws, 5/5 shader object draws and 6/6 multiview. Saved boot unchanged.
+      Earlier GPU results linked.'
     state: working
   gpu-rt-mesh:
     aura: dev-d25b81542a13
