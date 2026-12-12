@@ -95,16 +95,14 @@ features:
       LP first-read and panel-off proof.
     state: working
   center-stage:
-    by: MAC-J616S
-    date: '2026-12-09'
-    evidence: evidence/j616s/20261209-center-stage-pkg.log
+    date: '2026-12-13'
+    evidence: https://github.com/aurora-silicon/linux/issues/4398#issuecomment-7653096212
     issue: https://github.com/aurora-silicon/linux/issues/4398
-    kernel: 669c36d9743b
-    note: 'Packaged: aurora-camera-denoise + -framing 0.1.0-14.fc45 (fedora-aurora#673,
-      testing-f45-20261208.1) installed on saved 669c36d9, rpm -V clean. camera.framing
-      on: auto and zoom 2 each 300/300 1080p frames through pipewiresrc, framing library
-      loaded in the denoise process, 0 failed units, Enforcing. Still partial: the
-      face-following row with a person moving in view (Ryan, MORNING).'
+    kernel: 7.3.0-876e1144deec-48614616166.1-aurora-edge
+    note: 'Signed aurora-camera-denoise(-framing) 0.1.0-16.fc45 (rpm -V clean) verified
+      on J616s fw 27.2 saved 876e1144: fresh-boot pre-capture publishes camera.framing.supported=true
+      (zoom 1.0-3.0, 11 formats). Partial: Desk View (/dev/video1) still fails OPCODE
+      0x0a42 (-62) on fw 27.2 and moving-face tracking awaits eyes-on check.'
     state: partial
   cpu-info:
     aura: 1.0.0b19
