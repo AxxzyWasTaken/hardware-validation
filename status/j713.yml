@@ -305,13 +305,12 @@ features:
       PASS'
     state: working
   nvme:
-    aura: 1.0.0b19
-    by: RyanTheTide
-    date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261207-hw-validate-night.log
-    kernel: f5f6446c0265
-    note: 'APPLE SSD AP0256Z: 256 MiB fsync write 354 MB/s, cold read 1622 MB/s, sha
-      MATCH; fstrim 57.8 GiB'
+    date: '2026-12-13'
+    evidence: https://github.com/aurora-silicon/linux/pull/5629#issuecomment-7656215016
+    kernel: d0bef0f99260
+    note: 'linux#5629 (6ae293f9aee4, merged a8d599f9de07) direct bdev polling A/B
+      on NODATACOW btrfs O_DIRECT: 4000x 4 KiB rand + 16 MiB seq bad_words=0, 118.91->115.92
+      us, 0 NVMe/btrfs errs.'
     state: working
   nvram:
     aura: 1.0.0b19

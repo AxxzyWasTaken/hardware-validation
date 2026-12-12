@@ -442,15 +442,13 @@ features:
       restore full 4380/4608 MHz'
     state: working
   prores:
-    aura: 1.0.0b19
-    by: VENC-ALL
-    date: '2026-12-07'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261207-venc-prores-parity-f5f6446c.log
-    kernel: f5f6446c0265
-    note: 'apple-prores on saved EDGE f5f6446c + Aurora ffmpeg/gst: ffmpeg prores_v4l2m2m
-      HQ 1080p (0 errors, PSNR Y 36.09 dB) and GStreamer v4l2proresenc Proxy 1080p
-      (0 errors, PSNR Y 31.32 dB); serror=0/dartfault=0/oops=0. Preserves 12-05 all-profile
-      V4L2 decode/encode baseline.'
+    date: '2026-12-13'
+    evidence: https://github.com/aurora-silicon/fedora-aurora/pull/742#issuecomment-7656387134
+    kernel: 7.3.0-487fee35a842-48919956020.1-aurora-edge
+    note: 'fedora-aurora#742 (e2e1473f6cc3) F44 v4l2proresdec A/B on apple-prores
+      (/dev/video11): 8/8 routes (96/96 frames) PASS — ap4h 8-bit/16-bit & ap4x 16-bit
+      alpha -> A444_10LE/A444_16LE pixel-exact, decodebin/decodebin3 autoplug, P416_LE/P216_LE/Y444_10LE,
+      dmesg delta 0.'
     state: working
   reboot:
     aura: dev-b93a92cf49ae
