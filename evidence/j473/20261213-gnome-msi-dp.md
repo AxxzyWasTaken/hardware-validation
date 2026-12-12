@@ -291,3 +291,26 @@ The PipeWire object serial changed from 111 to 140. The menu result
 matched the fresh route with serial 140. Pairing it with the earlier
 playback log correctly failed. A node ID alone cannot establish that
 the same sink instance survived a display wake.
+
+## Selection and playback on the same sink instance
+
+At 09:56 AEDT, GNOME Quick Settings selected **MPG 325CQRXF – DisplayPort**
+and restored the original active output, configured preference and saved
+output history. A six-second digital silence control then targeted the
+same MSI display explicitly. The route check, menu and player all saw
+DP-2, ALSA card 9, PipeWire node 82 and object serial 187. Before and
+after each step, both Linux suspend counters were zero and the PipeWire
+service invocation was unchanged. The boot and login session matched.
+
+The left and right player outputs each linked to the corresponding
+monitor input. The graph recorded 142 cycles and 290,816 frames through
+drain at 48 kHz, with no sink or player errors, driver clock XRUNs or
+position jumps. The ALSA control subscription recorded no jack or ELD
+events during playback. The highest availability across seven PCM
+status reads was 5,632 frames, leaving 2,560 frames (53.33 ms) to
+the 8,192-frame stop threshold. The kernel XRUN counter was unavailable.
+
+All playback PCMs were closed after the test. The original output and
+display power save mode 3 were verified. This short control pairs the
+GNOME choice with playback. The longer timing evidence above was
+collected separately.
