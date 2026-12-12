@@ -243,3 +243,33 @@ Period, headroom, scheduling and graph clock settings remained at
 their defaults. The original output stayed selected, playback PCMs
 closed and display power save mode returned to 3. The test measures
 digital continuity only.
+
+## Measuring the PCM queue between samples
+
+At 08:54 AEDT on 13 December, a separate six-second stream of digital
+silence ran on the same saved kernel and MSI DP-2 connection. Player 107
+linked both stereo channels to sink 82 on card 9. The PipeWire profiler
+recorded 142 consecutive cycles of 2,048 frames with zero player errors,
+sink errors, clock recovery frames or position jumps. The jack and ELD
+controls reported no changes.
+
+The PCM used a 512-frame period at 48 kHz. Both the ring size and the
+stop threshold were 8,192 frames. Each of the seven status reads captured
+the current queue and ALSA's highest retained count of available frames.
+
+| Measurement | Values in read order, in frames |
+| --- | --- |
+| Queued, application pointer minus hardware pointer | 3072, 4096, 4608, 3072, 4096, 3584, 4608 |
+| Peak available space, `avail_max` | 5632, 5632, 5632, 5632, 5632, 5632, 5632 |
+
+The smallest instantaneous queue was 3,072 frames (64 ms). Subtracting
+the peak available space from the stop threshold gives 2,560 frames
+(53.33 ms) of observed margin. The instantaneous readings missed a dip
+of one period. ALSA clears this peak when a status reader consumes it,
+so the observations cannot guarantee a continuous minimum. This kernel
+did not expose a separate XRUN counter in the PCM status.
+
+The PCM stayed on one trigger time across all seven reads. There were
+zero sampled XRUNs. Playback closed, the original default stayed selected
+and display power save mode returned to 3. The 620-second test above
+predates per-read peak logging.
