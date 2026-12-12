@@ -192,10 +192,14 @@ features:
       including 1 iCCl. Separate ISP check against 26B123 matched 10/10.
     state: working
   gpu:
+    aura: dev-b93a92cf49ae
+    by: RyanTheTide
     date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/mesa/pull/2211#issuecomment-7652236518
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261213-mesa-layer-objects.md
     kernel: 3ab95c81a636
-    note: mesa#2211 sparse MSAA 2x/4x + mesa#2150 1024-pool budget PASS
+    note: 'Borealis #2516 at 4208f342715b, 5/5 independent draws and 6/6 multiview.
+      124 flat words plus default Layer zero. Saved boot unchanged. Prior GPU results
+      linked.'
     state: working
   gpu-rt-mesh:
     aura: dev-b93a92cf49ae
