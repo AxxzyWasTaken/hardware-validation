@@ -121,3 +121,17 @@ scheduling and stock buffer and clock settings remained in effect.
 The player sent digital silence with fallback, moves and reconnection
 disabled. The default output stayed unchanged, both display PCMs closed
 and the display returned to power save mode 3.
+
+## What display sleep looks like on this route
+
+A read-only check on the same saved kernel distinguished display sleep
+from a cable disconnect. With Mutter in power save mode 3, DP-2 still
+reported **connected** and supplied the 384-byte MSI EDID. The connector
+was disabled, the ALSA display jack was off and PipeWire had no monitor
+sink. The display audio card remained present.
+
+After wake, DP-2 became enabled. The jack came on, ELD reported stereo
+48 kHz support and the UCM sink returned under the name MPG 325CQRXF.
+The cable stayed in place. This check exercised no playback and establishes
+no unplug or replug result. The display returned to power save mode 3
+with both display PCMs closed.
