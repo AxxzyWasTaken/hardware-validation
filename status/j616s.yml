@@ -201,10 +201,9 @@ features:
     state: working
   gpu:
     date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/mesa/pull/2211#issuecomment-7652236518
+    evidence: https://github.com/aurora-silicon/mesa/pull/2218#issuecomment-7652567840
     kernel: 876e1144deec
-    note: mesa#2211 sparse MSAA 2x/4x (+22 CTS PASS) + mesa#2150 1024-pool budget
-      PASS
+    note: mesa#2218 ef15415eb073 314 PASS / 0 FAIL CTS A/B
     state: working
   gpu-rt-mesh:
     aura: dev-13ecd872706b
