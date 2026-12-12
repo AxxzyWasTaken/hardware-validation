@@ -18,6 +18,27 @@ audio DMA 0x66 provider matches SIO True
 audio endpoint reciprocal True
 ```
 
+### Loaded drivers on 13 December
+
+At 09:18 AEDT the saved J615 kernel was still `7.3.0-923daa93ee74-48721539396.1-aurora-edge`.
+ALSA card 8 exposed playback PCM 0. Its live device tree endpoint linked
+back to the DCP, and its transmit channel was SIO `0x66`. Both DP connectors
+were disconnected with zero EDID bytes. The display audio jack reported off.
+
+| Binding | Loaded GNU build ID | Match with packaged module |
+| --- | --- | --- |
+| Card 8 display driver | `3229921d4b150fd383e3ff0ce09f68e6fc8d7c63` | `appledrm.ko` |
+| TX provider | `3a76d2c7546dc6f9d66f42405cd80e7b16af3589` | `apple-sio.ko` |
+
+The check followed the driver links from the sound card and the platform
+device for its DMA provider. Both loaded module notes matched the GNU build
+IDs in the [923daa93 package](https://github.com/aurora-silicon/linux/actions/runs/48721539396).
+The module and device tree archives matched their SHA-256 manifest entries.
+The live endpoints, DMA provider and TX channel agreed with the packaged
+J615 device tree. This establishes that the saved boot has the playback
+drivers and PCM missing from the original report. The Plugable dock was
+absent during the visit. No PCM was opened and no GNOME selection was tested.
+
 ## GPU limit
 
 Ran `glmark2-es2-wayland --off-screen -b terrain:duration=8` three times under Wayland on Apple M3 (G15G C0). Only the kernel `apple-clpc` platform profile changed for the middle run. The desktop stayed balanced with zero profile holds. This checks the [kernel GPU limit](https://github.com/aurora-silicon/linux/issues/4306). It leaves the desktop profile switch untested.
