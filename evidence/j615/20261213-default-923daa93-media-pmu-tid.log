@@ -1,0 +1,64 @@
+=== META ===
+DATE_UTC=2026-12-12 13:10:21
+KERNEL=7.3.0-923daa93ee74-48721539396.1-aurora-edge
+UNAME_V=#1796967193 SMP PREEMPT_DYNAMIC Fri, 11 Dec 2026 00:33:13 -0500
+BOOT_ID=0a7f9eaa-300b-4a23-bfbc-e98b171c08e2
+CMDLINE=BOOT_IMAGE=(hd0,gpt5)/vmlinuz-7.3.0-923daa93ee74-48721539396.1-aurora-edge root=UUID=8e752aa9-0c72-48b4-bbb6-19b39a3d9750 ro rootflags=subvol=root rhgb quiet loglevel=3 rd.udev.log_level=3 systemd.show_status=auto panic=10 systemd.watchdog_sec=60
+SELINUX=Enforcing FAILED=0
+GRUB_SAVED=69a6cf506c21409daae09715a0f96ba4-7.3.0-923daa93ee74-48721539396.1-aurora-edge NEXT=
+=== STUB-272 ===
+m1n1-stage1-version=1.0.0b20-101-gca25fefb m1n1-stage2-version=dev-b93a92cf49ae system-fw-version=27.2 os-fw-version=27.2 
+STAGE2_SHA256=3d22b2e0fa4b02ec91a164912ffda8d2d0aece26b2b45ab62cbc857842cbd416
+=== VENC_CODEC ===
+video0=apple-isp video10=apple-jpeg video11=apple-jpeg-dec video12=avd video13=apple-jpeg video14=apple-jpeg-dec video15=apple-prores video16=apple-prores-decode video17=apple-ave video18=apple-scaler video19=apple-ave-mctf 
+apple-jpeg 299000000.jpeg: JPEG encoder, HWREV 0xf0008
+apple-jpeg 299008000.jpeg: JPEG encoder, HWREV 0xf0008
+apple-prores 321000000.video-codec: ProRes codec, id 0x30014
+apple-scaler 31d000000.scaler: MSR hardware-version 16, id 0x10d0041, stale status 0x0
+apple-ave 315100000.video-encoder: MCTF filter at video19
+dec_h264 rc=0 frames=60 hw_md5=afe1f8b90959 ref_md5=afe1f8b90959 BIT-EXACT
+dec_hevc rc=0 frames=60 hw_md5=c8edf2aa3279 ref_md5=c8edf2aa3279 BIT-EXACT
+dec_vp9 rc=0 frames=60 hw_md5=fca3b51896a9 ref_md5=fca3b51896a9 BIT-EXACT
+dec_av1 rc=0 frames=60 hw_md5=d018837932c7 ref_md5=d018837932c7 BIT-EXACT
+enc_h264 rc=0 bytes=669617 meta=h264,640,360,60 psnr=average:21.526749
+enc_h265 rc=0 bytes=790819 meta=hevc,640,360,60 psnr=average:21.521173
+jpeg_enc rc=0 bytes=15734 meta=mjpeg,640,360 psnr=
+jpeg_dec rc=0 bytes=345600
+prores_dec rc=0 bytes=471040 psnr=average:64.021787
+prores_gst_enc rc=1 bytes=0 meta=[mov,mp4,m4a,3gp,3g2,mj2 @ 0xaaabc36c06d0] moov atom not found
+scaler rc=0 bytes=5184000 psnr=average:35.773743
+=== PERF-PMU ===
+/sys/bus/event_source/devices/apple_t8122_pmu 
+=== TOUCHID-INTERNAL ===
+crw-------. 1 root root 10, 262 Dec 12 13:07 /dev/sep-bio
+crw-------. 1 root root 10, 263 Dec 12 13:07 /dev/sep-bio-rearm
+found 1 devices
+Device at /net/reactivated/Fprint/Device/0
+Using device /net/reactivated/Fprint/Device/0
+Fingerprints for user user on Apple secure enclave fingerprint sensor (press):
+ - #0: right-middle-finger
+ - #1: right-index-finger
+=== TOUCHID-LID-DISABLE ===
+13:10:24 before: fprintd GetDevices = ([objectpath '/net/reactivated/Fprint/Device/0'],)
+13:10:26 emulated SW_LID device created (open)
+13:10:26 open: GetDevices = ([objectpath '/net/reactivated/Fprint/Device/0'],)
+13:10:26 lid CLOSED (SW_LID=1)
+13:10:27 closed +1.0s: GetDevices = (@ao [],)
+13:10:30 closed +4.0s: GetDevices = (@ao [],)
+13:10:30 lid OPENED (SW_LID=0)
+13:10:31 opened +1.0s: GetDevices = ([objectpath '/net/reactivated/Fprint/Device/1'],)
+13:10:31 emulated device destroyed
+13:10:33 after: GetDevices = ([objectpath '/net/reactivated/Fprint/Device/1'],)
+lidrow_rc=0
+=== POST-HEALTH ===
+NEW_KERRS=0
+SELINUX=Enforcing FAILED=0
+NIGHT_REBLANK: m3-mba kbd=0  sessions: user=psm3
+=== PERF-PMU-SUPPLEMENT ===
+pmu_cycles=72991187 (checksum=720)
+pmu_instructions=299909840 (checksum=720)
+pmu_branches=ERR(2)
+=== PRORES-ENC-SUPPLEMENT ===
+ff_prores_v4l2m2m rc=0 bytes=6641201 meta=prores,HQ,1280,720,30
+ff_prores_decode_check rc=0
+NIGHT_REBLANK2: m3-mba kbd=0  sessions: user=psm3
