@@ -1,0 +1,72 @@
+=== META ===
+2026-12-13T01:23:30+11:00
+7.3.0-876e1144deec-48614616166.1-aurora-edge
+bcd8d4d6-bc3e-49ba-81e1-eaa983f68ac0
+stage2=dev-b93a92cf49ae
+=== 1. TOUCHID-LID-DISABLE (uinput SW_LID under systemd-inhibit) ===
+open_before: ao 1 "/net/reactivated/Fprint/Device/0"
+01:23:32 lid closed
+closed_fake: ao 0
+01:23:42 lid open
+open_after:  ao 1 "/net/reactivated/Fprint/Device/1"
+found 1 devices
+Device at /net/reactivated/Fprint/Device/1
+Using device /net/reactivated/Fprint/Device/1
+Fingerprints for user user on Apple secure enclave fingerprint sensor (press):
+ - #0: right-index-finger
+=== 2. SEP + HWRNG ===
+Dec 13 01:14:59 mbp kernel: apple_sep 406600000.sep: ready in 3117 ms: 12 endpoints (cntl sbio scrd sse hdcp xars sks xarm hibe pnon skdl stac), key store open
+Dec 13 01:14:59 mbp kernel: apple_sep 406600000.sep: hwrng: registered after ready-phase survey (attempt 1)
+Dec 13 01:15:00 mbp kernel: apple_sep 406600000.sep: sbio: communication initialization accepted
+Dec 13 01:15:00 mbp kernel: apple_sep 406600000.sep: sbio: identity count 0 before the cold-match preparation
+Dec 13 01:15:00 mbp kernel: apple_sep 406600000.sep: sbio: pre-restore special unlock true, SCRD match context true
+Dec 13 01:15:00 mbp kernel: apple_sep 406600000.sep: sbio: master catacomb LOAD_CATACOMB answered status 0 with post-load state Some(3)
+Dec 13 01:15:00 mbp kernel: apple_sep 406600000.sep: sbio: restore master catacomb state Some(1) outcome Restored
+Dec 13 01:15:00 mbp kernel: apple_sep 406600000.sep: sbio: lock state of user 501 is 0x0015 (lockout set: biometry-lockout before-first-unlock)
+Dec 13 01:15:00 mbp kernel: apple_sep 406600000.sep: sbio: user 501 now has 0 enrolled identities in the enclave
+Dec 13 01:15:00 mbp kernel: apple_sep 406600000.sep: sbio: owner catacomb LOAD_CATACOMB answered status 0 with post-load state Some(3)
+Dec 13 01:15:00 mbp kernel: apple_sep 406600000.sep: sbio: restore owner catacomb state Some(1) outcome Restored
+Dec 13 01:15:00 mbp kernel: apple_sep 406600000.sep: sbio: lock state of user 1000 is 0x0004 (lockout set: biometry-lockout)
+Dec 13 01:15:00 mbp kernel: apple_sep 406600000.sep: sbio: lock state of user 1000 is 0x0044 (lockout set: biometry-lockout identification-lockout)
+Dec 13 01:15:00 mbp kernel: apple_sep 406600000.sep: sbio: user 1000 now has 1 enrolled identity in the enclave
+Dec 13 01:15:00 mbp kernel: apple_sep 406600000.sep: sbio: lock state of user 1000 is 0x004c (lockout set: biometry-lockout unlock-token identification-lockout)
+hwrng_bytes=64
+=== 3. SMC + BATTERY + USB-PD + MAGSAFE ===
+macsmc-ac: type=Mains online=1 status=- cap=-
+macsmc-battery: type=Battery online=- status=Full cap=100
+tps6598x-source-psy-1-08: type=USB online=0 status=- cap=-
+tps6598x-source-psy-1-0a: type=USB online=0 status=- cap=-
+tps6598x-source-psy-1-0c: type=USB online=1 status=- cap=-
+tps6598x-source-psy-2-0c: type=USB online=1 status=- cap=-
+/sys/class/hwmon/hwmon1/name: macsmc_battery
+/sys/class/hwmon/hwmon2/name: macsmc_ac
+/sys/class/hwmon/hwmon5/name: macsmc_hwmon
+=== 4. SENSORS-AOP ===
+iio:device0: aop-sensors-als in_illuminance_input=0.000000
+iio:device1: aop-sensors-las in_angl_raw=104
+iio:device2: aop-sensors-als-temp in_temp_input=23062
+iio:device3: aop-sensors-devmotion6
+iio:device4: aop-sensors-accel
+iio:device5: aop-sensors-gyro
+=== 5. CPUFREQ + CPUIDLE + PERF-PMU + NFC + BT ===
+cpu0 cur=1260000 min=1260000 max=4512000
+cpu4 cur=1020000 min=1020000 max=2592000
+cpu9 cur=1260000 min=1260000 max=4512000
+apple_t6040_pmu breakpoint kprobe software tracepoint uprobe 
+/sys/bus/spmi/drivers/apple-stockholm:
+7-09
+bind
+module
+uevent
+unbind
+Dec 13 01:14:55 mbp kernel: apple-stockholm 7-09: NCI 1.0 controller, manufacturer 0x04, firmware 41010160, 0 RF interfaces; parked off
+	Name: mbp
+	Powered: yes
+	Discoverable: no
+	DiscoverableTimeout: 0x000000b4 (180)
+	SupportedIncludes: local-name
+=== 6. HEALTH ===
+Enforcing
+  UNIT LOAD ACTIVE SUB DESCRIPTION
+
+0 loaded units listed.

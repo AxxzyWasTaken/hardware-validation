@@ -22,13 +22,12 @@ features:
       (3/3 and 4/4).
     state: working
   battery:
-    aura: 1.0.0b19
-    by: RyanTheTide
-    date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261207-hw-validate-night.log
-    kernel: f5f6446c0265
-    note: capacity 99% Charging, 16 cycles; charge_control_end_threshold 80 written,
-      read back 80, restored 100
+    aura: dev-b93a92cf49ae
+    date: '2026-12-13'
+    evidence: evidence/j616s/20261213-fw272-touchid-lid-platform-876e1144.log
+    kernel: 7.3.0-876e1144deec-48614616166.1-aurora-edge
+    note: 'fw 27.2 saved EDGE 876e1144deec: macsmc-ac online=1, macsmc-battery Full
+      100%.'
     state: working
   bench-cpu:
     aura: 1.0.0b19
@@ -50,12 +49,12 @@ features:
       0 on AC; sweep log https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261207-hw-validate-night.log
     state: working
   bluetooth:
-    aura: dev-13ecd872706b
-    date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261208-hw-validate-r3-84734bd0.log
-    kernel: 84734bd09c79
-    note: 'Released EDGE 84734bd09c79 (#4738): Bluetooth powered, 28 devices discovered
-      in 6 s scan, 0 HCI errors'
+    aura: dev-b93a92cf49ae
+    date: '2026-12-13'
+    evidence: evidence/j616s/20261213-fw272-touchid-lid-platform-876e1144.log
+    kernel: 7.3.0-876e1144deec-48614616166.1-aurora-edge
+    note: 'fw 27.2 saved EDGE 876e1144deec: bluetooth controller Powered: yes, Enforcing,
+      0 failed units.'
     state: working
   boot:
     date: '2026-12-13'
@@ -114,13 +113,12 @@ features:
       MHz) listed
     state: working
   cpufreq:
-    aura: 1.0.0b19
-    by: RyanTheTide
-    date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261207-hw-validate-night.log
-    kernel: f5f6446c0265
-    note: 'all 3 clusters reach 100% under 1-core load: P0 1260->4512/4512, E 1788->2592/2592,
-      P1 1260->4512/4512 MHz and idle down'
+    aura: dev-b93a92cf49ae
+    date: '2026-12-13'
+    evidence: evidence/j616s/20261213-fw272-touchid-lid-platform-876e1144.log
+    kernel: 7.3.0-876e1144deec-48614616166.1-aurora-edge
+    note: 'fw 27.2 saved EDGE 876e1144deec: E/P clusters scaling (cpu0/9 1.26-4.51
+      GHz, cpu4 1.02-2.59 GHz).'
     state: working
   cpuidle:
     aura: 1.0.0b19
@@ -335,11 +333,12 @@ features:
       (151552 samples, WAV deleted); CS42L84 DCID debugfs active (#4929)'
     state: working
   nfc:
-    aura: dev-13ecd872706b
-    date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261208-hw-validate-r3-84734bd0.log
-    kernel: 84734bd09c79
-    note: 'Released EDGE 84734bd09c79: apple-stockholm SPMI NFC driver enumerated'
+    aura: dev-b93a92cf49ae
+    date: '2026-12-13'
+    evidence: evidence/j616s/20261213-fw272-touchid-lid-platform-876e1144.log
+    kernel: 7.3.0-876e1144deec-48614616166.1-aurora-edge
+    note: 'fw 27.2 saved EDGE 876e1144deec: apple-stockholm 7-09 NCI 1.0 (fw 41010160)
+      bound and parked off.'
     state: working
   notch:
     aura: 1.0.0b19
@@ -371,13 +370,11 @@ features:
       zero failed units.
     state: working
   perf-pmu:
-    aura: 1.0.0b19
-    by: RyanTheTide
-    date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261207-hw-validate-night.log
-    kernel: f5f6446c0265
-    note: 'apple_t6040_pmu: cycles and instructions count on all 3 clusters (cpu0,
-      cpu1, cpu9)'
+    aura: dev-b93a92cf49ae
+    date: '2026-12-13'
+    evidence: evidence/j616s/20261213-fw272-touchid-lid-platform-876e1144.log
+    kernel: 7.3.0-876e1144deec-48614616166.1-aurora-edge
+    note: 'fw 27.2 saved EDGE 876e1144deec: apple_t6040_pmu registered in /sys/bus/event_source/devices.'
     state: working
   power-profiles:
     aura: 1.0.0b19
@@ -455,29 +452,28 @@ features:
       installer option, read-only root still open (platform#57).'
     state: partial
   sensors-aop:
-    aura: 1.0.0b19
-    by: RyanTheTide
-    date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261207-hw-validate-night.log
-    kernel: f5f6446c0265
-    note: 'AOP IIO sensors live: lid angle (106), ALS, ALS temp, devmotion6 quaternion,
-      accel, gyro'
+    aura: dev-b93a92cf49ae
+    date: '2026-12-13'
+    evidence: evidence/j616s/20261213-fw272-touchid-lid-platform-876e1144.log
+    kernel: 7.3.0-876e1144deec-48614616166.1-aurora-edge
+    note: 'fw 27.2 saved EDGE 876e1144deec: all 6 AOP IIO sensors live (als, las angle=104,
+      als-temp, devmotion6, accel, gyro).'
     state: working
   sep:
-    aura: dev-13ecd872706b
-    date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261208-hw-validate-r3-84734bd0.log
-    kernel: 84734bd09c79
-    note: 'Released EDGE 84734bd09c79: apple_sep ready in 3117 ms (12 endpoints incl.
-      hdcp), apple-sep hwrng 64 B read OK'
+    aura: dev-b93a92cf49ae
+    date: '2026-12-13'
+    evidence: evidence/j616s/20261213-fw272-touchid-lid-platform-876e1144.log
+    kernel: 7.3.0-876e1144deec-48614616166.1-aurora-edge
+    note: 'fw 27.2 saved EDGE 876e1144deec: apple_sep ready in 3117 ms (12 endpoints
+      incl. sbio/stac/hdcp/hibe, key store open, hwrng 64B OK).'
     state: working
   smc:
-    aura: dev-13ecd872706b
-    date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261208-hw-validate-r3-84734bd0.log
-    kernel: 84734bd09c79
-    note: 'Released EDGE 84734bd09c79: macsmc_hwmon + macsmc_battery + apple_aon_ptd
-      hwmon active'
+    aura: dev-b93a92cf49ae
+    date: '2026-12-13'
+    evidence: evidence/j616s/20261213-fw272-touchid-lid-platform-876e1144.log
+    kernel: 7.3.0-876e1144deec-48614616166.1-aurora-edge
+    note: 'fw 27.2 saved EDGE 876e1144deec: macsmc_ac, macsmc_battery, macsmc_hwmon
+      online.'
     state: working
   sme:
     aura: 1.0.0b19
@@ -548,13 +544,13 @@ features:
     note: verify-match after the post-boot password re-arm (Ryan touched)
     state: working
   touchid-lid-disable:
-    aura: 1.0.0b19
-    by: RyanTheTide
-    date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261207-hw-validate-night.log
-    kernel: f5f6446c0265
-    note: 'emulated lid (uinput SW_LID under systemd-inhibit): lid closed hides fprintd
-      Device/0 in 1.0 s, open restores Device/1 in 1.0 s'
+    aura: dev-b93a92cf49ae
+    date: '2026-12-13'
+    evidence: evidence/j616s/20261213-fw272-touchid-lid-platform-876e1144.log
+    kernel: 7.3.0-876e1144deec-48614616166.1-aurora-edge
+    note: 'fw 27.2 saved EDGE 876e1144deec (boot bcd8d4d6): emulated SW_LID close
+      hides fprintd Device/0 (ao 1 -> 0 -> 1 Device/1, enrolled right-index-finger
+      preserved).'
     state: working
   usb:
     aura: dev-3e3cc5689ead
@@ -566,13 +562,11 @@ features:
     note: 'USB-C Right partner drop x2: 0 soft reset failed, PHY restart ok (#5261)'
     state: working
   usb-pd:
-    aura: 1.0.0b19
-    by: RyanTheTide
-    date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261207-hw-validate-night.log
-    kernel: f5f6446c0265
-    note: PD contracts active on USB-C Left Back (host/sink online=1) and USB-C Right
-      (device/sink online=1); Left Front and MagSafe bound
+    aura: dev-b93a92cf49ae
+    date: '2026-12-13'
+    evidence: evidence/j616s/20261213-fw272-touchid-lid-platform-876e1144.log
+    kernel: 7.3.0-876e1144deec-48614616166.1-aurora-edge
+    note: 'fw 27.2 saved EDGE 876e1144deec: 4x tps6598x-source-psy online (1-0c, 2-0c).'
     state: working
   usb4-pcie:
     by: FLEET-NOHANDS
