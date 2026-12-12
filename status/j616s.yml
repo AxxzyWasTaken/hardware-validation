@@ -57,12 +57,11 @@ features:
       0 failed units.'
     state: working
   boot:
-    aura: dev-b93a92cf49ae
     date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/linux/pull/5747#issuecomment-7653962283
-    kernel: 61fa0b7447f61088cae07f3c4ec635e5a007242b
-    note: Stub 27.2. Both J616s DTBs matched. SSH in 41 s. M4 Pro Vulkan and Nouveau
-      reload without eGPU. AOP voice read error. Saved EDGE restored.
+    evidence: https://github.com/aurora-silicon/linux/pull/5477#issuecomment-7655685894
+    note: k-1213b (7.3.0-trb1213b, cloud-build 48983888977, 12 disjoint PRs) matched-DTB
+      boot + glmark2 (23388-23484) + s2idle (22s) + CLPC + ANE + WiFi + DART PASS,
+      0 kerrs/warnings
     state: working
   cam-privacy-led:
     aura: dev-13ecd872706b
