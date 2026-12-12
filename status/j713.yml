@@ -176,11 +176,10 @@ features:
   gpu:
     aura: dev-b93a92cf49ae
     date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/mesa/pull/2475#issuecomment-7660081798
+    evidence: https://github.com/aurora-silicon/mesa/pull/2563#issuecomment-7660273697
     kernel: 7.3.0-3ab95c81a636-48483219110.1-aurora-edge
-    note: mesa#2475 (88c98398e94f, 1442/1442 Pass) + mesa#2174 (122/122 Pass) + mesa#2559
-      (34/38 Pass) + mesa#2556 (84/364 cmat Pass) Borealis Vulkan A/B on G16G B0,
-      0 diffs/dmesg.
+    note: mesa#2563 (7abb517c2015, 393/393 Pass) + mesa#2475 (1442/1442 Pass) + mesa#2174
+      (122/122 Pass) + mesa#2559 (34/38 Pass) Borealis Vulkan A/B on G16G B0, 0 diffs/dmesg.
     state: working
   gpu-rt-mesh:
     aura: dev-b93a92cf49ae
