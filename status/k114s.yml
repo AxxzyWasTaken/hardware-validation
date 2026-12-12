@@ -219,8 +219,9 @@ features:
     date: '2026-12-13'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261213-mesa-layer-library.md
     kernel: 487fee35a842
-    note: 'Borealis #2516 at 4208f342715b passed 5/5 pipeline library draws, 5/5 shader
-      object draws and 6/6 multiview. Saved boot unchanged. Earlier GPU results linked.'
+    note: 'Borealis #2516 at 4208f342715b passed 3/3 transform feedback, 5/5 graphics
+      library draws, 5/5 shader object draws and 6/6 multiview. Saved boot unchanged.
+      Prior GPU results linked.'
     state: working
   gpu-neural:
     aura: 1.0.0b19
