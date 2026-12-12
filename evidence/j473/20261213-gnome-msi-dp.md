@@ -135,3 +135,34 @@ After wake, DP-2 became enabled. The jack came on, ELD reported stereo
 The cable stayed in place. This check exercised no playback and establishes
 no unplug or replug result. The display returned to power save mode 3
 with both display PCMs closed.
+
+## Detecting display changes between samples
+
+On the same saved kernel, two independent ALSA control subscriptions
+watched the MSI display card. One covered a complete display wake and
+sleep cycle. The other covered only 14 seconds of digital silence while
+the monitor was awake. The cable stayed connected.
+
+| Observation | Across wake and sleep | During playback |
+| --- | --- | --- |
+| HDMI/DP Jack notification | Yes | No |
+| ELD notification | Yes | No |
+| DP-2 EDID at both endpoints | 384 bytes | 384 bytes |
+
+The first subscription began and ended with the jack off. Matching
+endpoint snapshots alone would have missed the intervening changes.
+ALSA can combine notifications for one control, so these observations
+establish presence without counting transitions.
+
+A first attempt captured only 11 of 14 player reports. The initial PCM
+read came 4.283 seconds after the trigger. A clock diagnostic took
+3.15 seconds with name lookup and 2 milliseconds with numeric output.
+The probe rejected that incomplete recording. Moving the diagnostic
+before playback and using numeric output brought the first PCM read
+to 1.061 seconds after the trigger.
+
+On the repeat, both player and sink reported zero errors in all 14
+observations. The 13 running samples covered 11.968 seconds and 574,464
+frames with one trigger time and no sampled XRUNs. The default output
+stayed unchanged, both display PCMs closed and power save mode returned
+to 3. The earlier ten-minute run predates these subscriptions.
