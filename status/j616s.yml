@@ -57,10 +57,13 @@ features:
       0 failed units.'
     state: working
   boot:
+    aura: dev-92bd56f8a310
     date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261213-edge-c12130303-51ff4573.log
-    kernel: 51ff45735c5e
-    note: EDGE cut c12130303-51ff4573
+    evidence: https://github.com/aurora-silicon/linux/releases/tag/aurora-edge-20261212-2200
+    kernel: 5f4aa31214b4
+    note: 'EDGE aurora-edge-20261212-2200 (7.3.0-5f4aa31214b4, boot_id=5dc6a5d3):
+      Enforcing, 0 failed units, aurora_sep active, dcp_bound=3/3, handoff_errors=0,
+      glmark2 23288/23229/23381.'
     state: working
   cam-privacy-led:
     aura: dev-13ecd872706b
@@ -138,10 +141,13 @@ features:
       GPU and Wi-Fi back. The old reset with HDCP on is fixed (linux#5526).'
     state: working
   display:
+    aura: dev-92bd56f8a310
     date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261213-edge-c12130303-51ff4573.log
-    kernel: 51ff45735c5e
-    note: EDGE cut c12130303-51ff4573
+    evidence: https://github.com/aurora-silicon/linux/releases/tag/aurora-edge-20261212-2200
+    kernel: 5f4aa31214b4
+    note: 'EDGE aurora-edge-20261212-2200 (7.3.0-5f4aa31214b4): dcp_bound=3/3, eDP-1
+      (3456x2234) + HDMI-A-1 (3840x2160) connected, apple-panel-bl active, simpledrm_active=0,
+      GNOME Shell running.'
     state: working
   display-audio:
     aura: dev-b93a92cf49ae
@@ -271,28 +277,21 @@ features:
       (>150 ohm) plugged in for Jack Impedance readout and 1.25/3 V RMS characterization'
     state: untested
   input:
-    aura: dev-b93a92cf49ae
-    by: RyanTheTide
-    date: '2026-12-12'
-    evidence: https://github.com/aurora-silicon/fedora-aurora/pull/730
-    kernel: 876e1144deec
-    note: Stub 27.2. Saved Linux boot, MTP in host mode. Light, Medium and Firm each
-      verified by driver readback and the Settings helper at 23bb497e with isolated
-      state. Medium restored. No physical presses. Prior input coverage https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261207-hw-validate-night.log.
-      10/10 simulated add and bind decisions correct with read-only sysfs. Native
-      GTK row as active user on 23bb497e, real pkexec, 5/5 selections and reads matched
-      sysfs. Reopened at Firm, restored Medium. Temporary files removed.
+    aura: dev-92bd56f8a310
+    date: '2026-12-13'
+    evidence: https://github.com/aurora-silicon/linux/releases/tag/aurora-edge-20261212-2200
+    kernel: 5f4aa31214b4
+    note: 'EDGE aurora-edge-20261212-2200 (7.3.0-5f4aa31214b4): Apple MTP keyboard,
+      multi-touch, Force Click, and SMC power/lid events all active in libinput.'
     state: working
   jpeg:
-    aura: dev-b93a92cf49ae
-    by: RyanTheTide
-    date: '2026-12-12'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261212-media-parity-876e1144deec.log
-    kernel: 876e1144deec
-    note: Saved Edge on the 27.2 stub. Bound hardware pairs video12/13 and video14/15
-      encoded and decoded 16/16 1080p frames (NV12 and NV16). Both encoders and both
-      decoders agreed 8/8 each. Decode max error 1 vs libjpeg-turbo. Encode PSNR-Y
-      36.82–37.53 dB.
+    aura: dev-92bd56f8a310
+    date: '2026-12-13'
+    evidence: https://github.com/aurora-silicon/linux/releases/tag/aurora-edge-20261212-2200
+    kernel: 5f4aa31214b4
+    note: 'EDGE aurora-edge-20261212-2200 (7.3.0-5f4aa31214b4): both JPEG engines
+      (487000000 /dev/video13, 487060000 /dev/video16) PASS 6/6 NV12/NV16 pixel checks
+      (PSNR >65.6 dB, max diff 1, 0 errors).'
     state: working
   kbd-backlight:
     aura: dev-b93a92cf49ae
@@ -400,10 +399,12 @@ features:
       Hz.'
     state: working
   s2idle:
+    aura: dev-92bd56f8a310
     date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261213-edge-c12130303-51ff4573.log
-    kernel: 51ff45735c5e
-    note: EDGE cut c12130303-51ff4573
+    evidence: https://github.com/aurora-silicon/linux/releases/tag/aurora-edge-20261212-2200
+    kernel: 5f4aa31214b4
+    note: 'EDGE aurora-edge-20261212-2200 (7.3.0-5f4aa31214b4): rtcwake -d rtc1 -m
+      freeze PASS (20s, suspend 0.111s, resume 0.163s, cpus=0-13, connected=2, wifi:connected).'
     state: working
   scaler:
     aura: dev-b93a92cf49ae
@@ -602,10 +603,12 @@ features:
       on the same boot and association. Signed saved return verified.'
     state: working
   wifi:
+    aura: dev-92bd56f8a310
     date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261213-edge-c12130303-51ff4573.log
-    kernel: 51ff45735c5e
-    note: EDGE cut c12130303-51ff4573
+    evidence: https://github.com/aurora-silicon/linux/releases/tag/aurora-edge-20261212-2200
+    kernel: 5f4aa31214b4
+    note: 'EDGE aurora-edge-20261212-2200 (7.3.0-5f4aa31214b4): brcmfmac wld0 connected
+      pre/post-s2idle, gateway ping 3/3.'
     state: working
   wifi-6ghz:
     aura: dev-b93a92cf49ae
