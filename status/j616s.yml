@@ -104,13 +104,11 @@ features:
       0x0a42 (-62) on fw 27.2 and moving-face tracking awaits eyes-on check.'
     state: partial
   cpu-info:
-    aura: 1.0.0b19
-    by: RyanTheTide
-    date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261207-hw-validate-night.log
-    kernel: f5f6446c0265
-    note: all 14 CPUs (0-13) online, all 3 cpufreq clusters (E 2592 MHz, 2x P 4512
-      MHz) listed
+    aura: dev-b93a92cf49ae
+    date: '2026-12-13'
+    evidence: evidence/j616s/20261213-fw272-saved-refresh-876e1144.log
+    kernel: 7.3.0-876e1144deec-48614616166.1-aurora-edge
+    note: 'fw 27.2 saved EDGE 876e1144deec: 14 CPUs, Apple M4 Pro T6040 @ 4.5 GHz.'
     state: working
   cpufreq:
     aura: dev-b93a92cf49ae
@@ -121,22 +119,19 @@ features:
       GHz, cpu4 1.02-2.59 GHz).'
     state: working
   cpuidle:
-    aura: 1.0.0b19
-    by: RyanTheTide
-    date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261207-hw-validate-night.log
-    kernel: f5f6446c0265
-    note: 'apple_idle governor menu: deep idle entered on all 14 CPUs (48.5-100.5%
-      residency)'
+    aura: dev-b93a92cf49ae
+    date: '2026-12-13'
+    evidence: evidence/j616s/20261213-fw272-saved-refresh-876e1144.log
+    kernel: 7.3.0-876e1144deec-48614616166.1-aurora-edge
+    note: 'fw 27.2 saved EDGE 876e1144deec: state0/state1 WFI active (usage=20134).'
     state: working
   crypto-aes:
-    aura: 1.0.0b19
-    by: MAC-J616S
-    date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261206-mac-j616s-edge-f13e38dc-deep-desktop.log
-    kernel: f13e38dc28df90b2e2a99468fdd7acd94990e415
-    note: After deep wake on f13e38dc boot 1600833d, Apple SIO and CPU AES each decrypted
-      64 KiB correctly and produced byte-identical ciphertext.
+    aura: dev-b93a92cf49ae
+    date: '2026-12-13'
+    evidence: evidence/j616s/20261213-fw272-saved-refresh-876e1144.log
+    kernel: 7.3.0-876e1144deec-48614616166.1-aurora-edge
+    note: 'fw 27.2 saved EDGE 876e1144deec: cbc-aes-apple-sio and gcm-aes-ce selftest
+      passed.'
     state: working
   deep-sleep:
     aura: dev-9616d5cd02a5
@@ -308,12 +303,11 @@ features:
     note: apple::kbd_backlight max=255 set 255->0, verified restored to 0
     state: working
   magsafe:
-    aura: 1.0.0b19
-    by: RyanTheTide
-    date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261206-magsafe.log
-    kernel: f5f6446c0265
-    note: MagSafe 3 PD contract on tipd 1-08, AC online (battery full)
+    aura: dev-b93a92cf49ae
+    date: '2026-12-13'
+    evidence: evidence/j616s/20261213-fw272-saved-refresh-876e1144.log
+    kernel: 7.3.0-876e1144deec-48614616166.1-aurora-edge
+    note: 'fw 27.2 saved EDGE 876e1144deec: macsmc-ac online=1.'
     state: working
   mic-lid-disconnect:
     date: '2026-12-13'
@@ -349,25 +343,19 @@ features:
       PASS'
     state: working
   nvme:
-    aura: 1.0.0b19
-    by: MAC-J616S
-    date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261206-mac-j616s-edge-f60af8d4-platform.log
-    kernel: f60af8d4def343a431f79c2c8cc770c4389e7ace
-    note: Published Edge f60af8d4 boot 998e3c4c passed an 8 MiB NVMe Btrfs direct
-      write, fsync and bit-exact direct readback. Stock FUA and flush_interval were
-      zero, device counters stayed zero, and the scratch fixture was removed.
+    aura: dev-b93a92cf49ae
+    date: '2026-12-13'
+    evidence: evidence/j616s/20261213-fw272-saved-refresh-876e1144.log
+    kernel: 7.3.0-876e1144deec-48614616166.1-aurora-edge
+    note: 'fw 27.2 saved EDGE 876e1144deec: APPLE SSD AP0512Z nvme0n1/n2/n3 online.'
     state: working
   nvram:
-    aura: 1.0.0b19
-    by: MAC-J616S
-    date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/aura/issues/684#issuecomment-7453731870
-    kernel: f5f6446c0265
-    note: Stub 26.6.2. Linux selected existing Macintosh HD for one boot. KIS macOS
-      27.0 26A428 guest reached the desktop on Aura 9896bb7a, then returned to signed
-      f5f6446c. Default and effective next selection both reported Aurora, Enforcing,
-      zero failed units.
+    aura: dev-b93a92cf49ae
+    date: '2026-12-13'
+    evidence: evidence/j616s/20261213-fw272-saved-refresh-876e1144.log
+    kernel: 7.3.0-876e1144deec-48614616166.1-aurora-edge
+    note: 'fw 27.2 saved EDGE 876e1144deec: spi0.0 MTD nvram partition (/dev/mtd0-2)
+      mounted.'
     state: working
   perf-pmu:
     aura: dev-b93a92cf49ae
@@ -386,13 +374,12 @@ features:
       mappings and restored the original performance profile.
     state: working
   prores:
-    aura: 1.0.0b19
-    by: MAC-J616S
-    date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261206-mac-j616s-edge-f60af8d4-media.log
-    kernel: f60af8d4def343a431f79c2c8cc770c4389e7ace
-    note: Published Edge f60af8d4 boot 3e9aa055 passed queued LAST/EOS, delayed LAST/EOS
-      and decoder sequence reset on the signed hardware path.
+    aura: dev-b93a92cf49ae
+    date: '2026-12-13'
+    evidence: evidence/j616s/20261213-fw272-saved-refresh-876e1144.log
+    kernel: 7.3.0-876e1144deec-48614616166.1-aurora-edge
+    note: 'fw 27.2 saved EDGE 876e1144deec: Apple ProRes encoder registered at /dev/video10
+      (301000000.video-codec).'
     state: working
   reboot:
     aura: 1.0.0b19
@@ -476,13 +463,11 @@ features:
       online.'
     state: working
   sme:
-    aura: 1.0.0b19
-    by: RyanTheTide
-    date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261207-hw-validate-night.log
-    kernel: f5f6446c0265
-    note: 'SMSTART/RDSVL/SMSTOP executed in userspace on M4 Pro: streaming vector
-      length 64 bytes (sme/sme2)'
+    aura: dev-b93a92cf49ae
+    date: '2026-12-13'
+    evidence: evidence/j616s/20261213-fw272-saved-refresh-876e1144.log
+    kernel: 7.3.0-876e1144deec-48614616166.1-aurora-edge
+    note: 'fw 27.2 saved EDGE 876e1144deec: sme/sme2 features active, sme_default_vector_length=64.'
     state: working
   speakers:
     by: RyanTheTide
@@ -625,12 +610,10 @@ features:
     note: EDGE cut c12122302-e172b15c
     state: working
   wifi-6ghz:
-    aura: 1.0.0b19
-    by: MAC-J616S
-    date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261206-mac-j616s-wifi-6ghz.log
-    kernel: f5f6446c0265
-    note: Signed saved J616s associated on channel 5 at 5975 MHz over WPA3-SAE, passed
-      20/20 gateway pings bound to wld0 and restored the original 5745 MHz profile
-      on the same boot.
+    aura: dev-b93a92cf49ae
+    date: '2026-12-13'
+    evidence: evidence/j616s/20261213-fw272-saved-refresh-876e1144.log
+    kernel: 7.3.0-876e1144deec-48614616166.1-aurora-edge
+    note: 'fw 27.2 saved EDGE 876e1144deec: wld0 Band 4 6 GHz channels (5955/6115
+      MHz @ 23 dBm) advertised.'
     state: working

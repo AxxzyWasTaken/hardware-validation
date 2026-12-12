@@ -1,0 +1,100 @@
+=== META ===
+2026-12-13T01:33:25+11:00
+7.3.0-876e1144deec-48614616166.1-aurora-edge
+bcd8d4d6-bc3e-49ba-81e1-eaa983f68ac0
+stage2=dev-b93a92cf49ae
+=== CPU-INFO & SME ===
+CPU(s):                                  14
+Model name:                              Apple M4 Pro
+BIOS Model name:                         Apple M4 Pro T6040 CPU @ 4.5GHz
+Flags:                                   fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm jscvt fcma lrcpc dcpop sha3 asimddp sha512 asimdfhm dit uscat ilrcpc flagm sb paca pacg dcpodp flagm2 frint i8mm bf16 bti ecv afp rpres sme smei16i64 smef64f64 smei8i32 smef16f32 smeb16f32 smef32f32 sme2 smei16i32 smebi32i32 apple_apflg
+Model name:                              Apple M4 Pro
+BIOS Model name:                         Apple M4 Pro T6040 CPU @ 4.5GHz
+Features	: fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm jscvt fcma lrcpc dcpop sha3 asimddp sha512 asimdfhm dit uscat ilrcpc flagm sb paca pacg dcpodp flagm2 frint i8mm bf16 bti ecv afp rpres sme smei16i64 smef64f64 smei8i32 smef16f32 smeb16f32 smef32f32 sme2 smei16i32 smebi32i32 apple_apflg
+-rw-r--r--. 1 root root 0 Dec 13 01:33 /proc/sys/abi/sme_default_vector_length
+64
+=== CPUIDLE ===
+state0: name=WFI usage=44 time=2543
+state1: name=WFI usage=20134 time=1111816992
+=== NVME ===
+nvme0n1 APPLE SSD AP0512Z 465.9G nvme
+nvme0n2 APPLE SSD AP0512Z     3M nvme
+nvme0n3 APPLE SSD AP0512Z   128M nvme
+bash: line 21: nvme: command not found
+=== NVRAM ===
+crw-------. 1 root root 90, 0 Dec 13 01:14 /dev/mtd0
+crw-------. 1 root root 90, 1 Dec 13 01:14 /dev/mtd0ro
+crw-------. 1 root root 90, 2 Dec 13 01:14 /dev/mtd1
+crw-------. 1 root root 90, 3 Dec 13 01:14 /dev/mtd1ro
+crw-------. 1 root root 90, 4 Dec 13 01:14 /dev/mtd2
+crw-------. 1 root root 90, 5 Dec 13 01:14 /dev/mtd2ro
+error: unrecognized subcommand 'list'
+
+Usage: asahi-nvram [OPTIONS] [COMMAND]
+
+For more information, try '--help'.
+Dec 13 01:14:53 mbp kernel: apple-dcp 402e00000.dcp: RTKit: syslog message: nifiedPipeline.cpp:6933: IOMFB: Could not find nvram service
+Dec 13 01:14:53 mbp kernel: apple-dcp 602e00000.dcp: RTKit: syslog message: nifiedPipeline.cpp:6933: IOMFB: Could not find nvram service
+Dec 13 01:14:53 mbp kernel: apple-dcp 3a2e00000.dcp: RTKit: syslog message: nifiedPipeline.cpp:6933: IOMFB: Could not find nvram service
+Dec 13 01:14:55 mbp kernel: 2 fixed-partitions partitions found on MTD device spi0.0
+Dec 13 01:14:55 mbp kernel: Creating 2 MTD partitions on "spi0.0":
+Dec 13 01:14:55 mbp kernel: 0x000000700000-0x000000800000 : "nvram"
+=== CRYPTO-AES ===
+name         : cbc(aes)
+driver       : cbc-aes-apple-sio
+selftest     : passed
+--
+name         : rfc4106(gcm(aes))
+driver       : rfc4106-gcm-aes-ce
+selftest     : passed
+name         : gcm(aes)
+driver       : gcm-aes-ce
+selftest     : passed
+name         : pkcs1(rsa,sha512)
+--
+name         : cbc(aes)
+driver       : cbc-aes-lib
+selftest     : passed
+--
+name         : xcbc(aes)
+driver       : xcbc-aes-lib
+=== POWER-PROFILES ===
+bash: line 31: powerprofilesctl: command not found
+=== KBD-BACKLIGHT ===
+=== WIFI-6GHZ ===
+	Interface wld0
+		channel 149 (5745 MHz), width: 40 MHz, center1: 5755 MHz
+		txpower 31.00 dBm
+	Band 1:
+	Band 2:
+	Band 4:
+			* 5955.0 MHz [1] (23.0 dBm)
+			* 6115.0 MHz [33] (23.0 dBm)
+=== MAGSAFE / AC ===
+macsmc-ac online=1 voltage_now=na current_now=na
+=== PRORES / MEDIA NODES ===
+avd (platform:281080000.avd):
+	/dev/video17
+--
+Apple AVE video encoder (platform:283100000.video-codec):
+	/dev/video18
+--
+Apple ProRes encoder (platform:301000000.video-codec):
+	/dev/video10
+--
+Apple JPEG encoder (platform:487000000.jpeg):
+	/dev/video12
+--
+Apple JPEG encoder (platform:487060000.jpeg):
+	/dev/video14
+--
+Apple scaler/CSC (platform:521000000.scaler):
+	/dev/video16
+--
+MacBook Pro Camera (platform:580000000.isp):
+	/dev/video0
+=== HEALTH ===
+Enforcing
+  UNIT LOAD ACTIVE SUB DESCRIPTION
+
+0 loaded units listed.
