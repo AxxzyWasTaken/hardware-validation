@@ -92,14 +92,14 @@ features:
   display-audio:
     aura: dev-b93a92cf49ae
     date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/8047042433324b95d639f0aac0fcbee89d6a983d/evidence/j473/20261213-gnome-msi-dp.md
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/53ec49a9af74e84394af0511a35a6793ca19e40a/evidence/j473/20261213-gnome-msi-dp.md
     kernel: a83e69cc592b
     note: 27.2. GNOME selected MPG 325CQRXF on USB-C DP and restored preferences.
-      A 620 s run covered 14,533 consecutive graph cycles with zero player or driver
-      errors, clock recovery frames or position jumps. ALSA advanced 28,800,000 frames
-      over a 600.000727 s inner interval. No jack or ELD events during playback. Earlier
-      a384e81f tests verified DP and HDMI switching and 618 clean seconds each. Digital
-      silence only.
+      The 620 s run covered 14,533 consecutive cycles with zero errors, clock recovery
+      frames, position jumps or jack/ELD events. ALSA advanced 28,800,000 frames in
+      600.000727 s. A separate 6 s check recorded 2,560 frames of margin at peak availability
+      across seven reads. Earlier a384e81f tests verified DP and HDMI switching and
+      618 clean seconds each. Digital silence only.
     state: working
   egpu:
     aura: 1.0.0b19
