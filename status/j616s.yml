@@ -384,13 +384,12 @@ features:
       delta 0.'
     state: working
   reboot:
-    aura: 1.0.0b19
-    by: RyanTheTide
-    date: '2026-12-08'
+    aura: dev-b93a92cf49ae
+    date: '2026-12-13'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261207-hw-validate-night.log
-    kernel: f5f6446c0265
-    note: clean reboot in journal (boot -1 ended in systemd-shutdown); Apple SoC Watchdog
-      active (60 s)
+    kernel: 7.3.0-876e1144deec-48614616166.1-aurora-edge
+    note: Clean reboot verified in journalctl -b -1 (2026-12-13 07:19:49 systemd-shutdown
+      + watchdog + clean sync -> boot_id aa0223ed, Enforcing, 0 failed).
     state: working
   refresh:
     aura: dev-b93a92cf49ae
