@@ -90,13 +90,14 @@ features:
       restored cleanly.'
     state: working
   display-audio:
-    date: '2026-12-11'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/fb07f88/evidence/j473/20261129-pipewire-monitor-audio.log
-    kernel: a384e81f
-    note: 'Signed PipeWire aurora2 and UCM 10-7: EDID names, GNOME switching and 618
-      continuous XRUN-free stereo seconds on each isolated USB-C DP and native HDMI
-      output. Separate multichannel and simultaneous-output coverage remains outside
-      this result.'
+    aura: dev-b93a92cf49ae
+    date: '2026-12-13'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261213-gnome-msi-dp.md
+    kernel: a83e69cc592b
+    note: 27.2. GNOME Shell selected MPG 325CQRXF by name on USB-C DP and restored
+      the original preferences on a83e69cc592b. Earlier a384e81f tests verified both
+      DP and HDMI switches and 618 continuous stereo seconds per output with zero
+      ERR and no sampled XRUNs. HDMI was disconnected for the new menu check.
     state: working
   egpu:
     aura: 1.0.0b19
