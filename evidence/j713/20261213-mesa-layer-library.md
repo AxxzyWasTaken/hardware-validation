@@ -1,0 +1,9 @@
+# Borealis graphics pipeline libraries on j713
+
+M4 G16G B0 on saved Linux , Aura . [Mesa PR 2516](https://github.com/aurora-silicon/mesa/pull/2516) at  compared with . Same isolated builds as the [shader object tests](20261213-mesa-layer-objects.md). [Scripts and readbacks](https://gist.github.com/RyanTheTide/09fd89b24cbe582546bfde28c12c8e89).
+
+With the Mesa shader cache off,  creates two libraries, links without LTO and draws one triangle. Three 120-word controls passed on both builds (Layer unread, default zero and explicit one). Only the candidate ran cases 3 and 4 after the shader object export check. Both returned 124/124 words and intact padding. The fragment Layer read returned zero. This checks the linked result without measuring its internal layout.
+
+Graphical target active, system running, zero failed units, Enforcing, keyboard and multitouch state queries succeeded, two network replies out of two, default sink muted. The internal panel reported connected, DPMS off. No visual or playback test. No new GPU errors or denials. Boot identity unchanged, boot_success=1, no pending entry.
+
+[Prior board receipt](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261213-mesa-layer-objects.md) · [Previous GPU notes](https://github.com/aurora-silicon/hardware-validation/blob/865b0b326ada849edf0cbe734bc8b139fbc7409f/status/j713.yml)
