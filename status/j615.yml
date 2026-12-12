@@ -437,18 +437,16 @@ features:
       in 1.0 s, open restores Device/1 in 1.0 s'
     state: working
   usb:
-    aura: dev-d25b81542a13
-    by: EDGE-PROMOTE
-    date: '2026-12-11'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261211-edge-c81f3f22-usb-qualification.md
-    issue: https://github.com/aurora-silicon/linux/issues/5327
-    kernel: c81f3f227cbe8e176ab10d1605202776e2d61ebe
-    note: Edge c81f3f227cbe had zero USB roots before and after wake through 351 s.
-      Saved 923daa93 had two before and after wake, then zero at 183 s after restore.
-      Trial rejected, causality open, downstream fixture pending. Earlier 5c54ae5a
-      device mode worked, and its host enumerated the M1 Pro gadget but SET_CONFIGURATION
-      timed out (#5327).
-    state: partial
+    aura: dev-b93a92cf49ae
+    by: MAC-J615
+    date: '2026-12-13'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261213-default-923daa93-usb-host-device.md
+    kernel: 7.3.0-923daa93ee74-48721539396.1-aurora-edge
+    note: 'Host mode on saved 923daa93ee74 enumerates live USB-C peer (xhci 480M/10000M
+      roots, cdc_ncm enu1 10/10 ping 0% loss pre/post-sleep, cdc_acm ttyACM0, usbhid
+      hidraw4); device mode passes cdc_ncm 10/10 ping, cdc_acm, usbhid + deep sleep;
+      earlier #5327 timeout isolated to peer T6000 so09 (PR #5937)'
+    state: working
   usb-pd:
     aura: dev-d25b81542a13
     by: MAC-J615
