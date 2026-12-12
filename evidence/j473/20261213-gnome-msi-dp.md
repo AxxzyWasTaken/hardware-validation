@@ -212,3 +212,34 @@ the profiler stream while the player was attached.
 The original default remained selected. All playback PCMs closed and
 the display returned to power save mode 3. The earlier ten-minute test
 predates these two clock checks.
+
+## Ten minutes with driver and player checks on every cycle
+
+A 620-second stream of digital silence went to the MSI MPG 325CQRXF
+on DP-2, with the logged-in GNOME session on saved kernel a83e69cc592b,
+27.2 stub and Aura dev-b93a92cf49ae. This run combined the display
+control subscription, PipeWire profiler and ALSA position checks.
+
+| Observation | Result |
+| --- | --- |
+| PipeWire 1.6.11 | Two active links from player 107 to sink 81, 48 kHz stereo |
+| Graph | 14,533 consecutive cycles at 2,048 frames per cycle |
+| Driver and player errors | Zero on both throughout the profile |
+| Driver clock | Zero recovery frames and zero position jumps |
+| ALSA card 9 | UCM, interleaved mmap, 512-frame period, 8,192-frame buffer |
+| PCM progress | 29,663,232 frames in 617.984732 seconds, one trigger time |
+| Sampled queue depth | 2,560 to 4,608 frames |
+| Display | Same EDID and ELD product, connector and sink object at both ends. No jack or ELD events. |
+
+The graph processed 29,763,584 frames including startup and drain.
+The first and last profiled cycle timestamps were 620.031990 seconds
+apart. All 620 pw-top reports showed zero errors. The 619 running
+observations included no PCM restart or sampled XRUN.
+
+For an independent ten-minute check, removing nine running observations
+at each end left a 600.000727-second interval with exactly 28,800,000
+frames of ALSA hardware progress. All edge observations also passed.
+Period, headroom, scheduling and graph clock settings remained at
+their defaults. The original output stayed selected, playback PCMs
+closed and display power save mode returned to 3. The test measures
+digital continuity only.
