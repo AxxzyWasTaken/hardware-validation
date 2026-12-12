@@ -244,12 +244,14 @@ features:
       replug.
     state: working
   hdr:
-    aura: dev-13ecd872706b
-    date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261208-hw-validate-r3-84734bd0.log
-    kernel: 84734bd09c79
-    note: 'Released EDGE 84734bd09c79: internal XDR eDP-1 bt2100 <-> default color-mode
-      toggle 2/2 PASS (rc=0), 0 DCP crashes'
+    aura: dev-b93a92cf49ae
+    date: '2026-12-13'
+    evidence: https://github.com/aurora-silicon/linux/pull/5922#issuecomment-7657313838
+    kernel: 69f14f253b2b
+    note: 'Merged linux#5922 (69f14f253b2b): fw 27.2 internal XDR eDP-1 preserves
+      full 8.04x EDR headroom (bl=138/600: srgb 255=23.51 lux/2.81W, pq 800=135.91
+      lux/20.10W, pq 1000=189.04 lux/26.21W) across DPMS off/on and 120/60/120 Hz
+      modesets (direct s2idle follow-up tracked on #5890).'
     state: working
   headphones:
     aura: 1.0.0b19
