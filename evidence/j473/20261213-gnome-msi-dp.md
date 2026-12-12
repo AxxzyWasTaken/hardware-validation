@@ -188,3 +188,27 @@ measurement. A 240 ms pause beginning 5.55 seconds into playback caused
 errors and the player exited successfully. The profiler detected the
 late errors. The six-second hardware control supplements the earlier
 ten-minute run. It does not measure analog output.
+
+## Checking ALSA recovery and graph position
+
+A separate six-second run on saved kernel a83e69cc592b sent digital
+silence to the MSI MPG 325CQRXF on DP-2. PipeWire 1.6.11 used a 48 kHz
+stereo PCM with a 512-frame period and an 8,192-frame buffer.
+
+The [PipeWire ALSA driver](https://gitlab.freedesktop.org/pipewire/pipewire/-/blob/1.6.11/spa/plugins/alsa/alsa-pcm.c)
+adds its estimate of missing frames to the clock's cumulative xrun
+counter during XRUN recovery. Each cycle also advances the clock
+position by the previous cycle's duration. We checked both fields in
+the profiler stream while the player was attached.
+
+| Measurement | Result |
+| --- | --- |
+| Consecutive cycles and graph frames | 142 cycles, 290,816 frames |
+| Clock xrun counter | 0 at the start and throughout playback |
+| Position discontinuities | 0 across 141 transitions |
+| Driver and player errors | 0 on both nodes |
+| Jack or ELD changes | None |
+
+The original default remained selected. All playback PCMs closed and
+the display returned to power save mode 3. The earlier ten-minute test
+predates these two clock checks.
