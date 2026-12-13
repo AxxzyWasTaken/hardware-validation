@@ -187,7 +187,8 @@ features:
     note: 'Exact-head aurora-lily#166 (09ae33191789 vs cdfdd475578e) G16G B0 Borealis
       Vulkan A/B: gemma4:: 54->57/57 PASS (0 fail/GPU faults/dmesg). Supplemental
       Mesa runner test on saved 3ab95c81a636, Aura dev-b93a92cf49ae passed 19/19.
-      See evidence/j713/20261213-mesa-sync-pressure.md#incomplete-json-output.'
+      See evidence/j713/20261213-mesa-sync-pressure.md#incomplete-json-output. On
+      the same saved kernel Mesa 2567 dense triangles passed 576/576 pairs. See evidence/j713/20261213-mesa2567-dense.md.'
     state: working
   gpu-rt-mesh:
     aura: dev-b93a92cf49ae
