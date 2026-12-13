@@ -50,16 +50,11 @@ features:
     note: 'Saved EDGE 487fee35: Bluetooth controller Powered: yes.'
     state: working
   boot:
-    aura: b8c198bdd3c1
-    by: MAC-K114S
+    aura: dev-048369eb64c8
     date: '2026-12-13'
-    evidence: evidence/k114s/20261213-edge-421d31d2-promote.log
-    kernel: 421d31d215d7
-    note: 'Promoted merged EDGE cut c12131846-421d31d2 (Stage 2 b8c198bd, Stage 1
-      b8c198bd): guarded one-shot then promote + plain-reboot verify (boot_success=1,
-      Enforcing, 0 failed, pstore empty, boot.bin==boot-ctxr); rtc1 s2idle SLEEP PASS
-      + sep-full S2IDLE_OK; rtc1 deep 10/10 with O_DIRECT before each and fs check
-      (linux#5963 watch).'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261213-edge-c12132246-735485e6.md
+    kernel: 735485e60c8c
+    note: EDGE cut c12132246-735485e6 guarded one-shot
     state: working
   cam-privacy-led:
     aura: dev-10f2289c6eb7
@@ -453,16 +448,11 @@ features:
       48/50/60/120 Hz ProMotion refresh rates, 0 DCP crashes.'
     state: working
   s2idle:
-    aura: b8c198bdd3c1
-    by: MAC-K114S
+    aura: dev-048369eb64c8
     date: '2026-12-13'
-    evidence: evidence/k114s/20261213-edge-421d31d2-promote.log
-    kernel: 421d31d215d7
-    note: 'Promoted merged EDGE cut c12131846-421d31d2 (Stage 2 b8c198bd, Stage 1
-      b8c198bd): guarded one-shot then promote + plain-reboot verify (boot_success=1,
-      Enforcing, 0 failed, pstore empty, boot.bin==boot-ctxr); rtc1 s2idle SLEEP PASS
-      + sep-full S2IDLE_OK; rtc1 deep 10/10 with O_DIRECT before each and fs check
-      (linux#5963 watch).'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261213-edge-c12132246-735485e6.md
+    kernel: 735485e60c8c
+    note: EDGE cut c12132246-735485e6 guarded one-shot
     state: working
   scaler:
     aura: dev-b93a92cf49ae
@@ -691,11 +681,11 @@ features:
       sleep, woke only at the rtc1 alarm (71.9 s). N1 wake path open (linux#3578).'
     state: partial
   wifi:
-    aura: dev-b8c198bdd3c1
+    aura: dev-048369eb64c8
     date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261213-edge-c12131846-421d31d2.md
-    kernel: 421d31d215d7
-    note: EDGE cut c12131846-421d31d2 guarded one-shot
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261213-edge-c12132246-735485e6.md
+    kernel: 735485e60c8c
+    note: EDGE cut c12132246-735485e6 guarded one-shot
     state: working
   wifi-6ghz:
     aura: 1.0.0b19
