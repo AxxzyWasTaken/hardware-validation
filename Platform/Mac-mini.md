@@ -50,6 +50,7 @@
 | ProRes encode + decode (hardware) | ➖ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261207-venc-prores-f5f6446c.log) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261206-pass8-main-5afe919c.log) | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261209-wave3-rows.log) |
 | Hardware scaler / colour converter (M2M) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261208-hw-validate-r3-84734bd0.log) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261206-board-sync.log) | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/linux/pull/5276) |
 | USB-C data, USB4/Thunderbolt | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261207-hw-validate-night.log) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261207-main-53df7981-100pct.log) | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j873g/20261209-board-rows.log) |
+| Thunderbolt / USB4 peer-to-peer networking (thunderbolt-net) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 | Thunderbolt / USB4 PCIe tunnelling (docks, NVMe enclosures) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261207-usb4-pcie-egpu-ro.log) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261208-main-feebf517-egpu-usb4.log) | ⬜ | ⬜ | ⬜ |
 | External GPU acceleration over Thunderbolt / USB4 (every Mac with Thunderbolt) | ⬜ | [✅](https://github.com/aurora-silicon/fedora-aurora/pull/668#issuecomment-7484618801) | ⬜ | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j773g/20261208-main-feebf517-egpu-usb4.log) | ⬜ | ⬜ | ⬜ |
 | Thunderbolt/USB4 tunnelled displays (DP over TB docks / eGPU passthrough) | ⬜ | ⬜ | ⬜ | [✅](https://github.com/aurora-silicon/linux/pull/3273#issuecomment-7599533851) | ⬜ | ⬜ | ⬜ |
@@ -65,7 +66,7 @@
 | Geekbench 6 GPU (Vulkan + OpenCL) | ⬜ | [✅](https://browser.geekbench.com/v6/compute/7013338) | ⬜ | [✅](https://browser.geekbench.com/v6/compute/7006193) | ⬜ | ⬜ | ⬜ |
 | Boot ESP contains an exact copy of this Mac’s Hardware FactoryData cache | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
 
-132 of 360 applicable cells working (3 not applicable).
+132 of 367 applicable cells working (3 not applicable).
 
 ## Not working / partial
 

@@ -43,6 +43,7 @@
 | ProRes encode + decode (hardware) | ⬜ |
 | Hardware scaler / colour converter (M2M) | ⬜ |
 | USB-C data, USB4/Thunderbolt | ⬜ |
+| Thunderbolt / USB4 peer-to-peer networking (thunderbolt-net) | ⬜ |
 | Thunderbolt / USB4 PCIe tunnelling (docks, NVMe enclosures) | ⬜ |
 | External GPU acceleration over Thunderbolt / USB4 (every Mac with Thunderbolt) | ⬜ |
 | Thunderbolt/USB4 tunnelled displays (DP over TB docks / eGPU passthrough) | ⬜ |
@@ -59,5 +60,5 @@
 | Geekbench 6 GPU (Vulkan + OpenCL) | ⬜ |
 | Boot ESP contains an exact copy of this Mac’s Hardware FactoryData cache | ⬜ |
 
-0 of 52 applicable cells working (0 not applicable).
+0 of 53 applicable cells working (0 not applicable).
 
