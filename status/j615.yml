@@ -54,11 +54,11 @@ features:
       restore PASS across 3/3 deep sleeps'
     state: working
   boot:
-    aura: dev-92bd56f8a310
+    aura: dev-b8c198bdd3c1
     date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261213-edge-c12131102-9d743761.md
-    kernel: 9d743761e310
-    note: EDGE cut c12131102-9d743761 guarded one-shot
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261213-edge-c12131407-453da1d9.md
+    kernel: 453da1d981f9
+    note: EDGE cut c12131407-453da1d9 guarded one-shot
     state: working
   cam-privacy-led:
     aura: dev-13ecd872706b
@@ -184,11 +184,11 @@ features:
       missing from this existing installation.
     state: working
   gpu:
-    aura: dev-92bd56f8a310
+    aura: dev-b8c198bdd3c1
     date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261213-edge-c12131102-9d743761.md
-    kernel: 9d743761e310
-    note: EDGE cut c12131102-9d743761 guarded one-shot
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261213-edge-c12131407-453da1d9.md
+    kernel: 453da1d981f9
+    note: EDGE cut c12131407-453da1d9 guarded one-shot
     state: working
   gpu-rt-mesh:
     aura: dev-d25b81542a13
@@ -351,11 +351,11 @@ features:
       Stage 2 3d22b2e0fa4b02ec.'
     state: working
   s2idle:
-    aura: dev-92bd56f8a310
+    aura: dev-b8c198bdd3c1
     date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261213-edge-c12131102-9d743761.md
-    kernel: 9d743761e310
-    note: EDGE cut c12131102-9d743761 guarded one-shot
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261213-edge-c12131407-453da1d9.md
+    kernel: 453da1d981f9
+    note: EDGE cut c12131407-453da1d9 guarded one-shot
     state: working
   scaler:
     aura: dev-b93a92cf49ae
@@ -505,11 +505,11 @@ features:
       2/2 (SMC.OutboxNotEmpty wifibt, brcmfmac hot resume, SSH back 1 s)'
     state: working
   wifi:
-    aura: dev-92bd56f8a310
+    aura: dev-b8c198bdd3c1
     date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261213-edge-c12131102-9d743761.md
-    kernel: 9d743761e310
-    note: EDGE cut c12131102-9d743761 guarded one-shot
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261213-edge-c12131407-453da1d9.md
+    kernel: 453da1d981f9
+    note: EDGE cut c12131407-453da1d9 guarded one-shot
     state: working
   wifi-6ghz:
     aura: 1.0.0b19

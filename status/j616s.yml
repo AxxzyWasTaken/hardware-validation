@@ -54,11 +54,11 @@ features:
       0 failed units.'
     state: working
   boot:
-    aura: dev-92bd56f8a310
+    aura: dev-b8c198bdd3c1
     date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261213-edge-c12131102-9d743761.md
-    kernel: 9d743761e310
-    note: EDGE cut c12131102-9d743761 guarded one-shot
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261213-edge-c12131407-453da1d9.md
+    kernel: 453da1d981f9
+    note: EDGE cut c12131407-453da1d9 guarded one-shot
     state: working
   cam-privacy-led:
     aura: dev-13ecd872706b
@@ -602,11 +602,11 @@ features:
       (wake up on magic packet).'
     state: working
   wifi:
-    aura: dev-92bd56f8a310
+    aura: dev-b8c198bdd3c1
     date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261213-edge-c12131102-9d743761.md
-    kernel: 9d743761e310
-    note: EDGE cut c12131102-9d743761 guarded one-shot
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261213-edge-c12131407-453da1d9.md
+    kernel: 453da1d981f9
+    note: EDGE cut c12131407-453da1d9 guarded one-shot
     state: working
   wifi-6ghz:
     aura: dev-b93a92cf49ae

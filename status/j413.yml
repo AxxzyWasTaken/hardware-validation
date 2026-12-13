@@ -50,11 +50,11 @@ features:
       The saved kernel was restored and checked clean. https://github.com/aurora-silicon/linux/pull/2808#issuecomment-7596757000'
     state: working
   boot:
-    aura: dev-92bd56f8a310
+    aura: dev-b8c198bdd3c1
     date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261213-edge-c12131102-9d743761.md
-    kernel: 9d743761e310
-    note: EDGE cut c12131102-9d743761 guarded one-shot
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261213-edge-c12131407-453da1d9.md
+    kernel: 453da1d981f9
+    note: EDGE cut c12131407-453da1d9 guarded one-shot
     state: working
   cam-privacy-led:
     aura: 5bea9d15
@@ -175,11 +175,11 @@ features:
       including 0 iCCl. Separate ISP check against 26B123 matched 10/10.
     state: working
   gpu:
-    aura: dev-92bd56f8a310
+    aura: dev-b8c198bdd3c1
     date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261213-edge-c12131102-9d743761.md
-    kernel: 9d743761e310
-    note: EDGE cut c12131102-9d743761 guarded one-shot
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261213-edge-c12131407-453da1d9.md
+    kernel: 453da1d981f9
+    note: EDGE cut c12131407-453da1d9 guarded one-shot
     state: working
   hdcp:
     aura: dev-13ecd872706b
@@ -340,11 +340,11 @@ features:
       Apple SoC Watchdog present
     state: working
   s2idle:
-    aura: dev-92bd56f8a310
+    aura: dev-b8c198bdd3c1
     date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261213-edge-c12131102-9d743761.md
-    kernel: 9d743761e310
-    note: EDGE cut c12131102-9d743761 guarded one-shot
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261213-edge-c12131407-453da1d9.md
+    kernel: 453da1d981f9
+    note: EDGE cut c12131407-453da1d9 guarded one-shot
     state: working
   scaler:
     aura: dev-13ecd872706b
@@ -499,9 +499,9 @@ features:
       RTC control clean; no reset'
     state: working
   wifi:
-    aura: dev-92bd56f8a310
+    aura: dev-b8c198bdd3c1
     date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261213-edge-c12131102-9d743761.md
-    kernel: 9d743761e310
-    note: EDGE cut c12131102-9d743761 guarded one-shot
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261213-edge-c12131407-453da1d9.md
+    kernel: 453da1d981f9
+    note: EDGE cut c12131407-453da1d9 guarded one-shot
     state: working
