@@ -189,6 +189,7 @@ features:
     state: working
   gpu:
     aura: dev-b93a92cf49ae
+    by: RyanTheTide
     date: '2026-12-13'
     evidence: https://github.com/aurora-silicon/aurora-lily/pull/166#issuecomment-7663096428
     kernel: 876e1144deec
@@ -199,7 +200,9 @@ features:
       Indexed flat colours passed 432/432 pairs. See evidence/j616s/20261213-mesa2567-coverage.md#indexed-flat-colours.
       Signed base vertex and indirect draws passed 864/864 pairs each with default
       settings and nosoft. See evidence/j616s/20261213-mesa2567-coverage.md#soft-fault-comparison.
-      Mixed-width triangle strips passed 864/864 pairs. See evidence/j616s/20261213-mesa2567-coverage.md#mixed-index-widths-on-triangle-strips.'
+      Mixed-width triangle strips passed 864/864 pairs. See evidence/j616s/20261213-mesa2567-coverage.md#mixed-index-widths-on-triangle-strips.
+      Mesa #2568 Zink layer comparison on the same kernel reduced mismatches from
+      150/9000 to 0/9000. See evidence/j616s/20261213-mesa2568-zink.md.'
     state: working
   gpu-rt-mesh:
     aura: dev-b93a92cf49ae
