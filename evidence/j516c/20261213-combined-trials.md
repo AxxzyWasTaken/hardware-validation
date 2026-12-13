@@ -1,0 +1,12 @@
+# J516c contributor trials on 12 and 13 December 2026
+
+The contributor ran these trials on the 16-inch M3 Max MacBook Pro. Several PRs describe the same boots. Each result below applies to the combined build or instrumented wake trial. The individual PR heads still need their own validation. Default installation grades are unchanged.
+
+| Build | Observation | Scope |
+| --- | --- | --- |
+| `7.3.0-m3daily-20261212-rc1` | [AVE encoding](https://github.com/aurora-silicon/linux/pull/5970) produced 15 decodable frames per stream for H.264 and HEVC at 1080p and 4K60, including concurrent 4K60 streams. | Raw Annex B. The contributor observed a shutdown stall with Matroska output lacking global extradata. |
+| `7.3.0-m3daily-20261213-rc2` | [Battery telemetry](https://github.com/aurora-silicon/linux/pull/5969) was live. The [scaler](https://github.com/aurora-silicon/linux/pull/5971) changes booted without new warnings. | Scaler streaming and buffer preparation were untested. |
+| RC2 and `7.3.0-m3exp-20261213` | [Reboots](https://github.com/aurora-silicon/linux/pull/5967) completed cleanly without macsmc-reboot warnings. | The shutdown stall was not reproduced. |
+| RC2 and the experimental kernel | [USB-C display pairing](https://github.com/aurora-silicon/linux/pull/5977) drove 5120 × 2160 at 165.058 Hz with a switch to 100 Hz and back, alongside the internal 120 Hz panel. | Before the rebase, with DCP 26B123 and Aura Stage 2 `561a7f8e`. The [reviewed revision has a compile blocker](https://github.com/aurora-silicon/linux/pull/5977#pullrequestreview-6316925492). No HDMI 165 Hz or paired audio result. |
+| Experimental kernel with [GPU bring-up](https://github.com/aurora-silicon/linux/pull/4168) and [feature enablement](https://github.com/aurora-silicon/linux/pull/5976) | [Mesh occupancy](https://github.com/aurora-silicon/linux/pull/5972) passed six sizes, peaking at 128 workgroups. [Ray queries](https://github.com/aurora-silicon/linux/pull/5974) passed four compute and four fragment cases. Busy time, P-state and achieved frequency were live. | 40 cores with wide render scratch enabled. No GPU faults or kernel warnings reported. |
+| [Aura wake trial](https://github.com/aurora-silicon/aura/pull/827) with extra tracing | Two macOS sleep cycles returned to XNU. The first wake trap arrived after 10.132 seconds. The second sleep lasted about 15 seconds and resumed to the desktop. | Opt-in wake selector. No default wake result. |
