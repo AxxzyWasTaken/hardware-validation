@@ -20,24 +20,24 @@ features:
       -> 80 -> 100 write/readback/restore PASS.
     state: working
   bench-cpu:
-    aura: 1.0.0b19
+    aura: dev-048369eb64c8
     by: RyanTheTide
-    date: '2026-12-08'
-    evidence: https://browser.geekbench.com/v6/cpu/19569391
-    kernel: f5f6446c0265
-    note: Geekbench 6.7.1 Linux AArch64 CPU PASS on AC (100%, idle, default cmdline);
-      sweep log https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261207-hw-validate-night.log
+    date: '2026-12-14'
+    evidence: https://browser.geekbench.com/v6/cpu/19592883
+    kernel: 735485e60c8c
+    note: Stub 27.2. Geekbench 6.7.1 Linux AArch64 CPU PASS on AC (75%, default cmdline,
+      promoted EDGE 735485e60c8c, 0 dmesg errors). Completion receipt https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261214-edge-735485e6-bench.md
     state: working
   bench-gpu:
-    aura: dev-b93a92cf49ae
+    aura: dev-048369eb64c8
     by: RyanTheTide
-    date: '2026-12-12'
-    evidence: https://browser.geekbench.com/v6/compute/7013331
-    kernel: 38bfb6b2bd37
-    note: Stub 27.2. Geekbench 6.7.1 on battery (55% at start), stock Fedora 45 Mesa
-      26.3.0-45 (07d1abe6e6), Apple M2. Vulkan 41,398 and Rusticl OpenCL 12,756, 8/8
-      workloads on each. Same Mac Metal 42,081 https://browser.geekbench.com/v6/compute/6987929.
-      OpenCL receipt https://browser.geekbench.com/v6/compute/7013332
+    date: '2026-12-14'
+    evidence: https://browser.geekbench.com/v6/compute/7014920
+    kernel: 735485e60c8c
+    note: 'Stub 27.2. Geekbench 6.7.1 on AC (75->76%), signed Fedora 45 Mesa 26.3.0-46
+      (git-e186063e44), Apple M2 (G14G B0): Borealis Vulkan PASS and Rusticl OpenCL
+      PASS (0 GPU faults). OpenCL receipt https://browser.geekbench.com/v6/compute/7014925;
+      summary https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j413/20261214-edge-735485e6-bench.md'
     state: working
   bluetooth:
     aura: dev-048369eb64c8
