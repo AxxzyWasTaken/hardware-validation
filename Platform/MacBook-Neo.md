@@ -52,7 +52,7 @@
 | USB-C data, USB4/Thunderbolt | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261213-edge-453da1d9-nvram-lid-usb-reboot.md) |
 | Wake on LAN / WLAN (magic packet over Ethernet, or Wi-Fi on Macs without Ethernet) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261213-edge-453da1d9-radio-wowlan-6ghz.md) |
 | AOP sensors (ambient light / TrueTone, lid angle, accel/gyro) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261213-edge-453da1d9-light.md) |
-| Camera privacy indicator LED | [⚠️](https://github.com/aurora-silicon/linux/pull/5295) |
+| Camera privacy indicator LED | [✅](https://github.com/aurora-silicon/hardware-validation/blob/f196744218948b3d9e724182752c18cd8ef9e890/evidence/fleet/20261213-linux-5295-panel-checks.md#j700-combined-kernel) |
 | Hardware AES crypto engine (apple-aes) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261213-edge-453da1d9-cpu.md) |
 | NFC (Stockholm, Apple Pay controller on SPMI) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261213-edge-453da1d9-soak.md) |
 | CPU identification (CPU-X, the Linux CPU-Z): cores, clusters, max clocks | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261213-edge-453da1d9-boot.md) |
@@ -60,7 +60,7 @@
 | Geekbench 6 GPU (Vulkan + OpenCL) | [✅](https://browser.geekbench.com/v6/compute/7014449) |
 | Boot ESP contains an exact copy of this Mac’s Hardware FactoryData cache | ⬜ |
 
-45 of 53 applicable cells working (0 not applicable).
+46 of 53 applicable cells working (0 not applicable).
 
 ## Not working / partial
 
@@ -69,5 +69,4 @@
 - ⚠️ **j700** HDCP 2.2 on external outputs (DRM Content Protection reaches Enabled; Type 1 where the sink supports it): 27.2, Linux #6005. DP-1 connected and enabled on the Acer, Content Protection Undesired and Type 0 on both checks. No negotiation requested. [13 Dec connector check](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/fleet/20261213-hdcp-properties.md) on 453da1d981f9 found both properties on 1/1 external connectors at rest. No authentication requested. (https://github.com/aurora-silicon/linux/issues/4990)
 - ⚠️ **j700** GPU hardware ray tracing + mesh shading (Vulkan ray query / mesh shader): 27.2 API smoke 8/8 and mesh 2/2 passed. Missing rayQuery prevented the ray benchmark. https://github.com/aurora-silicon/linux/issues/5996 (https://github.com/aurora-silicon/linux/issues/5996)
 - ⚠️ **j700** Secure boot chain: signed Stage 2 + UEFI Secure Boot + signed UKI + lockdown (unsigned or tampered pieces refused): The saved 27.2 installation reported five measurements in advisory mode only. Stage 1 enforcement and UEFI Secure Boot were off, with lockdown set to none. The earlier enforcing trial at https://github.com/aurora-silicon/aura/pull/710 used different software and owner keys. No enforcement was demonstrated on this build. (https://github.com/aurora-silicon/aurora-platform/issues/57)
-- ⚠️ **j700** Camera privacy indicator LED: 27.2 with Linux #5295 on c0f8ec59. Observer confirmed all eight panel checks, including split colours and clearing on stop. The dot overlapped the GNOME clock. No separate bezel lamp confirmed. (https://github.com/aurora-silicon/linux/pull/5295)
 
