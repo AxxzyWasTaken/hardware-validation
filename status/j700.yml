@@ -56,13 +56,14 @@ features:
       on. Pairing and audio untested.
     state: working
   boot:
-    aura: dev-b8c198bdd3c1
+    aura: dev-048369eb64c8
     by: RyanTheTide
     date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261213-edge-453da1d9-boot.md
-    kernel: 453da1d981f9f7c17c91e168274fafc9573f352f
-    note: 27.2 saved boot reached GNOME with SELinux enforcing, zero failed units
-      and no next entry. Eight USB errors and one unmatched DCP service logged.
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261213-edge-735485e6-saved.md
+    kernel: 735485e60c8cc28bd195ea846793cd54a53c916c
+    note: 27.2 default reached GNOME. Reachable in 41 s. Boot success set, no trial
+      or pending entry, SELinux enforcing, zero failed units and zero kernel errors
+      at both checks.
     state: working
   cam-privacy-led:
     aura: dev-b8c198bdd3c1
@@ -161,15 +162,15 @@ features:
       capture passed on f5f6446c0265.'
     state: partial
   ext-display:
-    aura: dev-b8c198bdd3c1
+    aura: dev-048369eb64c8
     by: RyanTheTide
     date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261213-linux-6005-acer-hdr.md
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261213-edge-735485e6-saved.md
     issue: https://github.com/aurora-silicon/linux/issues/6019
-    kernel: d757d35896f8084ac80880d483dae85f5a2d3c40
-    note: '27.2, Linux #6005 trial. Acer over USB-C DP Alt Mode at 1920×1080, 180
-      Hz. Edges, pointer and HDR passed. SDR looked washed out across every monitor
-      colour preset tested. Cause unknown. Saved 453da1d981f9 still showed DP-1 disconnected.'
+    kernel: 735485e60c8cc28bd195ea846793cd54a53c916c
+    note: '27.2 saved boot. The Acer and internal panel were enabled before and after
+      s2idle. The desktop was visible on the Acer, but SDR still looked washed out.
+      Linux #6026 was absent.'
     state: partial
   factory-data:
     date: '2026-12-13'
@@ -322,13 +323,14 @@ features:
       active. Cold power-off/on queued.
     state: working
   s2idle:
-    aura: dev-b8c198bdd3c1
+    aura: dev-048369eb64c8
     by: RyanTheTide
     date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261213-edge-453da1d9-sleep.md
-    kernel: 453da1d981f9f7c17c91e168274fafc9573f352f
-    note: 27.2 Timed 46 s s2idle returned on same boot. Success 1 to 2, failures zero.
-      First Wi-Fi reply after 11.25 s on radio fw 25G83. No wake source named.
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261213-edge-735485e6-saved.md
+    kernel: 735485e60c8cc28bd195ea846793cd54a53c916c
+    note: 27.2 saved boot. PMU RTC freeze returned after 21 s on the same boot with
+      one additional success and no additional failures. Both displays enabled and
+      Wi-Fi ping OK at both checks.
     state: working
   scaler:
     aura: dev-b8c198bdd3c1
