@@ -46,12 +46,14 @@ features:
       Score retrieval returned HTTP 403 for both.
     state: working
   bluetooth:
-    date: '2026-12-10'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261210-kernel-aurora-58-refresh.log
-    kernel: 7.3.0-58.fc44.aurora.aarch64
-    note: Bluetooth powered, 13 devices discovered in 5 s scan, 0 HCI errors. On 13
-      Dec, radio fw 25G83 was powered with no device connected at handback. No new
-      discovery or pairing test.
+    aura: dev-b8c198bdd3c1
+    by: RyanTheTide
+    date: '2026-12-13'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261213-edge-453da1d9-bluetooth.md
+    kernel: 453da1d981f9f7c17c91e168274fafc9573f352f
+    note: On 27.2 with radio firmware 25G83, discovery found 13 fresh addresses with
+      signal readings in 5.0005 s. No HCI errors. Discovery stopped and power stayed
+      on. Pairing and audio untested.
     state: working
   boot:
     aura: dev-b8c198bdd3c1
