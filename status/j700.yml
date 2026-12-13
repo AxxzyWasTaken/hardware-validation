@@ -125,14 +125,14 @@ features:
       device present.
     state: working
   deep-sleep:
-    aura: 1.0.0b20-gfaaeed17
-    by: DjDeveloperr
-    date: '2026-12-10'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261210-default-730-stale-refresh.log
-    kernel: 7.3.0+
-    note: 'Default 7.3.0+ (731845f6): 3/3 rtcwake -d rtc0 -m mem -s 10 (mem_sleep=deep)
-      PASS (dt=11s each, success 0->3, fail 0, boot object resumes 0->3, f702=00,
-      0 oops)'
+    aura: dev-b8c198bdd3c1
+    by: RyanTheTide
+    date: '2026-12-13'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261213-edge-453da1d9-sleep.md
+    kernel: 453da1d981f9f7c17c91e168274fafc9573f352f
+    note: 27.2 Timed 46 s deep sleep returned on same boot. Success 2 to 3, failures
+      zero. Wake source NUB.SPMI0.SW3. First Wi-Fi reply after 0.230 s on radio fw
+      25G83. No wireless wake test.
     state: working
   display:
     aura: dev-b8c198bdd3c1
@@ -250,11 +250,13 @@ features:
       Enumeration only.
     state: working
   nvme:
-    date: '2026-12-10'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261210-kernel-aurora-58-refresh.log
-    kernel: 7.3.0-58.fc44.aurora.aarch64
-    note: 'APPLE SSD AP0256Z (LUKS dm-crypt root): 64 MiB fsync write+read sha256
-      MATCH'
+    aura: dev-b8c198bdd3c1
+    by: RyanTheTide
+    date: '2026-12-13'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261213-edge-453da1d9-sleep.md
+    kernel: 453da1d981f9f7c17c91e168274fafc9573f352f
+    note: 27.2 Both sleep cycles preserved separate 64 MiB SHA-256 readbacks. Direct
+      reads 1417.78, 1356.74 and 1369.31 MiB/s. Observed discards only.
     state: working
   nvram:
     aura: 1.0.0b20-gfaaeed17
@@ -299,11 +301,13 @@ features:
     note: clean one-shot reboot to/from 7.3.0-58; Apple SoC Watchdog active (60 s)
     state: working
   s2idle:
-    date: '2026-12-10'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261210-kernel-aurora-58-refresh.log
-    kernel: 7.3.0-58.fc44.aurora.aarch64
-    note: rtcwake -d rtc0 -m freeze -s 5 PASS (same boot be5b532f, PM suspend entry/exit
-      clean, 0 oops/faults)
+    aura: dev-b8c198bdd3c1
+    by: RyanTheTide
+    date: '2026-12-13'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261213-edge-453da1d9-sleep.md
+    kernel: 453da1d981f9f7c17c91e168274fafc9573f352f
+    note: 27.2 Timed 46 s s2idle returned on same boot. Success 1 to 2, failures zero.
+      First Wi-Fi reply after 11.25 s on radio fw 25G83. No wake source named.
     state: working
   scaler:
     aura: dev-b8c198bdd3c1
@@ -341,10 +345,14 @@ features:
       generator returned 64 bytes. Boot status advisory, UEFI Secure Boot off.
     state: working
   smc:
-    date: '2026-12-10'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261210-kernel-aurora-58-refresh.log
-    kernel: 7.3.0-58.fc44.aurora.aarch64
-    note: apple_pmp (6 temps) + macsmc_hwmon (92 temps) + macsmc_battery hwmon live
+    aura: dev-b8c198bdd3c1
+    by: RyanTheTide
+    date: '2026-12-13'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261213-edge-453da1d9-sleep.md
+    kernel: 453da1d981f9f7c17c91e168274fafc9573f352f
+    note: 27.2 AC online and battery temperature readable. SMC temperatures available
+      on 84 of 92 channels in both samples. Power and lid events enumerated. PMU timer
+      wake in deep sleep.
     state: working
   sme:
     aura: dev-b8c198bdd3c1
