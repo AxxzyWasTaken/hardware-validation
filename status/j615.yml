@@ -322,15 +322,14 @@ features:
     note: apple_t8122_pmu perf_event_open live counters PASS (cycles=72991187, instructions=299909840)
     state: working
   power-profiles:
-    aura: dev-b93a92cf49ae
+    aura: dev-b8c198bdd3c1
     by: RyanTheTide
-    date: '2026-12-12'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/a83893d4af35478da66212c9613dfc9c7b80cadb/evidence/j615/20261212-923daa93-dpaudio-clpc.md#gpu-limit
-    kernel: 923daa93ee74
-    note: Saved 923daa93, GPU terrain 8 s each. Kernel balanced / low-power / balanced,
-      desktop balanced throughout. Heatpipe medians 12.321 / 6.240 / 10.448 W. CLPC
-      and GPU cap agree in 45/45 samples from 2 to 8 s. Low-power cap 1250 to 3750
-      mW and both balanced caps zero. Restored and verified.
+    date: '2026-12-13'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261213-profile-daemons.md
+    kernel: 38f0176d45727b66927a81cd313dfcccbf09572a
+    note: 'J615 on Linux #5930 under Fedora 45. Debian #87, ALARM #656 and Fedora
+      #768 executables selected low-power (2172/2004 MHz) then balanced (4056/2748).
+      Three published controls stayed balanced. No distro installation.'
     state: working
   prores:
     aura: dev-b93a92cf49ae
