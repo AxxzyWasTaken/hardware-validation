@@ -339,16 +339,17 @@ features:
       dB.
     state: working
   secure-boot:
-    aura: 21e72729
-    date: '2026-12-07'
-    evidence: https://github.com/aurora-silicon/aura/pull/710
+    aura: dev-b8c198bdd3c1
+    by: RyanTheTide
+    date: '2026-12-13'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261213-edge-453da1d9-chain.md
     issue: https://github.com/aurora-silicon/aurora-platform/issues/57
-    kernel: f5f6446c
-    note: 'Enforce chain proven with an enforcing Stage 2 trial + owner keys on EDGE:
-      unsigned/foreign/tampered UKI and tampered Stage 2 refused; unsigned module,
-      kexec, /dev/mem refused. Enforcing Stage 1 enrolment, release keys, installer
-      option, read-only root still open. On 13 Dec, the saved boot reported advisory
-      mode and UEFI Secure Boot off. The earlier enforcing trial remains separate.'
+    kernel: 453da1d981f9f7c17c91e168274fafc9573f352f
+    note: The saved 27.2 installation reported five measurements in advisory mode
+      only. Stage 1 enforcement and UEFI Secure Boot were off, with lockdown set to
+      none. The earlier enforcing trial at https://github.com/aurora-silicon/aura/pull/710
+      used different software and owner keys. No enforcement was demonstrated on this
+      build.
     state: partial
   sensors-aop:
     aura: dev-b8c198bdd3c1
