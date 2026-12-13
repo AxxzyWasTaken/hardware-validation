@@ -151,26 +151,26 @@ features:
       stayed zero. No visual check.
     state: working
   display-audio:
-    aura: dev-b8c198bdd3c1
+    aura: dev-048369eb64c8
     by: RyanTheTide
-    date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261213-linux-6005-acer-hdr.md
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261214-edge-735485e6-msi-audio.md
     issue: https://github.com/aurora-silicon/linux/issues/4621
-    kernel: d757d35896f8084ac80880d483dae85f5a2d3c40
-    note: '27.2, Linux #6005. The USB-C audio device enumerated and DP-1 carried video.
-      Playback and monitor naming remain unverified on this kernel. Earlier MSI line-out
-      capture passed on f5f6446c0265.'
-    state: partial
+    kernel: 735485e60c8cc28bd195ea846793cd54a53c916c
+    note: 27.2 USB-C DP card 8 to MSI line output. Both channels carried a 1 kHz tone.
+      No quiet intervals of at least 2 ms in either active span. Multichannel and
+      monitor naming untested.
+    state: working
   ext-display:
     aura: dev-048369eb64c8
     by: RyanTheTide
-    date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261213-edge-735485e6-acer-active.md
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261214-edge-735485e6-msi-audio.md
     issue: https://github.com/aurora-silicon/linux/issues/6019
     kernel: 735485e60c8cc28bd195ea846793cd54a53c916c
-    note: '27.2 saved boot. Acer DP-1 active at 1920×1080, 180.0016 Hz, 10-bit full-range
-      RGB. Both displays enabled across s2idle. SDR still looked washed out before
-      Linux #6026.'
+    note: 27.2. Acer SDR washed out at 1080p180. Dock unplug removed the Acer and
+      Ethernet cleanly. Wi-Fi stayed connected. MSI hot-plug reached 1440p144 with
+      HDR and VRR.
     state: partial
   factory-data:
     date: '2026-12-13'
