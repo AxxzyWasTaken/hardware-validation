@@ -203,7 +203,7 @@ features:
     state: working
   gpu:
     date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/mesa/pull/606#issuecomment-7666103497
+    evidence: https://github.com/aurora-silicon/mesa/pull/2446#issuecomment-7666227708
     kernel: 487fee35a842
     state: working
   gpu-neural:
