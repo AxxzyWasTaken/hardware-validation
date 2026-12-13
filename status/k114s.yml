@@ -202,12 +202,9 @@ features:
       including 0 iCCl. Separate ISP check against 26B8125 matched 10/10.
     state: working
   gpu:
-    aura: dev-b93a92cf49ae
     date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/aurora-lily/pull/166#issuecomment-7663096428
-    kernel: 7.3.0-487fee35a842-48919956020.1-aurora-edge
-    note: 'Exact-head aurora-lily#166 (09ae33191789 vs cdfdd475578e) G17S B1 Borealis
-      Vulkan A/B: gemma4:: 54->57/57 PASS (0 fail/GPU faults/dmesg).'
+    evidence: https://github.com/aurora-silicon/mesa/pull/606#issuecomment-7666103497
+    kernel: 487fee35a842
     state: working
   gpu-neural:
     aura: dev-b93a92cf49ae
