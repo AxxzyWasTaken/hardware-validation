@@ -135,12 +135,11 @@ features:
     state: working
   deep-sleep:
     aura: dev-b93a92cf49ae
-    by: MAC-K114S
-    date: '2026-12-12'
-    evidence: evidence/k114s/20261212-edge-487fee35-promote.log
-    kernel: 7.3.0-487fee35a842-48919956020.1-aurora-edge
-    note: 487fee35 trial deep 3/3 + saved 2/2, aopcrash 0, oops 0, displays+Wi-Fi
-      back
+    date: '2026-12-13'
+    evidence: evidence/k114s/20261213-edge-9d743761-deep.md
+    kernel: 9d743761e310
+    note: Kernel-only one-shot. PMU deep sleep 30/30 under direct I/O, then five more
+      completed with four individual wake records. Wi-Fi gateway 8 s in three checks.
     state: working
   display:
     aura: dev-10f2289c6eb7
