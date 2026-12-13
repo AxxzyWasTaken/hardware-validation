@@ -9,10 +9,10 @@
 | Boot to desktop (default cmdline) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261213-edge-453da1d9-boot.md) |
 | On the 27.2 stub (stub + system firmware upgraded) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261213-edge-453da1d9-boot.md) |
 | Internal display + brightness | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261213-edge-453da1d9-capture.md) |
-| External display (USB-C/TB/HDMI) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261206-ext-display.log) |
+| External display (USB-C/TB/HDMI) | [❌](https://github.com/aurora-silicon/linux/issues/5998) |
 | Audio over HDMI / DisplayPort (incl. multichannel) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261206-display-audio.txt) |
 | HDCP 2.2 on external outputs (DRM Content Protection reaches Enabled; Type 1 where the sink supports it) | [⚠️](https://github.com/aurora-silicon/linux/issues/4990) |
-| GPU full clocks + GL/Vulkan | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261213-edge-453da1d9-soak.md) |
+| GPU full clocks + GL/Vulkan | [✅](https://github.com/aurora-silicon/mesa/pull/2570#issuecomment-7665934924) |
 | GPU hardware ray tracing + mesh shading (Vulkan ray query / mesh shader) | [⚠️](https://github.com/aurora-silicon/linux/issues/5996) |
 | Speakers (speakerguardd v2) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261213-edge-453da1d9-platform.md) |
 | Headphone jack | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261206-headphones.log) |
@@ -60,10 +60,11 @@
 | Geekbench 6 GPU (Vulkan + OpenCL) | [✅](https://browser.geekbench.com/v6/compute/7014449) |
 | Boot ESP contains an exact copy of this Mac’s Hardware FactoryData cache | ⬜ |
 
-47 of 53 applicable cells working (0 not applicable).
+46 of 53 applicable cells working (0 not applicable).
 
 ## Not working / partial
 
+- ❌ **j700** External display (USB-C/TB/HDMI): On 27.2 the rear USB-C port entered native DP Alt Mode with a Plugable UD-ULTC4K. DP-1 stayed disconnected after five retries (-19). The internal panel remained active. DisplayLink was untested. The MSI display previously ran at 2560x1440 144 Hz over USB-C DP on f5f6446c0265 (2026-12-06). (https://github.com/aurora-silicon/linux/issues/5998)
 - ⚠️ **j700** HDCP 2.2 on external outputs (DRM Content Protection reaches Enabled; Type 1 where the sink supports it): Released EDGE 84734bd09c79 (#4946+#4947+#5005): SEP transmitter ch7, HDCP interface ep 0x2d started, Content Protection property exposed (Undesired/type0) on DP-1; no HDCP 2.2 sink attached in lab (https://github.com/aurora-silicon/linux/issues/4990)
 - ⚠️ **j700** GPU hardware ray tracing + mesh shading (Vulkan ray query / mesh shader): 27.2 API smoke 8/8 and mesh 2/2 passed. Missing rayQuery prevented the ray benchmark. https://github.com/aurora-silicon/linux/issues/5996 (https://github.com/aurora-silicon/linux/issues/5996)
 - ⚠️ **j700** Secure boot chain: signed Stage 2 + UEFI Secure Boot + signed UKI + lockdown (unsigned or tampered pieces refused): Enforce chain proven with an enforcing Stage 2 trial + owner keys on EDGE: unsigned/foreign/tampered UKI and tampered Stage 2 refused; unsigned module, kexec, /dev/mem refused. Enforcing Stage 1 enrolment, release keys, installer option, read-only root still open. On 13 Dec, the saved boot reported advisory mode and UEFI Secure Boot off. The earlier enforcing trial remains separate. (https://github.com/aurora-silicon/aurora-platform/issues/57)
