@@ -178,9 +178,13 @@ features:
       including 1 iCCl. Separate ISP check against 26B123 matched 10/10.
     state: working
   gpu:
+    aura: dev-b93a92cf49ae
+    by: RyanTheTide
     date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/mesa/pull/2403#issuecomment-7666654772
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261213-mesa1427-secondary.md
     kernel: 3ab95c81a636
+    note: Borealis 07d1abe6e6 passed 300 iterations each of the shared-secondary test
+      and both inline controls on M4 G16G B0.
     state: working
   gpu-rt-mesh:
     aura: dev-b93a92cf49ae
