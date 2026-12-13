@@ -169,10 +169,10 @@ features:
     aura: dev-b8c198bdd3c1
     by: RyanTheTide
     date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261213-edge-453da1d9-gpu.md
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261213-edge-453da1d9-soak.md
     kernel: 453da1d981f9f7c17c91e168274fafc9573f352f
-    note: 27.2 saved boot with Mesa 07d1abe6e6. GL 13083, down 12.32% in an unmatched
-      comparison. vkmark 11776. Separate probe reached 1470 MHz.
+    note: 27.2 GL 13083, vkmark 11776 and 1470 MHz peak. 1204 s soak with 207 workloads.
+      All 391 checks valid, 288 exact CRCs and 103 within tolerance. No GPU faults.
     state: working
   gpu-rt-mesh:
     aura: dev-b8c198bdd3c1
@@ -231,10 +231,13 @@ features:
       -70.8 dBFS, WAV deleted)
     state: working
   nfc:
-    date: '2026-12-10'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261210-kernel-aurora-58-refresh.log
-    kernel: 7.3.0-58.fc44.aurora.aarch64
-    note: apple-stockholm 2-09 NCI 1.0 controller enumerated (mfr 0x04, fw 37010160)
+    aura: dev-b8c198bdd3c1
+    by: RyanTheTide
+    date: '2026-12-13'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261213-edge-453da1d9-soak.md
+    kernel: 453da1d981f9f7c17c91e168274fafc9573f352f
+    note: 27.2 Stockholm NCI 1.0 controller enumerated and parked with zero RF interfaces.
+      Enumeration only.
     state: working
   nvme:
     date: '2026-12-10'
@@ -417,10 +420,14 @@ features:
       wifibt); left disabled by default
     state: working
   wifi:
-    date: '2026-12-10'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261210-kernel-aurora-58-refresh.log
-    kernel: 7.3.0-58.fc44.aurora.aarch64
-    note: wld0 (mt7932-fullmac) connected with IPv4 10.0.0.252/24
+    aura: dev-b8c198bdd3c1
+    by: RyanTheTide
+    date: '2026-12-13'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261213-edge-453da1d9-soak.md
+    kernel: 453da1d981f9f7c17c91e168274fafc9573f352f
+    note: 27.2 with radio fw 25G83. Associated at 5745 MHz, 4/4 replies averaging
+      1.195 ms. No new RX or TX errors. No new 6 GHz, wireless wake or Bluetooth pairing
+      result.
     state: working
   wifi-6ghz:
     aura: 1.0.0b19
