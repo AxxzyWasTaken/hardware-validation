@@ -50,11 +50,15 @@ features:
     note: 'Saved EDGE 487fee35: Bluetooth controller Powered: yes.'
     state: working
   boot:
-    aura: dev-048369eb64c8
+    aura: 048369eb64c8
+    by: MAC-K114S
     date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261213-edge-c12132246-735485e6.md
+    evidence: evidence/k114s/20261213-edge-735485e6-promote.log
     kernel: 735485e60c8c
-    note: EDGE cut c12132246-735485e6 guarded one-shot
+    note: 'Promoted EDGE cut c12132246-735485e6 (Stage 2 048369eb, Stage 1 b8c198bd):
+      guarded trial then promote + plain-reboot verify (boot_success=1, Enforcing,
+      0 failed, pstore empty, boot.bin==boot-ctxr); rtc1 s2idle SLEEP PASS + S2IDLE_OK;
+      rtc1 deep 10/10 with O_DIRECT + fs check.'
     state: working
   cam-privacy-led:
     aura: dev-10f2289c6eb7
@@ -127,16 +131,15 @@ features:
       selftest passed, 32 MiB SHA-256 17.0 ms.'
     state: working
   deep-sleep:
-    aura: b8c198bdd3c1
+    aura: 048369eb64c8
     by: MAC-K114S
     date: '2026-12-13'
-    evidence: evidence/k114s/20261213-edge-421d31d2-promote.log
-    kernel: 421d31d215d7
-    note: 'Promoted merged EDGE cut c12131846-421d31d2 (Stage 2 b8c198bd, Stage 1
-      b8c198bd): guarded one-shot then promote + plain-reboot verify (boot_success=1,
-      Enforcing, 0 failed, pstore empty, boot.bin==boot-ctxr); rtc1 s2idle SLEEP PASS
-      + sep-full S2IDLE_OK; rtc1 deep 10/10 with O_DIRECT before each and fs check
-      (linux#5963 watch).'
+    evidence: evidence/k114s/20261213-edge-735485e6-promote.log
+    kernel: 735485e60c8c
+    note: 'Promoted EDGE cut c12132246-735485e6 (Stage 2 048369eb, Stage 1 b8c198bd):
+      guarded trial then promote + plain-reboot verify (boot_success=1, Enforcing,
+      0 failed, pstore empty, boot.bin==boot-ctxr); rtc1 s2idle SLEEP PASS + S2IDLE_OK;
+      rtc1 deep 10/10 with O_DIRECT + fs check.'
     state: working
   display:
     aura: dev-10f2289c6eb7
@@ -427,16 +430,15 @@ features:
       dmesg delta 0.'
     state: working
   reboot:
-    aura: b8c198bdd3c1
+    aura: 048369eb64c8
     by: MAC-K114S
     date: '2026-12-13'
-    evidence: evidence/k114s/20261213-edge-421d31d2-promote.log
-    kernel: 421d31d215d7
-    note: 'Promoted merged EDGE cut c12131846-421d31d2 (Stage 2 b8c198bd, Stage 1
-      b8c198bd): guarded one-shot then promote + plain-reboot verify (boot_success=1,
-      Enforcing, 0 failed, pstore empty, boot.bin==boot-ctxr); rtc1 s2idle SLEEP PASS
-      + sep-full S2IDLE_OK; rtc1 deep 10/10 with O_DIRECT before each and fs check
-      (linux#5963 watch).'
+    evidence: evidence/k114s/20261213-edge-735485e6-promote.log
+    kernel: 735485e60c8c
+    note: 'Promoted EDGE cut c12132246-735485e6 (Stage 2 048369eb, Stage 1 b8c198bd):
+      guarded trial then promote + plain-reboot verify (boot_success=1, Enforcing,
+      0 failed, pstore empty, boot.bin==boot-ctxr); rtc1 s2idle SLEEP PASS + S2IDLE_OK;
+      rtc1 deep 10/10 with O_DIRECT + fs check.'
     state: working
   refresh:
     aura: 20261210-main-10f2289c
@@ -448,11 +450,15 @@ features:
       48/50/60/120 Hz ProMotion refresh rates, 0 DCP crashes.'
     state: working
   s2idle:
-    aura: dev-048369eb64c8
+    aura: 048369eb64c8
+    by: MAC-K114S
     date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261213-edge-c12132246-735485e6.md
+    evidence: evidence/k114s/20261213-edge-735485e6-promote.log
     kernel: 735485e60c8c
-    note: EDGE cut c12132246-735485e6 guarded one-shot
+    note: 'Promoted EDGE cut c12132246-735485e6 (Stage 2 048369eb, Stage 1 b8c198bd):
+      guarded trial then promote + plain-reboot verify (boot_success=1, Enforcing,
+      0 failed, pstore empty, boot.bin==boot-ctxr); rtc1 s2idle SLEEP PASS + S2IDLE_OK;
+      rtc1 deep 10/10 with O_DIRECT + fs check.'
     state: working
   scaler:
     aura: dev-b93a92cf49ae
