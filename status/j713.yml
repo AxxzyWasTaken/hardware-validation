@@ -179,7 +179,7 @@ features:
     state: working
   gpu:
     date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/mesa/pull/2570#issuecomment-7665934924
+    evidence: https://github.com/aurora-silicon/mesa/pull/2403#issuecomment-7666654772
     kernel: 3ab95c81a636
     state: working
   gpu-rt-mesh:
