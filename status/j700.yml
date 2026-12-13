@@ -65,14 +65,15 @@ features:
       and no next entry. Eight USB errors and one unmatched DCP service logged.
     state: working
   cam-privacy-led:
+    aura: dev-b8c198bdd3c1
     by: RyanTheTide
-    date: '2026-12-09'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/328d0d6feb2494ed30223560dc5fe943945fa26e/evidence/2026-12-09-linux5295-privacy-v2-j700-j713.md
+    date: '2026-12-13'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/a6dd822826a5d35c0f8a373153d7378c08dc29c1/evidence/fleet/20261213-linux-5295-panel-checks.md#j700-combined-kernel
     issue: https://github.com/aurora-silicon/linux/pull/5295
-    kernel: 7.3.0-aurora-privv2-fbddb608
-    note: 'linux#5295 draft (head before the camera-route commit; Neo route unchanged):
-      camera/main/LP mic gated on a confirmed present (GNOME + sway), revoke on panel
-      off, relight re-arms, uncovered 0; eyes on the panel still to do'
+    kernel: e4e3d8a92bf49d056b918c472a7f4de5283c4ed3
+    note: '27.2 with Linux #5295 on c0f8ec59. Observer confirmed all eight panel checks,
+      including split colours and clearing on stop. The dot overlapped the GNOME clock.
+      No separate bezel lamp confirmed.'
     state: partial
   camera:
     aura: dev-b8c198bdd3c1
