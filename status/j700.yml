@@ -165,12 +165,12 @@ features:
     by: RyanTheTide
     date: '2026-12-13'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261213-linux-6005-acer-hdr.md
+    issue: https://github.com/aurora-silicon/linux/issues/6019
     kernel: d757d35896f8084ac80880d483dae85f5a2d3c40
     note: '27.2, Linux #6005 trial. Acer over USB-C DP Alt Mode at 1920×1080, 180
-      Hz. All edges visible and pointer crossed both screens. GNOME HDR cleared washed-out
-      SDR on the HDR monitor. BT.2100, BT2020_RGB and HDR metadata confirmed. Saved
-      453da1d981f9 still showed DP-1 disconnected.'
-    state: working
+      Hz. Edges, pointer and HDR passed. SDR looked washed out across every monitor
+      colour preset tested. Cause unknown. Saved 453da1d981f9 still showed DP-1 disconnected.'
+    state: partial
   factory-data:
     date: '2026-12-13'
     note: Existing pre-#399 ESP lacked fallback archive on 2026-12-13 INSTALLER-CAL
