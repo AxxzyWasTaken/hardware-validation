@@ -186,9 +186,13 @@ features:
       missing from this existing installation.
     state: working
   gpu:
+    aura: dev-b93a92cf49ae
+    by: RyanTheTide
     date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/mesa/pull/2403#issuecomment-7666654772
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261213-mesa1427-secondary.md
     kernel: 876e1144deec
+    note: Borealis 07d1abe6e6 passed 300 iterations each of the shared-secondary test
+      and both inline controls on M4 Pro G16S B1.
     state: working
   gpu-rt-mesh:
     aura: dev-b93a92cf49ae
