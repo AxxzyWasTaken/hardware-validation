@@ -26,3 +26,23 @@ done
 ```
 
 All 64 invocations exited 0 with identical output within each pair. Each checked 4,096 pixels, with zero colour or depth differences and zero stencil differences where applicable. The saved boot remained unchanged, with no pending entry, failed units, GPU errors or denials. This checks the transfer client used by the synchronization suite. It does not cover the separate G17C queue issue.
+
+## Four-client synchronization group
+
+**Both groups skipped with exit 77.** The M1 Pro exposed one graphics queue and no separate copy family. The two rendering clients passed, but the missing queues prevented a complete run.
+
+On the same saved kernel, Stage 2 and installed driver listed above, run both transfer clients with the [merged runner](https://github.com/aurora-silicon/mesa/blob/93a0395843fd285912d8a44d5ee43e463c9fdd97/src/asahi/vulkan/tests/sync/runner.py) and its unmodified [cases.json](https://github.com/aurora-silicon/mesa/blob/93a0395843fd285912d8a44d5ee43e463c9fdd97/src/asahi/vulkan/tests/sync/cases.json). Use the same `borealis-sync` and `vulkan-render-area` from the baseline build for both groups. Only `vulkan-msaa-xfer` changes between the baseline and [Mesa 2583](https://github.com/aurora-silicon/mesa/pull/2583) at `dd4dd78cd6af33197044f9b11be2aeac9b8bac94`. The group exercises the layer case from [Mesa 1427](https://github.com/aurora-silicon/mesa/issues/1427). Its G17C retest remains separate.
+
+```sh
+python3 -B runner.py --bindir stock --cases cases.json --seed 716 --timeout 38 cross-process-pressure
+python3 -B runner.py --bindir guarded --cases cases.json --seed 716 --timeout 38 cross-process-pressure
+```
+
+| Member | Baseline | Guarded |
+| --- | --- | --- |
+| layer-disjoint-queues | SKIP, needs two graphics queues | SKIP, needs two graphics queues |
+| feedback-loop-outside-area | SKIP, needs another queue | SKIP, needs another queue |
+| partial-render-area | PASS | PASS |
+| msaa-transfer-mixed | PASS | PASS |
+
+Both transfer runs reported zero wrong pixels among 4,096. The observer saw all four client processes together once in each group, insufficient to bound their shared lifetime. The saved boot remained unchanged. No timeouts, GPU errors, denials or failed units were observed.
