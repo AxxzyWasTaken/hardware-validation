@@ -165,12 +165,12 @@ features:
     aura: dev-048369eb64c8
     by: RyanTheTide
     date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261213-edge-735485e6-saved.md
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261213-edge-735485e6-acer-active.md
     issue: https://github.com/aurora-silicon/linux/issues/6019
     kernel: 735485e60c8cc28bd195ea846793cd54a53c916c
-    note: '27.2 saved boot. The Acer and internal panel were enabled before and after
-      s2idle. The desktop was visible on the Acer, but SDR still looked washed out.
-      Linux #6026 was absent.'
+    note: '27.2 saved boot. Acer DP-1 active at 1920×1080, 180.0016 Hz, 10-bit full-range
+      RGB. Both displays enabled across s2idle. SDR still looked washed out before
+      Linux #6026.'
     state: partial
   factory-data:
     date: '2026-12-13'
@@ -201,15 +201,14 @@ features:
       benchmark. https://github.com/aurora-silicon/linux/issues/5996
     state: partial
   hdcp:
-    aura: dev-b8c198bdd3c1
+    aura: dev-048369eb64c8
     by: RyanTheTide
     date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261213-linux-6005-acer-hdr.md
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261213-edge-735485e6-acer-active.md
     issue: https://github.com/aurora-silicon/linux/issues/4990
-    kernel: d757d35896f8084ac80880d483dae85f5a2d3c40
-    note: '27.2, Linux #6005. DP-1 connected and enabled on the Acer, Content Protection
-      Undesired and Type 0 on both checks. No negotiation requested.
-      [13 Dec connector check](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/fleet/20261213-hdcp-properties.md) on 453da1d981f9 found both properties on 1/1 external connectors at rest. No authentication requested.'
+    kernel: 735485e60c8cc28bd195ea846793cd54a53c916c
+    note: 27.2 Acer DP-1 active. Content Protection Undesired, HDCP Content Type 0.
+      No authentication requested. Type 1 and HDCP 2.2 operation remain unverified.
     state: partial
   headphones:
     aura: 1.0.0b19
