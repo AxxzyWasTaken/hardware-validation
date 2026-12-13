@@ -54,11 +54,11 @@ features:
       restore PASS across 3/3 deep sleeps'
     state: working
   boot:
-    aura: dev-b8c198bdd3c1
+    aura: dev-048369eb64c8
     date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261213-edge-c12131846-421d31d2.md
-    kernel: 421d31d215d7
-    note: EDGE cut c12131846-421d31d2 guarded one-shot
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261213-edge-c12132246-735485e6.md
+    kernel: 735485e60c8c
+    note: EDGE cut c12132246-735485e6 guarded one-shot
     state: working
   cam-privacy-led:
     aura: dev-13ecd872706b
@@ -180,11 +180,11 @@ features:
       missing from this existing installation.
     state: working
   gpu:
-    aura: dev-b8c198bdd3c1
+    aura: dev-048369eb64c8
     date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261213-edge-c12131846-421d31d2.md
-    kernel: 421d31d215d7
-    note: EDGE cut c12131846-421d31d2 guarded one-shot
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261213-edge-c12132246-735485e6.md
+    kernel: 735485e60c8c
+    note: EDGE cut c12132246-735485e6 guarded one-shot
     state: working
   gpu-rt-mesh:
     aura: dev-d25b81542a13
@@ -202,8 +202,9 @@ features:
     kernel: 84734bd09c79
     note: 'Released EDGE 84734bd09c79 (#4946+#4947+#5005): SEP transmitter ch7, eps
       0x27/0x2b started, Content Protection property exposed (Undesired/type0) on
-      DP-1..2; no HDCP 2.2 sink attached in lab
-      [13 Dec connector check](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/fleet/20261213-hdcp-properties.md) on 923daa93ee74 found both properties on 2/2 external connectors at rest. No authentication requested.'
+      DP-1..2; no HDCP 2.2 sink attached in lab [13 Dec connector check](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/fleet/20261213-hdcp-properties.md)
+      on 923daa93ee74 found both properties on 2/2 external connectors at rest. No
+      authentication requested.'
     state: partial
   headphones:
     aura: 1.0.0b19
@@ -347,11 +348,11 @@ features:
       Stage 2 3d22b2e0fa4b02ec.'
     state: working
   s2idle:
-    aura: dev-b8c198bdd3c1
+    aura: dev-048369eb64c8
     date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261213-edge-c12131846-421d31d2.md
-    kernel: 421d31d215d7
-    note: EDGE cut c12131846-421d31d2 guarded one-shot
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261213-edge-c12132246-735485e6.md
+    kernel: 735485e60c8c
+    note: EDGE cut c12132246-735485e6 guarded one-shot
     state: working
   scaler:
     aura: dev-b93a92cf49ae
@@ -501,11 +502,11 @@ features:
       2/2 (SMC.OutboxNotEmpty wifibt, brcmfmac hot resume, SSH back 1 s)'
     state: working
   wifi:
-    aura: dev-b8c198bdd3c1
+    aura: dev-048369eb64c8
     date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261213-edge-c12131846-421d31d2.md
-    kernel: 421d31d215d7
-    note: EDGE cut c12131846-421d31d2 guarded one-shot
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j615/20261213-edge-c12132246-735485e6.md
+    kernel: 735485e60c8c
+    note: EDGE cut c12132246-735485e6 guarded one-shot
     state: working
   wifi-6ghz:
     aura: 1.0.0b19

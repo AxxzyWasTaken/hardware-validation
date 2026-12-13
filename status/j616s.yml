@@ -595,11 +595,11 @@ features:
       WoWLAN enabled (wake up on magic packet).'
     state: working
   wifi:
-    aura: dev-b8c198bdd3c1
+    aura: dev-048369eb64c8
     date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261213-edge-p12132131-421d31d2.md
-    kernel: 421d31d215d7
-    note: EDGE cut c12131846-421d31d2 guarded one-shot
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261213-edge-c12132246-735485e6.md
+    kernel: 735485e60c8c
+    note: EDGE cut c12132246-735485e6 guarded one-shot
     state: working
   wifi-6ghz:
     aura: dev-b8c198bdd3c1
