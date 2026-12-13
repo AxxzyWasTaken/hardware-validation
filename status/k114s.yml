@@ -213,14 +213,13 @@ features:
       A/B: 165/168 Pass (3 NotSupported), 0 diffs/dmesg.'
     state: working
   gpu-neural:
-    aura: 1.0.0b19
-    by: RyanTheTide
-    date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261208-hw-validate-night-r2.log
-    kernel: f5f6446c0265
-    note: 'Saved EDGE f5f6446c0265 + signed Mesa 26.3.0-39 (d1c183b2c3): native G17S
-      cooperative-matrix CTS 3/3 PASS (fp16->fp32, sint8->sint32, uint8->uint32),
-      0 GPU faults'
+    aura: dev-b93a92cf49ae
+    date: '2026-12-13'
+    evidence: https://github.com/aurora-silicon/mesa/pull/2556#issuecomment-7659064160
+    kernel: 7.3.0-487fee35a842-48919956020.1-aurora-edge
+    note: 'Saved EDGE 487fee35a842 + signed Mesa 26.3.0-45 (G17S B1): Borealis cooperative-matrix
+      CTS 224/364 PASS (0 diffs, 0 GPU faults on baseline & mesa#2556 candidate; prior
+      f5f6446c0265 native 3/3 fp16/sint8/uint8 receipt in 20261208-hw-validate-night-r2.log).'
     state: working
   gpu-rt-mesh:
     aura: dev-b93a92cf49ae
@@ -238,16 +237,16 @@ features:
       30/30 PASS (0 FAIL); 0 kernel GPU errors.'
     state: working
   hdcp:
-    aura: dev-13ecd872706b
-    date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261208-hw-validate-r3-84734bd0.log
+    aura: dev-b93a92cf49ae
+    date: '2026-12-13'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261213-saved-refresh-r2-487fee35.log
     issue: https://github.com/aurora-silicon/linux/issues/4990
-    kernel: 84734bd09c79
-    note: 'Released EDGE 84734bd09c79 (#4946+#4947+#5005, MAC-K114S edge84734 trial):
-      all 4 external DCPs bind SEP ch 7/9/11/13, start HDCP eps 0x2d/0x2b and HDCP1/2
-      controllers, expose Content Protection on HDMI-A-1 + DP-1..12; DP-2 transitions
-      to Desired on Type 0/DPMS/Type 1 (sink did not reach Enabled; HDMI TV disconnected
-      during HDCP run)'
+    kernel: 7.3.0-487fee35a842-48919956020.1-aurora-edge
+    note: 'Saved EDGE 487fee35a842: all 4 external DCPs (2b2e/392e/302e/306e) bind
+      SEP ch 7/9/11/13, start DP ep 0x29 and HDCP eps 0x2d/0x2b, SEP hdcp ready, DRM
+      Content Protection=Undesired and HDCP Content Type=Type 0 verified on HDMI-A-1
+      and DP-1..12; prior DP-2 run transitioned to Desired without reaching Enabled
+      (no HDCP 2.2 sink attached during this check).'
     state: partial
   hdmi-cec:
     aura: 1.0.0b19
@@ -401,13 +400,12 @@ features:
     note: 'Saved EDGE 487fee35: APPLE SSD AP1024Z 931.8G online, 0 NVMe dmesg errors.'
     state: working
   nvram:
-    aura: 1.0.0b19
-    by: RyanTheTide
-    date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261208-hw-validate-night-r2.log
-    kernel: f5f6446c0265
-    note: aurora-nvram reads 42 vars; write/read/delete/verify round trip of system:aurora-hv-test
-      PASS on saved EDGE f5f6446c0265
+    aura: dev-b93a92cf49ae
+    date: '2026-12-13'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261213-saved-refresh-r2-487fee35.log
+    kernel: 7.3.0-487fee35a842-48919956020.1-aurora-edge
+    note: 'Saved EDGE 487fee35a842: aurora-nvram 42 vars, write/read/delete/verify
+      round-trip of system:aurora-hv-test PASS.'
     state: working
   perf-pmu:
     aura: dev-b93a92cf49ae
@@ -602,13 +600,12 @@ features:
       tracked in #4684'
     state: working
   touchid-lid-disable:
-    aura: 1.0.0b19
-    by: RyanTheTide
-    date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261207-hw-validate-night.log
-    kernel: f5f6446c0265
-    note: 'emulated lid (uinput SW_LID under systemd-inhibit): lid closed hides fprintd
-      Device/0 in 1.0 s, open restores Device/1 in 1.0 s'
+    aura: dev-b93a92cf49ae
+    date: '2026-12-13'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261213-saved-refresh-r2-487fee35.log
+    kernel: 7.3.0-487fee35a842-48919956020.1-aurora-edge
+    note: 'Saved EDGE 487fee35a842: emulated uinput SW_LID under systemd-inhibit hides
+      fprintd Device/0 on close (ao 0) and restores Device/1 on open.'
     state: working
   touchscreen:
     aura: dev-b93a92cf49ae

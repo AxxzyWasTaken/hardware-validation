@@ -1,0 +1,36 @@
+=== K114S SAVED-DEFAULT HARDWARE REFRESH 2026-12-13 00:03:36 UTC ===
+kernel=7.3.0-487fee35a842-48919956020.1-aurora-edge
+compatible=apple,k114s apple,t6050 apple,arm-platform
+stage2=dev-b93a92cf49ae os_fw=27.2 sys_fw=27.2
+saved_entry=70e36b2ba01b46258c69ca005845f8cf-7.3.0-487fee35a842-48919956020.1-aurora-edge next_entry= boot_success=1 aura_try=none
+ac=1 bat=100% Full selinux=Enforcing failed_units=0
+pkgs (rpm -V clean):
+  mesa-aurora-vulkan-drivers-26.3.0-45.fc44.aurora
+  mesa-aurora-libOpenCL-26.3.0-45.fc44.aurora
+  speakerguardd-v2-1.0.0~alpha.2-0.75.20261211gitb9a33b4ca07f.fc44
+  alsa-ucm-conf-aurora-10-11.fc44
+  aurora-audio-4.1-26.fc44
+  aurora-power-budget-0.1.13-9.fc44
+  tuned-ppd-2.28.0-1.fc44
+
+--- NVRAM ---
+aurora-nvram: count=42, write system:aurora-hv-test=bsync2-20261213 rc=0, read matched, delete rc=0, post-delete VariableNotFound
+
+--- TOUCHID-LID-DISABLE ---
+emulated uinput SW_LID under systemd-inhibit:
+  PRE:    fprintd=/net/reactivated/Fprint/Device/0
+  CLOSED: fprintd=ao 0
+  OPEN:   fprintd=/net/reactivated/Fprint/Device/1
+
+--- HDCP (SAVED EDGE) ---
+apple-dcp 2b2e00000.dcp: HDCP transmitter on SEP channel 7, DP ep 0x29, HDCP ep 0x2d started
+apple-dcp 392e00000.dcp: HDCP transmitter on SEP channel 9, DP ep 0x29, HDCP ep 0x2d started
+apple-dcp 302e00000.dcp: HDCP transmitter on SEP channel 11, DP ep 0x29, HDCP ep 0x2d started
+apple-dcp 306e00000.dcp: HDCP transmitter on SEP channel 13, DP ep 0x29, HDCP ep 0x2b started
+apple_sep 502600000.sep: ready in 1456 ms, 13 endpoints (incl. hdcp), key store open
+DRM card1 connector properties verified via ioctl:
+  HDMI-A-1, DP-1..DP-12: Content Protection=0 (Undesired), HDCP Content Type=0 (Type 0)
+  (no HDCP 2.2 sink attached during this silent check)
+
+--- POST-CHECK ---
+DMESG_ERR_DELTA=0 selinux=Enforcing failed_units=0 next_entry=

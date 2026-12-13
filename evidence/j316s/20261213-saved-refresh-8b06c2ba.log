@@ -1,0 +1,74 @@
+=== J316S SAVED-DEFAULT HARDWARE REFRESH 2026-12-13 00:00:40 UTC ===
+kernel=7.3.0-8b06c2bae9f9-48687699427.1-aurora-edge
+compatible=apple,j316s apple,t6000 apple,arm-platform
+stage2=dev-b93a92cf49ae os_fw=13.5 sys_fw=27.2
+saved_entry=aurora-ref-7.3.0-8b06c2bae9f9-48687699427.1-aurora-edge next_entry= boot_success=1 aura_try=none
+selinux=Enforcing failed_units=0
+pkgs: mesa-aurora-vulkan-drivers-26.3.0-45.fc45.aurora mesa-aurora-libOpenCL-26.3.0-45.fc45.aurora speakerguardd-v2-1.0.0~alpha.2-0.75.20261211gitb9a33b4ca07f.fc45 alsa-ucm-conf-aurora-10-11.fc45 aurora-audio-4.1-26.fc45 aurora-power-budget-0.1.13-11.fc45 tuned-ppd-2.29.0-1.fc45 ffmpeg-free-9.0.2-4.fc45.aurora2 gstreamer1-plugins-good-1.28.9-1.fc45.aurora1
+
+--- CPU-INFO / CPUFREQ / CPUIDLE / PERF-PMU ---
+10 CPUs online (0-9): 2x Icestorm-M1-Pro + 8x Firestorm-M1-Pro (apple_amx aes pmull sha1 sha2 sha3 paca pacg)
+policy0 (cpus 0-1): 600000..2064000 kHz schedutil
+policy2 (cpus 2-5): 600000..3228000 kHz schedutil
+policy6 (cpus 6-9): 600000..3228000 kHz schedutil
+cpuidle: driver=apple_idle governor=menu; cpu0 WFI=168561 CPU_PD=777302; cpu2 WFI=99535 CPU_PD=137598; cpu6 WFI=105807 CPU_PD=119462
+perf-pmu:
+  cpu0 apple_icestorm_pmu: cycles=4206486 instructions=1874839
+  cpu2 apple_firestorm_pmu: cycles=214623 instructions=168391
+  cpu6 apple_firestorm_pmu: cycles=322867 instructions=262206
+
+--- SMC / SEP / BATTERY / USB-PD / MAGSAFE / USB / BLUETOOTH / NFC / KBD / WATCHDOG ---
+smc: 290400000.smc (macsmc) + macsmc-gpio/hwmon/input/power/reboot/rtc bound
+sep: 396400000.sep (apple_sep) ready in 3542 ms, 12 endpoints (cntl sbio scrd sse hdcp xars sks xarm hibe pnon skdl stac), key store open, 3 Touch ID identities restored
+battery: macsmc-battery Full 100%, 117 cycles; charge_control_end_threshold 100->80->100 verified
+usb-pd / magsafe: macsmc-ac online=1; tps6598x-source-psy-0-0038 online=1 (port1 usb_power_delivery sink); 0-003a (MagSafe)/0-003b/0-003f bound
+usb: dwc3 driver bound; all 3 Type-C ports idle in device/DRD role with no host peripheral attached
+bluetooth: hci0 Primary controller powered (ssp br/edr le secure-conn ll-privacy)
+nfc: apple-stockholm 5-0c SPMI: NCI 1.0 controller, manufacturer 0x04, firmware ba0102b2, 5 RF interfaces; parked off
+kbd-backlight: max=255, round-trip 0->255->0 verified
+reboot/watchdog: /dev/watchdog0 Apple SoC Watchdog 60 s; boot -1 journal ended cleanly in systemd-shutdown
+
+--- NVRAM ---
+aurora-nvram: count=39, write system:aurora-hv-test=bsync2-20261213 rc=0, read matched, delete rc=0, post-delete VariableNotFound
+
+--- POWER-PROFILES ---
+tuned-ppd + aurora-power-budget active (orig=balanced)
+power-saver: policy0=2064000 policy2=1980000 policy6=1980000
+balanced:    policy0=2064000 policy2=3228000 policy6=3228000
+performance: policy0=2064000 policy2=3228000 policy6=3228000
+restored=balanced (policy2=3228000 policy6=3228000)
+
+--- NVME ---
+APPLE SSD AP1024R: 256 MiB fsync write=1790 MB/s, cold read SHA-256 MATCH
+
+--- CRYPTO-AES (apple-sio + dm-crypt) ---
+apple_aes drivers registered: ctr-aes-apple-sio, cbc-aes-apple-sio, ecb-aes-apple-sio (plus aes-ce)
+dm-crypt 8 MiB 256-bit round-trip SHA-256 MATCH:
+  capi:cbc(aes)-plain64=YES
+  capi:ctr(aes)-plain64=YES
+  aes-cbc-essiv:sha256=YES
+  aes-ctr-plain64=YES
+
+--- ANE & MEDIA ---
+ane: 285c04000.ane (/dev/accel/accel0) bound, DART containment armed, ane 1.0.0 loaded
+video (AVD 287080000.avd /dev/video12): GStreamer v4l2slh264dec rc=0, v4l2slh265dec rc=0 (30 frames 720p)
+video-enc (AVE 40d100000.video-codec /dev/video17): v4l2h264enc rc=0 (987016 B), v4l2h265enc rc=0 (708504 B) (30 frames 720p NV12)
+jpeg (409000000.jpeg + 409008000.jpeg /dev/video13..16): v4l2jpegenc rc=0 (561704 B, 10 frames 720p NV12)
+scaler (40b000000.scaler /dev/video18): v4l2convert rc=0 (1555200 B, 15 frames 640x360->320x180 NV12)
+
+--- HDCP (SAVED EDGE) ---
+apple-dcp 289c00000.dcp: HDCP transmitter on SEP channel 7, DP ep 0x27, HDCP ep 0x2b started
+apple-dcp 28cc00000.dcp: HDCP transmitter on SEP channel 9, DP ep 0x27, HDCP ep 0x2b started
+DRM card1 connector properties verified via ioctl:
+  HDMI-A-1, DP-1..DP-6: Content Protection=0 (Undesired), HDCP Content Type=0 (Type 0)
+  (headless lab unit; no HDCP 2.2 sink connected)
+
+--- MICS / MIC-LID-DISCONNECT / TOUCHID-LID-DISABLE (SIGNED SGV2 0.75) ---
+mics: pw-record silent capture frames=115712 rms_dbfs=-51.8 peak_dbfs=-40.0 (WAV deleted)
+emulated uinput SW_LID under systemd-inhibit:
+  PRE:    fprintd=/net/reactivated/Fprint/Device/0, PipeWire default_src="MacBook Pro Microphone" (sgv2.mic.j316 present)
+  CLOSED: fprintd=ao 0, PipeWire default_src=none (sgv2.mic.j316 removed from graph)
+  OPEN:   fprintd=/net/reactivated/Fprint/Device/1, PipeWire default_src="MacBook Pro Microphone" (sgv2.mic.j316 restored)
+
+--- POST-CHECK ---
+DMESG_ERR_DELTA=0 selinux=Enforcing failed_units=0 next_entry= bat_thr=100 kbd=0

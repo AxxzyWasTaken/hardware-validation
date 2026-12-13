@@ -200,24 +200,26 @@ features:
       30/30 PASS, 0 GPU faults.'
     state: working
   hdcp:
-    aura: dev-13ecd872706b
-    date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261208-hw-validate-r3-84734bd0.log
+    aura: dev-b93a92cf49ae
+    date: '2026-12-13'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261213-saved-refresh-3ab95c81.log
     issue: https://github.com/aurora-silicon/linux/issues/4990
-    kernel: 84734bd09c79
-    note: 'Released EDGE 84734bd09c79 (#4946+#4947+#5005): SEP transmitters ch7/ch9
-      (dcpext0/1), eps 0x27/0x2b started, Content Protection property exposed (Undesired/type0)
-      on DP-1..4; no HDCP 2.2 sink attached in lab'
+    kernel: 7.3.0-3ab95c81a636-48483219110.1-aurora-edge
+    note: 'Saved EDGE 3ab95c81a636: SEP transmitters ch7/ch9 (286e00000.dcp, 48ae00000.dcp),
+      DP ep 0x27 + HDCP ep 0x2b started, SEP hdcp ready, DRM Content Protection=Undesired
+      and HDCP Content Type=Type 0 verified on DP-1..4; no HDCP 2.2 sink attached
+      in lab.'
     state: partial
   headphones:
-    aura: 1.0.0b19
-    date: '2026-12-07'
-    evidence: https://github.com/aurora-silicon/fedora-aurora/pull/661#issuecomment-7465087065
+    aura: dev-b93a92cf49ae
+    date: '2026-12-13'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261213-saved-refresh-3ab95c81.log
     issue: https://github.com/aurora-silicon/alsa-ucm-conf-asahi/issues/42
-    kernel: f5f6446c0265
-    note: correct L/R once Jack DAC is raised; UCM Speaker Playback Mux=Secondary
-      fix (alsa-ucm-conf-asahi#43) merged in all 4 distros (fedora#661/alarm#592/debian#64/nixos#468);
-      physical re-plug row queued once published (hands)
+    kernel: 7.3.0-3ab95c81a636-48483219110.1-aurora-edge
+    note: Correct L/R once Jack DAC is raised; signed alsa-ucm-conf-aurora-10-11 +
+      aurora-audio-4.1-26 (carrying alsa-ucm-conf-asahi#43 / fedora#661) now installed
+      and rpm -V clean on saved EDGE 3ab95c81a636; physical re-plug row still pending
+      hands.
     state: partial
   headphones-hiz:
     date: '2026-12-08'
@@ -262,24 +264,23 @@ features:
       Full 100% on saved 2026-12-13 EDGE.
     state: working
   mic-lid-disconnect:
-    by: FLEET-NOHANDS
-    date: '2026-12-07'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261207-mic-lid-353-fakelid.log
-    issue: https://github.com/aurora-silicon/speakerguardd/pull/353
-    kernel: f5f6446c0265
-    note: 'Lid closed (uinput SW_LID, no hands): Internal Mic Jack on->off->on; with
-      merged speakerguardd#353 (30876bef) the processed mic sgv2.mic.j713 leaves the
-      graph and the default source, and returns as default on open (capture -35.0/-35.0
-      dBFS peak before/after). Physical hardware cut not exercised. Installed 0.69
-      lacks #353 until the next signed publish (fedora-aurora#653).'
+    aura: dev-b93a92cf49ae
+    date: '2026-12-13'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261213-saved-refresh-3ab95c81.log
+    kernel: 7.3.0-3ab95c81a636-48483219110.1-aurora-edge
+    note: 'Saved EDGE 3ab95c81a636 + signed speakerguardd-v2 0.75 (b9a33b4ca07f, rpm
+      -V clean, includes #353): emulated uinput SW_LID under systemd-inhibit removes
+      sgv2.mic.j713 from PipeWire graph (default source -> none) on close and restores
+      sgv2.mic.j713 as default source on open.'
     state: working
   mics:
-    aura: dev-13ecd872706b
-    date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261208-hw-validate-r3-84734bd0.log
-    kernel: 84734bd09c79
-    note: 'Released EDGE 84734bd09c79: internal mic silent capture RMS -54.6 dBFS
-      (152372 samples, WAV deleted); CS42L84 DCID debugfs active (#4929)'
+    aura: dev-b93a92cf49ae
+    date: '2026-12-13'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261213-saved-refresh-3ab95c81.log
+    kernel: 7.3.0-3ab95c81a636-48483219110.1-aurora-edge
+    note: 'Saved EDGE 3ab95c81a636 + signed speakerguardd-v2 0.75: PipeWire sgv2.mic.j713
+      silent capture 117760 frames, RMS -46.9 dBFS, peak -35.5 dBFS (WAV deleted);
+      CS42L84 dcid debugfs active.'
     state: working
   nfc:
     aura: dev-b93a92cf49ae
@@ -305,12 +306,12 @@ features:
       us, 0 NVMe/btrfs errs.'
     state: working
   nvram:
-    aura: 1.0.0b19
-    by: RyanTheTide
-    date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261206-nvram.log
-    kernel: f5f6446c0265
-    note: write/read/delete round trip of a test variable
+    aura: dev-b93a92cf49ae
+    date: '2026-12-13'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261213-saved-refresh-3ab95c81.log
+    kernel: 7.3.0-3ab95c81a636-48483219110.1-aurora-edge
+    note: 'Saved EDGE 3ab95c81a636: aurora-nvram 34 vars, write/read/delete/verify
+      round-trip of system:aurora-hv-test PASS.'
     state: working
   perf-pmu:
     aura: dev-b93a92cf49ae
@@ -442,13 +443,12 @@ features:
     note: verify-match after the post-boot password re-arm (Ryan touched)
     state: working
   touchid-lid-disable:
-    aura: 1.0.0b19
-    by: RyanTheTide
-    date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261207-hw-validate-night.log
-    kernel: f5f6446c0265
-    note: 'emulated lid (uinput SW_LID under systemd-inhibit): lid closed hides fprintd
-      Device/0 in 1.0 s, open restores Device/1 in 1.0 s'
+    aura: dev-b93a92cf49ae
+    date: '2026-12-13'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261213-saved-refresh-3ab95c81.log
+    kernel: 7.3.0-3ab95c81a636-48483219110.1-aurora-edge
+    note: 'Saved EDGE 3ab95c81a636: emulated uinput SW_LID under systemd-inhibit hides
+      fprintd Device/0 on close (ao 0) and restores Device/1 on open.'
     state: working
   usb:
     aura: dev-13ecd872706b

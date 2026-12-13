@@ -156,10 +156,11 @@ features:
       one external display (Ryan confirmed on the panel)'
     state: working
   factory-data:
-    by: RyanTheTide
     date: '2026-12-13'
-    note: Pending saved-ESP FactoryData comparison (https://github.com/aurora-silicon/aurora-installer/pull/399)
-      once the J700 27.2 handover completes.
+    note: Existing pre-#399 ESP lacked fallback archive on 2026-12-13 INSTALLER-CAL
+      read-only check during J700 R7 trial d482936e (raw_archive=absent, 0/28 local,
+      0/10 vendor vs 26B123); stays untested pending J700 27.2 handover and fresh
+      aurora-installer#399 ESP check.
     state: untested
   gpu:
     date: '2026-12-10'

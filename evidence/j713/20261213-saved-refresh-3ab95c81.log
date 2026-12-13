@@ -1,0 +1,39 @@
+=== J713 SAVED-DEFAULT HARDWARE REFRESH 2026-12-13 00:02:46 UTC ===
+kernel=7.3.0-3ab95c81a636-48483219110.1-aurora-edge
+compatible=apple,j713 apple,t8132 apple,arm-platform
+stage2=dev-b93a92cf49ae os_fw=27.2 sys_fw=27.2
+saved_entry=ff2dc8b6098d48e3bee7933f68d3f4c4-7.3.0-3ab95c81a636-48483219110.1-aurora-edge next_entry= boot_success=1 aura_try=none
+ac=1 bat=100% Charging selinux=Enforcing failed_units=0
+pkgs (rpm -V clean for audio stack):
+  mesa-aurora-vulkan-drivers-26.3.0-45.fc45.aurora
+  mesa-aurora-libOpenCL-26.3.0-45.fc45.aurora
+  speakerguardd-v2-1.0.0~alpha.2-0.75.20261211gitb9a33b4ca07f.fc45
+  alsa-ucm-conf-aurora-10-11.fc45
+  aurora-audio-4.1-26.fc45
+  aurora-power-budget-0.1.13-10.fc45
+  tuned-ppd-2.28.0-1.fc45
+
+--- NVRAM ---
+aurora-nvram: count=34, write system:aurora-hv-test=bsync2-20261213 rc=0, read matched, delete rc=0, post-delete VariableNotFound
+
+--- CS42L84 DCID / HEADPHONES ---
+/sys/kernel/debug/asoc/MacBook Air J713 Jack/cs42l84.0-004b/dcid present
+signed alsa-ucm-conf-aurora-10-11 + aurora-audio-4.1-26 installed (rpm -V clean); physical headphone re-plug row still pending hands
+
+--- HDCP (SAVED EDGE) ---
+apple-dcp 286e00000.dcp: HDCP transmitter on SEP channel 7, DP ep 0x27, HDCP ep 0x2b started
+apple-dcp 48ae00000.dcp: HDCP transmitter on SEP channel 9, DP ep 0x27, HDCP ep 0x2b started
+apple_sep 3aa600000.sep: ready in 3121 ms, 12 endpoints (incl. hdcp), key store open
+DRM card1 connector properties verified via ioctl:
+  DP-1..DP-4: Content Protection=0 (Undesired), HDCP Content Type=0 (Type 0)
+  (no HDCP 2.2 sink attached in lab)
+
+--- MICS / MIC-LID-DISCONNECT / TOUCHID-LID-DISABLE (SIGNED SGV2 0.75) ---
+mics: pw-record silent capture frames=117760 rms_dbfs=-46.9 peak_dbfs=-35.5 (WAV deleted)
+emulated uinput SW_LID under systemd-inhibit:
+  PRE:    fprintd=/net/reactivated/Fprint/Device/0, PipeWire default_src="MacBook Air Microphone" (sgv2.mic.j713 present)
+  CLOSED: fprintd=ao 0, PipeWire default_src=none (sgv2.mic.j713 removed from graph)
+  OPEN:   fprintd=/net/reactivated/Fprint/Device/1, PipeWire default_src="MacBook Air Microphone" (sgv2.mic.j713 restored)
+
+--- POST-CHECK ---
+DMESG_ERR_DELTA=0 selinux=Enforcing failed_units=0 next_entry=
