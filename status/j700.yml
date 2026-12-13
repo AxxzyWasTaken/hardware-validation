@@ -1,23 +1,22 @@
 # Status for j700. Edit with tools/hv set; history: git log -p status/j700.yml
 features:
   ane:
-    aura: 1.0.0b20-gfaaeed17
-    by: DjDeveloperr
-    date: '2026-12-10'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261210-ane-bench-refresh.log
-    kernel: 7.3.0+
-    note: 'Default 7.3.0+ (/dev/accel/accel0, ane 3.2.0 ABI 3): H17 k96 matmul 40/40
-      runs 49152/49152 fp16 BIT-EXACT (max 0 ulp), p50 174.2 us / mean 180.7 us, 0
-      errors'
+    aura: dev-b8c198bdd3c1
+    by: RyanTheTide
+    date: '2026-12-13'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261213-edge-453da1d9-media.md
+    kernel: 453da1d981f9f7c17c91e168274fafc9573f352f
+    note: 27.2 ReLU exact on 2560 values across 40 cases, median host latency 97.2
+      us. MobileNet top prediction matched 16/16, maximum absolute difference 0.078125.
     state: working
   av1:
-    aura: 1.0.0b20-gfaaeed17
-    by: DjDeveloperr
-    date: '2026-12-10'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261210-default-730-stale-refresh.log
-    kernel: 7.3.0+
-    note: 'Default 7.3.0+ (731845f6): V4L2 AVD v4l2slav1dec 60/60 frames BIT-EXACT
-      vs SW reference (md5 8b6d5c01e007)'
+    aura: dev-b8c198bdd3c1
+    by: RyanTheTide
+    date: '2026-12-13'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261213-edge-453da1d9-media.md
+    kernel: 453da1d981f9f7c17c91e168274fafc9573f352f
+    note: 27.2 AVD matched all 60 synthetic 640x360 AV1 frames byte for byte against
+      the I420 reference.
     state: working
   battery:
     date: '2026-12-10'
@@ -209,10 +208,13 @@ features:
       events, headphone jack
     state: working
   jpeg:
-    date: '2026-12-10'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261210-kernel-aurora-58-refresh.log
-    kernel: 7.3.0-58.fc44.aurora.aarch64
-    note: apple-jpeg /dev/video13 gst v4l2jpegenc 15f 640x360 NV12 PASS (267,677 B)
+    aura: dev-b8c198bdd3c1
+    by: RyanTheTide
+    date: '2026-12-13'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261213-edge-453da1d9-media.md
+    kernel: 453da1d981f9f7c17c91e168274fafc9573f352f
+    note: 27.2 Both JPEG engines produced identical encoded and decoded sequences
+      for 15 frames. Software decode differed by at most one code value per channel.
     state: working
   mic-lid-disconnect:
     aura: 1.0.0b20-gfaaeed17
@@ -274,14 +276,13 @@ features:
       ceiling 4044 <-> 3144 MHz cleanly across balanced/powersave/aurora-performance'
     state: working
   prores:
-    aura: 1.0.0b20-gfaaeed17
-    by: DjDeveloperr
-    date: '2026-12-10'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261210-default-730-stale-refresh.log
-    kernel: 7.3.0+
-    note: 'Default 7.3.0+ (731845f6): apple-prores (/dev/video10, id 0x40010) V4L2
-      M2M NV16->PRES 4/4 1920x1088 HQ frames (1.13 MB, 0 ffmpeg decode errors, PSNR
-      avg 22.71 dB)'
+    aura: dev-b8c198bdd3c1
+    by: RyanTheTide
+    date: '2026-12-13'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261213-edge-453da1d9-media.md
+    kernel: 453da1d981f9f7c17c91e168274fafc9573f352f
+    note: 27.2 Single 640x360 decode and encode plus four ordered 1920x1088 HQ frames.
+      Profile 3 read back. 10-bit sequence PSNR 79.93 dB.
     state: working
   reboot:
     date: '2026-12-10'
@@ -297,10 +298,13 @@ features:
       clean, 0 oops/faults)
     state: working
   scaler:
-    date: '2026-12-10'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261210-kernel-aurora-58-refresh.log
-    kernel: 7.3.0-58.fc44.aurora.aarch64
-    note: apple-scaler /dev/video12 gst v4l2convert 30f 640x360->320x180 NV12 PASS
+    aura: dev-b8c198bdd3c1
+    by: RyanTheTide
+    date: '2026-12-13'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261213-edge-453da1d9-media.md
+    kernel: 453da1d981f9f7c17c91e168274fafc9573f352f
+    note: 27.2 NV12 30 frames in order. Y/U/V PSNR against bilinear scaling 41.84/32.59/31.10
+      dB.
     state: working
   secure-boot:
     aura: 21e72729
@@ -395,20 +399,22 @@ features:
       Left-back VDM route via m3 (partner 0x73213102) up (rc 0)
     state: working
   video:
-    aura: 1.0.0b20-gfaaeed17
-    by: DjDeveloperr
-    date: '2026-12-10'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261210-default-730-stale-refresh.log
-    kernel: 7.3.0+
-    note: 'Default 7.3.0+ (731845f6): V4L2 AVD H.264/HEVC/VP9 decode 60/60 frames
-      each BIT-EXACT vs SW reference'
+    aura: dev-b8c198bdd3c1
+    by: RyanTheTide
+    date: '2026-12-13'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261213-edge-453da1d9-media.md
+    kernel: 453da1d981f9f7c17c91e168274fafc9573f352f
+    note: 27.2 AVD matched all 60 reference frames per codec for synthetic 640x360
+      H.264, HEVC, VP9 and AV1.
     state: working
   video-enc:
-    date: '2026-12-10'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261210-kernel-aurora-58-refresh.log
-    kernel: 7.3.0-58.fc44.aurora.aarch64
-    note: apple-ave /dev/video15 ffmpeg h264_v4l2m2m (21,841 B) + hevc_v4l2m2m (21,964
-      B) 640x360 NV12 PASS
+    aura: dev-b8c198bdd3c1
+    by: RyanTheTide
+    date: '2026-12-13'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261213-edge-453da1d9-media.md
+    kernel: 453da1d981f9f7c17c91e168274fafc9573f352f
+    note: 27.2 AVE H.264 and HEVC outputs decoded to 4 and 30 frames each. MCTF passed
+      three 30-frame runs. No SError in these trials.
     state: working
   wake-on-lan:
     aura: 1.0.0b19
