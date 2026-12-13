@@ -204,7 +204,8 @@ features:
     note: 'Saved EDGE 3ab95c81a636: SEP transmitters ch7/ch9 (286e00000.dcp, 48ae00000.dcp),
       DP ep 0x27 + HDCP ep 0x2b started, SEP hdcp ready, DRM Content Protection=Undesired
       and HDCP Content Type=Type 0 verified on DP-1..4; no HDCP 2.2 sink attached
-      in lab.'
+      in lab.
+      [13 Dec connector check](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/fleet/20261213-hdcp-properties.md) on 3ab95c81a636 found both properties on 4/4 external connectors at rest. No authentication requested.'
     state: partial
   headphones:
     aura: dev-b93a92cf49ae

@@ -184,7 +184,8 @@ features:
     note: 'Saved EDGE 8b06c2bae9f9: both external DCPs (289c00000.dcp SEP ch7, 28cc00000.dcp
       SEP ch9) started DP ep 0x27 and HDCP ep 0x2b, SEP hdcp endpoint ready, DRM Content
       Protection=Undesired and HDCP Content Type=Type 0 exposed on HDMI-A-1 and DP-1..6;
-      Enabled not attempted (headless unit, no HDCP 2.2 sink attached).'
+      Enabled not attempted (headless unit, no HDCP 2.2 sink attached).
+      [13 Dec connector check](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/fleet/20261213-hdcp-properties.md) on 8b06c2bae9f9 found both properties on 7/7 external connectors at rest. No authentication requested.'
     state: partial
   hdmi-cec:
     aura: 1.0.0b19

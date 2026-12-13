@@ -154,7 +154,8 @@ features:
     note: 'Combined #5585/#5526 display module on Edge: MSI USB-C DP-2 reached Enabled
       on 5/5 requests versus 1/5 on saved a83e69cc, and after both s2idle cycles on
       each arm. Acer HDMI stayed Desired (-125) on both. The USB-C receiver is a direct
-      sink. Saved kernel and both displays were verified after the trial.'
+      sink. Saved kernel and both displays were verified after the trial.
+      [13 Dec connector check](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/fleet/20261213-hdcp-properties.md) on 421d31d215d7 found both properties on 3/3 external connectors at rest. No authentication requested.'
     state: partial
   hdmi-cec:
     aura: 1.0.0b19

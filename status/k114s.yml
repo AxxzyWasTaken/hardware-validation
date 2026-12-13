@@ -235,7 +235,8 @@ features:
       SEP ch 7/9/11/13, start DP ep 0x29 and HDCP eps 0x2d/0x2b, SEP hdcp ready, DRM
       Content Protection=Undesired and HDCP Content Type=Type 0 verified on HDMI-A-1
       and DP-1..12; prior DP-2 run transitioned to Desired without reaching Enabled
-      (no HDCP 2.2 sink attached during this check).'
+      (no HDCP 2.2 sink attached during this check).
+      [13 Dec connector check](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/fleet/20261213-hdcp-properties.md) on 487fee35a842 found both properties on 13/13 external connectors at rest. No authentication requested.'
     state: partial
   hdmi-cec:
     aura: 1.0.0b19

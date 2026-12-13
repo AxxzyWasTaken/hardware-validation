@@ -211,7 +211,8 @@ features:
     kernel: 876e1144deec
     note: 'fw 27.2 saved EDGE 876e1144deec: HDMI-A-1 exposes Content Protection +
       HDCP Content Type KMS properties with AppleDCPDPTXHDCP1Controller (ch 5) and
-      AppleDCPDPTXHDCP2Controller (ch 7) bound.'
+      AppleDCPDPTXHDCP2Controller (ch 7) bound.
+      [13 Dec connector check](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/fleet/20261213-hdcp-properties.md) on 421d31d215d7 found both properties on 4/4 external connectors at rest. No authentication requested.'
     state: working
   hdmi-cec:
     aura: dev-9616d5cd02a5
