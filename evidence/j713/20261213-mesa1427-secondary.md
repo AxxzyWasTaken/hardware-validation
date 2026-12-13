@@ -10,9 +10,9 @@ All three pixel checks passed on j713 with the installed Fedora 45 Mesa 26.3.0-d
 
 The two queues target separate layers of the same image. The new case runs the same secondary draw in each primary with a different inherited attachment. Each primary also draws a different right half. The test waits on both timelines before checking pixels. This covers independent submissions and readback. Their timing cannot prove simultaneous execution on the GPU. The [G17C report](https://github.com/aurora-silicon/mesa/issues/1427) still needs its own device.
 
-The [ARM64 package](https://github.com/aurora-silicon/cloud-build/actions/runs/49066438045) includes the original and candidate clients. Run each case separately with . Both used the installed Vulkan manifest, with the shader cache disabled. No shim, serial control or driver overlay ran on this Mac.
+The [ARM64 package](https://github.com/aurora-silicon/cloud-build/actions/runs/49066438045) includes the original and candidate clients. Run each case separately with `--iterations 300`. Both used the installed Vulkan manifest, with the shader cache disabled. No shim, serial control or driver overlay ran on this Mac.
 
-SHA-256 for the candidate client is . The base client is . The driver is .
+SHA-256 for the candidate client is `51c67de50ddfb9e7543db859e5e3fde2e1baa7bab591160c89d29c59ca7d3b2d`. The base client is `21075cf8bad0ea3233a296a6a1c3a50e4192f837dcb9d53ea1c1205b8c51cc12`. The driver is `6eaf3a1faf6762d0f2f65a10ffd32971c14e8e25c40a541af4ae5c82b15757ca`.
 
 No new GPU errors or denials in the kernel log. Saved boot unchanged, no pending boot entry, SELinux enforcing and zero failed units. Removed the temporary test directory.
 
