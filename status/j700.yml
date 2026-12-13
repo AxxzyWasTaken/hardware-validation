@@ -153,25 +153,24 @@ features:
     aura: dev-b8c198bdd3c1
     by: RyanTheTide
     date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261213-edge-453da1d9-dp.md
-    issue: https://github.com/aurora-silicon/linux/issues/5998
-    kernel: 453da1d981f9f7c17c91e168274fafc9573f352f
-    note: '27.2. ALSA enumerated USBC card 8 device 0. DP-1 stayed disconnected, so
-      no PCM or sink output was tested. Earlier MSI line-out capture passed on f5f6446c0265
-      (2026-12-06, naming issue #4621).'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261213-linux-6005-acer-hdr.md
+    issue: https://github.com/aurora-silicon/linux/issues/4621
+    kernel: d757d35896f8084ac80880d483dae85f5a2d3c40
+    note: '27.2, Linux #6005. The USB-C audio device enumerated and DP-1 carried video.
+      Playback and monitor naming remain unverified on this kernel. Earlier MSI line-out
+      capture passed on f5f6446c0265.'
     state: partial
   ext-display:
     aura: dev-b8c198bdd3c1
     by: RyanTheTide
     date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/linux/issues/5998
-    issue: https://github.com/aurora-silicon/linux/issues/5998
-    kernel: 453da1d981f9f7c17c91e168274fafc9573f352f
-    note: On 27.2 the rear USB-C port entered native DP Alt Mode with a Plugable UD-ULTC4K.
-      DP-1 stayed disconnected after five retries (-19). The internal panel remained
-      active. DisplayLink was untested. The MSI display previously ran at 2560x1440
-      144 Hz over USB-C DP on f5f6446c0265 (2026-12-06).
-    state: broken
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261213-linux-6005-acer-hdr.md
+    kernel: d757d35896f8084ac80880d483dae85f5a2d3c40
+    note: '27.2, Linux #6005 trial. Acer over USB-C DP Alt Mode at 1920×1080, 180
+      Hz. All edges visible and pointer crossed both screens. GNOME HDR cleared washed-out
+      SDR on the HDR monitor. BT.2100, BT2020_RGB and HDR metadata confirmed. Saved
+      453da1d981f9 still showed DP-1 disconnected.'
+    state: working
   factory-data:
     date: '2026-12-13'
     note: Existing pre-#399 ESP lacked fallback archive on 2026-12-13 INSTALLER-CAL
@@ -204,11 +203,11 @@ features:
     aura: dev-b8c198bdd3c1
     by: RyanTheTide
     date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261213-edge-453da1d9-dp.md
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261213-linux-6005-acer-hdr.md
     issue: https://github.com/aurora-silicon/linux/issues/4990
-    kernel: 453da1d981f9f7c17c91e168274fafc9573f352f
-    note: 27.2. SEP endpoint present. DP-1 reported Undesired and Type 0 twice. The
-      disconnected route (#5998) prevented a protection request or negotiation.
+    kernel: d757d35896f8084ac80880d483dae85f5a2d3c40
+    note: '27.2, Linux #6005. DP-1 connected and enabled on the Acer, Content Protection
+      Undesired and Type 0 on both checks. No negotiation requested.'
     state: partial
   headphones:
     aura: 1.0.0b19
