@@ -10,7 +10,7 @@
 | On the 27.2 stub (stub + system firmware upgraded) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261213-edge-453da1d9-boot.md) |
 | Internal display + brightness | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261213-edge-453da1d9-capture.md) |
 | External display (USB-C/TB/HDMI) | [⚠️](https://github.com/aurora-silicon/linux/issues/6019) |
-| Audio over HDMI / DisplayPort (incl. multichannel) | [⚠️](https://github.com/aurora-silicon/linux/issues/4621) |
+| Audio over HDMI / DisplayPort (incl. multichannel) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261214-edge-735485e6-msi-audio.md) |
 | HDCP 2.2 on external outputs (DRM Content Protection reaches Enabled; Type 1 where the sink supports it) | [⚠️](https://github.com/aurora-silicon/linux/issues/4990) |
 | GPU full clocks + GL/Vulkan | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261213-edge-453da1d9-soak.md) |
 | GPU hardware ray tracing + mesh shading (Vulkan ray query / mesh shader) | [⚠️](https://github.com/aurora-silicon/linux/issues/5996) |
@@ -60,12 +60,11 @@
 | Geekbench 6 GPU (Vulkan + OpenCL) | [✅](https://browser.geekbench.com/v6/compute/7014449) |
 | Boot ESP contains an exact copy of this Mac’s Hardware FactoryData cache | ⬜ |
 
-46 of 53 applicable cells working (0 not applicable).
+47 of 53 applicable cells working (0 not applicable).
 
 ## Not working / partial
 
-- ⚠️ **j700** External display (USB-C/TB/HDMI): 27.2 saved boot. Acer DP-1 active at 1920×1080, 180.0016 Hz, 10-bit full-range RGB. Both displays enabled across s2idle. SDR still looked washed out before Linux #6026. (https://github.com/aurora-silicon/linux/issues/6019)
-- ⚠️ **j700** Audio over HDMI / DisplayPort (incl. multichannel): 27.2, Linux #6005. The USB-C audio device enumerated and DP-1 carried video. Playback and monitor naming remain unverified on this kernel. Earlier MSI line-out capture passed on f5f6446c0265. (https://github.com/aurora-silicon/linux/issues/4621)
+- ⚠️ **j700** External display (USB-C/TB/HDMI): 27.2. Acer SDR washed out at 1080p180. Dock unplug removed the Acer and Ethernet cleanly. Wi-Fi stayed connected. MSI hot-plug reached 1440p144 with HDR and VRR. (https://github.com/aurora-silicon/linux/issues/6019)
 - ⚠️ **j700** HDCP 2.2 on external outputs (DRM Content Protection reaches Enabled; Type 1 where the sink supports it): 27.2 Acer DP-1 active. Content Protection Undesired, HDCP Content Type 0. No authentication requested. Type 1 and HDCP 2.2 operation remain unverified. (https://github.com/aurora-silicon/linux/issues/4990)
 - ⚠️ **j700** GPU hardware ray tracing + mesh shading (Vulkan ray query / mesh shader): 27.2 API smoke 8/8 and mesh 2/2 passed. Missing rayQuery prevented the ray benchmark. https://github.com/aurora-silicon/linux/issues/5996 (https://github.com/aurora-silicon/linux/issues/5996)
 - ⚠️ **j700** Secure boot chain: signed Stage 2 + UEFI Secure Boot + signed UKI + lockdown (unsigned or tampered pieces refused): The saved 27.2 installation reported five measurements in advisory mode only. Stage 1 enforcement and UEFI Secure Boot were off, with lockdown set to none. The earlier enforcing trial at https://github.com/aurora-silicon/aura/pull/710 used different software and owner keys. No enforcement was demonstrated on this build. (https://github.com/aurora-silicon/aurora-platform/issues/57)
