@@ -173,7 +173,8 @@ features:
     date: '2026-12-13'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261213-edge-c12131102-9d743761.md
     kernel: 9d743761e310
-    note: EDGE cut c12131102-9d743761 guarded one-shot
+    note: EDGE cut c12131102-9d743761 guarded one-shot Supplemental Mesa runner test
+      on saved 8b06c2bae9f9, Aura dev-b93a92cf49ae passed 19/19. See evidence/j316s/20261213-mesa-sync-pressure.md#incomplete-json-output.
     state: working
   hdcp:
     aura: dev-b93a92cf49ae

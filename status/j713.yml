@@ -185,7 +185,9 @@ features:
     evidence: https://github.com/aurora-silicon/aurora-lily/pull/166#issuecomment-7663096428
     kernel: 5f4aa31214b4
     note: 'Exact-head aurora-lily#166 (09ae33191789 vs cdfdd475578e) G16G B0 Borealis
-      Vulkan A/B: gemma4:: 54->57/57 PASS (0 fail/GPU faults/dmesg).'
+      Vulkan A/B: gemma4:: 54->57/57 PASS (0 fail/GPU faults/dmesg). Supplemental
+      Mesa runner test on saved 3ab95c81a636, Aura dev-b93a92cf49ae passed 19/19.
+      See evidence/j713/20261213-mesa-sync-pressure.md#incomplete-json-output.'
     state: working
   gpu-rt-mesh:
     aura: dev-b93a92cf49ae
