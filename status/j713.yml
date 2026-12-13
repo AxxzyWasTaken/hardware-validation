@@ -70,15 +70,24 @@ features:
     state: partial
   camera:
     aura: dev-b93a92cf49ae
-    date: '2026-12-13'
+    by: RyanTheTide
+    date: '2026-12-14'
     evidence: https://github.com/aurora-silicon/linux/pull/5686#issuecomment-7656214733
     kernel: d0bef0f99260
+    note: 'Uncropped active sensor preset 3040x2880 (linux#5686 e1dc7173): 10/10 live
+      NV12 frames and 5/5 1920x1080 frames on /dev/video0 (apple-isp) with all 9 crop
+      presets intact, 0 errors.'
     state: working
   capture-privacy-overlay:
     aura: dev-b93a92cf49ae
-    date: '2026-12-13'
+    by: RyanTheTide
+    date: '2026-12-14'
     evidence: https://github.com/aurora-silicon/linux/pull/5295#issuecomment-7668890653
     kernel: 71f306d9082cddc4227a07e1adb0bc0e6ee3273c
+    note: 'linux#5295 head 71f306d9082c (GNOME + Sway): strict-mode camera LED auto
+      vs camera=on, HQ/LP/mixed admission after dcp_capture_indicator present (206
+      GNOME, 13 Sway), style flip, panel-off revoke + dark reopen refusal (-19) +
+      relight, raise-only lock 1->2, uncovered=0.'
     state: working
   center-stage:
     aura: dev-12e72d8212bb
@@ -178,13 +187,15 @@ features:
       including 1 iCCl. Separate ISP check against 26B123 matched 10/10.
     state: working
   gpu:
-    aura: dev-b93a92cf49ae
+    aura: dev-048369eb64c8
     by: RyanTheTide
-    date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261213-mesa1427-secondary.md
-    kernel: 3ab95c81a636
-    note: Borealis 07d1abe6e6 passed 300 iterations each of the shared-secondary test
-      and both inline controls on M4 G16G B0.
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261214-edge-735485e6-refresh.md
+    kernel: 735485e60c8c
+    note: 'Promoted EDGE 735485e60c8c + Aura 048369eb + signed mesa-aurora 26.3.0-46
+      (git-e186063e44, Borealis): Apple M4 (G16G B0) Vulkan 1.4, gpubench-rt-vk rt.rays
+      533 Mray/s (1065.45 Mray/s GPU, 1257 submits, 0 faults); 3/3 vkcube 300-frame
+      smoke PASS on promotion.'
     state: working
   gpu-rt-mesh:
     aura: dev-048369eb64c8
@@ -336,13 +347,14 @@ features:
       B), 0 faults.'
     state: working
   reboot:
-    aura: 1.0.0b19
-    date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/linux/pull/5669#issuecomment-7662058620
-    kernel: f5f6446c0265
-    note: Clean one-shot aura-try reboot into 7.3.0-trb1213b (boot_id=0cc65546, 41s)
-      and byte-identical restore to saved 7.3.0-3ab95c81a636 (boot_id=fa37b394, 41s,
-      Enforcing, 0 failed).
+    aura: dev-048369eb64c8
+    by: RyanTheTide
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261214-edge-735485e6-refresh.md
+    kernel: 735485e60c8c
+    note: 'Promoted EDGE 735485e60c8c + Aura 048369eb: clean promotion reboot into
+      saved default (boot_success=1, next_entry empty, SELinux Enforcing, 0 failed
+      units, 0 dmesg faults).'
     state: working
   s2idle:
     aura: dev-048369eb64c8
@@ -412,14 +424,13 @@ features:
       row (speakerguardd#375): https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261209-speakers-mute-fix-375.log'
     state: working
   stub-272:
-    aura: dev-b93a92cf49ae
-    by: M4-272
-    date: '2026-12-12'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261212-m4-272-saved-handoff.md
-    kernel: 3ab95c81a63636fc7fc21614102dcdc4b285e4b7
-    note: 27.2 stub and system firmware on saved Edge. Stage 2 dev-b93a92cf49ae, GPU
-      handoff v2 and 130 live PMGR offsets within the restore lists. Boot success
-      confirmed and no pending trial.
+    aura: dev-048369eb64c8
+    by: RyanTheTide
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261214-edge-735485e6-refresh.md
+    kernel: 735485e60c8c
+    note: 'Promoted EDGE 735485e60c8c: os-fw-version 27.2, system-fw-version 27.2,
+      Stage 1 1.0.0b20-179-gb8c198bd, Stage 2 dev-048369eb64c8, boot_success=1, trial=none.'
     state: working
   tb-display-tunnel:
     by: RyanTheTide
