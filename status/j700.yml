@@ -134,7 +134,9 @@ features:
       The saved default was restored. The run covered boot and display on 26.6.2.
       Sleep remains unverified. The 27.2 diagnostic trials with AVE DART disabled
       reached SSH but the DCP crashed and display binding failed with -19. See the
-      stub-272 evidence for the two diagnostic runs. Earlier 26.6.2 result at https://github.com/aurora-silicon/linux/pull/5017#issuecomment-7594262167'
+      stub-272 evidence for the two diagnostic runs. Earlier 26.6.2 result at https://github.com/aurora-silicon/linux/pull/5017#issuecomment-7594262167.
+      KWin 6.8.2 could not select six additional scaled modes on the Fedora 44 kernel.
+      Mode selection details at https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261213-kwin-hidpi-selection.md'
     state: working
   display-audio:
     aura: 1.0.0b19
