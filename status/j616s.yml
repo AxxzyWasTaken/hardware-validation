@@ -594,7 +594,7 @@ features:
   wifi:
     aura: dev-b8c198bdd3c1
     date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261213-edge-c12131846-421d31d2.md
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261213-edge-p12132131-421d31d2.md
     kernel: 421d31d215d7
     note: EDGE cut c12131846-421d31d2 guarded one-shot
     state: working
