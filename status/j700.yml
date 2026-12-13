@@ -10,13 +10,13 @@ features:
       top choice in 16/16 cases with median host latency 1043.6 us.
     state: working
   av1:
-    aura: dev-b8c198bdd3c1
+    aura: dev-048369eb64c8
     by: RyanTheTide
-    date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261213-edge-453da1d9-media.md
-    kernel: 453da1d981f9f7c17c91e168274fafc9573f352f
-    note: 27.2 AVD matched all 60 synthetic 640x360 AV1 frames byte for byte against
-      the I420 reference.
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261214-edge-735485e6-media.md
+    kernel: 735485e60c8cc28bd195ea846793cd54a53c916c
+    note: 27.2 Hardware AV1 decode matched the I420 reference byte for byte on all
+      60 synthetic frames.
     state: working
   battery:
     aura: dev-048369eb64c8
@@ -76,13 +76,13 @@ features:
       passed, including clearing on stop. The optional dot overlapped the GNOME clock.'
     state: working
   camera:
-    aura: dev-b8c198bdd3c1
+    aura: dev-048369eb64c8
     by: RyanTheTide
-    date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261213-edge-453da1d9-capture.md
-    kernel: 453da1d981f9f7c17c91e168274fafc9573f352f
-    note: 27.2 ISP delivered 30 consecutive frames numbered 0–29 at 3110400 bytes
-      each. Capture and activity checked. No picture or indicator visibility assessment.
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261214-edge-735485e6-media.md
+    kernel: 735485e60c8cc28bd195ea846793cd54a53c916c
+    note: 27.2 The ISP returned frames 0–29 in sequence at 3110400 bytes per frame.
+      All frames were discarded. No image quality assessment.
     state: working
   capture-privacy-overlay:
     aura: dev-b8c198bdd3c1
@@ -141,14 +141,14 @@ features:
       25G83. No wireless wake test.
     state: working
   display:
-    aura: dev-b8c198bdd3c1
+    aura: dev-048369eb64c8
     by: RyanTheTide
-    date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261213-edge-453da1d9-capture.md
-    kernel: 453da1d981f9f7c17c91e168274fafc9573f352f
-    note: 27.2 DRM framebuffer present in 95/95 samples with 75 set changes. Brightness
-      read back at 24, 38, 34 and 38. Restored disabled at zero brightness. DCP counter
-      stayed zero. No visual check.
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261214-edge-735485e6-media.md
+    kernel: 735485e60c8cc28bd195ea846793cd54a53c916c
+    note: 27.2 Internal CRTC 47 active. A framebuffer was present in 95/95 samples
+      with 75 changes. Fixed levels 24, 38, 34 and 38 read back. Automatic brightness
+      restored.
     state: working
   display-audio:
     aura: dev-048369eb64c8
@@ -228,13 +228,13 @@ features:
       brightness keys passed. Pressure-sensitive clicking was not tested.
     state: working
   jpeg:
-    aura: dev-b8c198bdd3c1
+    aura: dev-048369eb64c8
     by: RyanTheTide
-    date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261213-edge-453da1d9-media.md
-    kernel: 453da1d981f9f7c17c91e168274fafc9573f352f
-    note: 27.2 Both JPEG engines produced identical encoded and decoded sequences
-      for 15 frames. Software decode differed by at most one code value per channel.
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261214-edge-735485e6-media.md
+    kernel: 735485e60c8cc28bd195ea846793cd54a53c916c
+    note: 27.2 Both engines returned the same encoded and decoded sequences on 15
+      frames. Maximum difference from software decode was one sample unit.
     state: working
   mic-lid-disconnect:
     aura: dev-b8c198bdd3c1
@@ -248,13 +248,13 @@ features:
       No audio was captured.
     state: working
   mics:
-    aura: dev-b8c198bdd3c1
+    aura: dev-048369eb64c8
     by: RyanTheTide
-    date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261213-edge-453da1d9-capture.md
-    kernel: 453da1d981f9f7c17c91e168274fafc9573f352f
-    note: 27.2 Processed SGV2 HQ default with LP source hidden. 48000 samples at -53.47
-      dBFS. Capture activity only. No acoustic assessment.
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261214-edge-735485e6-media.md
+    kernel: 735485e60c8cc28bd195ea846793cd54a53c916c
+    note: 27.2 Processed SGV2 input supplied 48000 samples at −52.88 dBFS. Microphone
+      activity returned to idle after individual and combined capture.
     state: working
   nfc:
     aura: dev-048369eb64c8
@@ -303,13 +303,13 @@ features:
       0 limits were 4044, 3144 and 4044 MHz. Restored balanced.
     state: working
   prores:
-    aura: dev-b8c198bdd3c1
+    aura: dev-048369eb64c8
     by: RyanTheTide
-    date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261213-edge-453da1d9-media.md
-    kernel: 453da1d981f9f7c17c91e168274fafc9573f352f
-    note: 27.2 Single 640x360 decode and encode plus four ordered 1920x1088 HQ frames.
-      Profile 3 read back. 10-bit sequence PSNR 79.93 dB.
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261214-edge-735485e6-media.md
+    kernel: 735485e60c8cc28bd195ea846793cd54a53c916c
+    note: 27.2 Single 640×360 decode and encode passed. HQ profile 3 produced four
+      ordered 1920×1088 frames with 79.93 dB average PSNR.
     state: working
   reboot:
     aura: dev-b8c198bdd3c1
@@ -332,13 +332,13 @@ features:
       Wi-Fi ping OK at both checks.
     state: working
   scaler:
-    aura: dev-b8c198bdd3c1
+    aura: dev-048369eb64c8
     by: RyanTheTide
-    date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261213-edge-453da1d9-media.md
-    kernel: 453da1d981f9f7c17c91e168274fafc9573f352f
-    note: 27.2 NV12 30 frames in order. Y/U/V PSNR against bilinear scaling 41.84/32.59/31.10
-      dB.
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261214-edge-735485e6-media.md
+    kernel: 735485e60c8cc28bd195ea846793cd54a53c916c
+    note: 27.2 NV12 scaling returned 30/30 frames in order. Y/U/V PSNR against FFmpeg
+      bilinear scaling was 41.84/32.59/31.10 dB.
     state: working
   secure-boot:
     aura: dev-048369eb64c8
@@ -452,22 +452,22 @@ features:
       role. Cross-port charger/USB3 swap queued.
     state: working
   video:
-    aura: dev-b8c198bdd3c1
+    aura: dev-048369eb64c8
     by: RyanTheTide
-    date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261213-edge-453da1d9-media.md
-    kernel: 453da1d981f9f7c17c91e168274fafc9573f352f
-    note: 27.2 AVD matched all 60 reference frames per codec for synthetic 640x360
-      H.264, HEVC, VP9 and AV1.
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261214-edge-735485e6-media.md
+    kernel: 735485e60c8cc28bd195ea846793cd54a53c916c
+    note: 27.2 AVD matched all 60 reference frames for each of H.264, HEVC, VP9 and
+      AV1 at 640×360.
     state: working
   video-enc:
-    aura: dev-b8c198bdd3c1
+    aura: dev-048369eb64c8
     by: RyanTheTide
-    date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261213-edge-453da1d9-media.md
-    kernel: 453da1d981f9f7c17c91e168274fafc9573f352f
-    note: 27.2 AVE H.264 and HEVC outputs decoded to 4 and 30 frames each. MCTF passed
-      three 30-frame runs. No SError in these trials.
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261214-edge-735485e6-media.md
+    kernel: 735485e60c8cc28bd195ea846793cd54a53c916c
+    note: 27.2 AVE H.264 and HEVC outputs each decoded to 4 and 30 complete frames.
+      MCTF completed three 30-frame runs.
     state: working
   wake-on-lan:
     aura: dev-b8c198bdd3c1
