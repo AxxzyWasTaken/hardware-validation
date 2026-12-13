@@ -189,10 +189,10 @@ features:
   gpu:
     aura: dev-b93a92cf49ae
     date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/mesa/pull/2446#issuecomment-7661480749
+    evidence: https://github.com/aurora-silicon/aurora-lily/pull/166#issuecomment-7663096428
     kernel: 876e1144deec
-    note: 'Exact-head mesa#2446 (0cd71950f493 vs 09ae90972920) G16S B1 layered/MSAA
-      CTS A/B: 26/28 Pass (2 NotSupported), 0 diffs/dmesg.'
+    note: 'Exact-head aurora-lily#166 (09ae33191789 vs cdfdd475578e) G16S B1 Borealis
+      Vulkan A/B: gemma4:: 54->57/57 PASS (0 fail/GPU faults/dmesg).'
     state: working
   gpu-rt-mesh:
     aura: dev-b93a92cf49ae
