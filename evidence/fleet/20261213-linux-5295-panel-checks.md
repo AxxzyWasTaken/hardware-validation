@@ -18,7 +18,7 @@ The automatic pill outline on K114s and the U-shaped notch outline on J713 showe
 
 ### J700 combined kernel
 
-An observer confirmed all eight changes on the built-in 2408 × 1506 panel. The active dot overlapped the GNOME clock text. The test covered the indicator drawn on the display. It did not establish whether a separate lamp in the bezel lit.
+An observer confirmed all eight changes on the built-in 2408 × 1506 panel. The active dot overlapped the GNOME clock text. J700 has no separate camera lamp. The default on-screen bar covers both camera and microphone. The trial device tree declares `apple,camera-indicator` and omits `apple,camera-privacy-led` on J700. The J713 control declares both properties.
 
 The 27.2 one-shot used Linux `7.3.0-aurora-privv2-neo-e4e3d8a9` (c0f8ec59 with [capture privacy v2 at 71f306d9](https://github.com/aurora-silicon/linux/pull/5295)) and Aura Stage 2 `dev-b8c198bdd3c1`. SELinux was enforcing and no units had failed. The external 1920 × 1080 display stayed attached during the check.
 
