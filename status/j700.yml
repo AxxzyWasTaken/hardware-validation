@@ -186,6 +186,7 @@ features:
     by: RyanTheTide
     date: '2026-12-13'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261213-edge-453da1d9-gpu.md
+    issue: https://github.com/aurora-silicon/linux/issues/5996
     kernel: 453da1d981f9f7c17c91e168274fafc9573f352f
     note: 27.2 API smoke 8/8 and mesh 2/2 passed. Missing rayQuery prevented the ray
       benchmark. https://github.com/aurora-silicon/linux/issues/5996
