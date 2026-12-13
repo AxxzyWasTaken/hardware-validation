@@ -54,11 +54,13 @@ features:
     note: Bluetooth powered, 13 devices discovered in 5 s scan, 0 HCI errors
     state: working
   boot:
-    date: '2026-12-10'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261210-kernel-aurora-58-refresh.log
-    kernel: 7.3.0-58.fc44.aurora.aarch64
-    note: 'kernel-aurora 7.3.0-58 (boot be5b532f): SELinux Enforcing, 0 failed units,
-      Apple SoC Watchdog 60 s'
+    aura: dev-b8c198bdd3c1
+    by: RyanTheTide
+    date: '2026-12-13'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261213-edge-453da1d9-boot.md
+    kernel: 453da1d981f9f7c17c91e168274fafc9573f352f
+    note: 27.2 saved boot reached GNOME with SELinux enforcing, zero failed units
+      and no next entry. Eight USB errors and one unmatched DCP service logged.
     state: working
   cam-privacy-led:
     by: RyanTheTide
@@ -86,11 +88,13 @@ features:
       eDP scanout PASS all eight states'
     state: working
   cpu-info:
-    date: '2026-12-10'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261210-kernel-aurora-58-refresh.log
-    kernel: 7.3.0-58.fc44.aurora.aarch64
-    note: 'all 6 CPUs (0-5) online: P-cluster (cpus 0,5) 744-4044 MHz, E-cluster (cpus
-      1-4) 816-2424 MHz'
+    aura: dev-b8c198bdd3c1
+    by: RyanTheTide
+    date: '2026-12-13'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261213-edge-453da1d9-boot.md
+    kernel: 453da1d981f9f7c17c91e168274fafc9573f352f
+    note: 27.2 with six CPUs online. Policy 0 on CPUs 0 and 5 reports 4044 MHz maximum.
+      Policy 1 on CPUs 1–4 reports 2424 MHz maximum.
     state: working
   cpufreq:
     date: '2026-12-10'
@@ -253,10 +257,13 @@ features:
       PASS'
     state: working
   perf-pmu:
-    date: '2026-12-10'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261210-kernel-aurora-58-refresh.log
-    kernel: 7.3.0-58.fc44.aurora.aarch64
-    note: perf stat cycles + instructions counted on both P (cpu0) and E (cpu4) clusters
+    aura: dev-b8c198bdd3c1
+    by: RyanTheTide
+    date: '2026-12-13'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261213-edge-453da1d9-boot.md
+    kernel: 453da1d981f9f7c17c91e168274fafc9573f352f
+    note: 27.2 with nonzero hardware cycles and instructions for a pinned hash workload
+      on each of six CPUs.
     state: working
   power-profiles:
     aura: 1.0.0b20-gfaaeed17
@@ -327,11 +334,13 @@ features:
     note: apple_pmp (6 temps) + macsmc_hwmon (92 temps) + macsmc_battery hwmon live
     state: working
   sme:
-    date: '2026-12-10'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261210-kernel-aurora-58-refresh.log
-    kernel: 7.3.0-58.fc44.aurora.aarch64
-    note: A18 Pro SME/SME2 reported in /proc/cpuinfo; kernel default streaming vector
-      length 64 bytes
+    aura: dev-b8c198bdd3c1
+    by: RyanTheTide
+    date: '2026-12-13'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261213-edge-453da1d9-boot.md
+    kernel: 453da1d981f9f7c17c91e168274fafc9573f352f
+    note: 27.2 with SME and SME2 on all six CPUs. Each verified 64-byte vectors, 17
+      tiles, 4352 FMOPA values and 1088 ZT0 bytes.
     state: working
   speakers:
     by: RyanTheTide
@@ -344,14 +353,12 @@ features:
       Earlier row: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261210-kernel-aurora-58-refresh.log'
     state: working
   stub-272:
-    aura: 1.0.0b20-143-geadee9eb
+    aura: dev-b8c198bdd3c1
     by: RyanTheTide
-    date: '2026-12-12'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261212-aura-800-27-2-display-handoff.md
-    kernel: e5ba1cbb1dd9
-    note: Both os-fw-version and system-fw-version report 27.2 (mBoot-20457.41.3).
-      The trial reached SSH with AVE DART omitted. Linux DCP crashed and display binding
-      failed with -19. This row covers the two firmware versions only.
+    date: '2026-12-13'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261213-edge-453da1d9-boot.md
+    kernel: 453da1d981f9f7c17c91e168274fafc9573f352f
+    note: Both firmware fields reported 27.2 on the saved boot. Both DCP devices bound.
     state: working
   touchid-external:
     by: RyanTheTide
