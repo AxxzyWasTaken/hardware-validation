@@ -15,3 +15,5 @@ These checks cover capture state only. Indicator visibility, the physical camera
 The keyboard, multi-touch trackpad, lid and power switches and headphone jack enumerated. The fingerprint service reported one device. The ambient light sensor returned zero across eight dark samples and later returned 0.394074 lux with the panel on. No controlled light stimulus or physical input was applied.
 
 This run used the [saved 27.2 boot](20261213-edge-453da1d9-boot.md) with Linux 453da1d981f9 and Aura b8c198bdd3c1 on 13 December 2026.
+
+For the independent 26.6.2 trial of Linux #5992 with stock KWin, see [internal display mode selection](20261213-kwin-hidpi-selection.md). The 27.2 capture above did not exercise those six modes.
