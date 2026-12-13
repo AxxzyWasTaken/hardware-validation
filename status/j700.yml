@@ -273,14 +273,14 @@ features:
       discard counters advanced.
     state: working
   nvram:
-    aura: dev-b8c198bdd3c1
+    aura: dev-048369eb64c8
     by: RyanTheTide
-    date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261213-edge-453da1d9-nvram-lid-usb-reboot.md
-    kernel: 453da1d981f9f7c17c91e168274fafc9573f352f
-    note: On 27.2 saved boot, aurora-nvram completed /dev/mtd3 write/read/delete round-trip
-      on a temporary key and confirmed VariableNotFound after delete. Startup-disk
-      switching untested.
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261214-edge-735485e6-platform.md
+    kernel: 735485e60c8cc28bd195ea846793cd54a53c916c
+    note: 27.2 aurora-nvram 0.2.5-aurora.1 completed /dev/mtd3 write, readback and
+      delete round-trip on system:aurora-hv-test and confirmed VariableNotFound after
+      delete. Startup-disk switching untested.
     state: working
   perf-pmu:
     aura: dev-048369eb64c8
@@ -310,14 +310,14 @@ features:
       ordered 1920×1088 frames with 79.93 dB average PSNR.
     state: working
   reboot:
-    aura: dev-b8c198bdd3c1
+    aura: dev-048369eb64c8
     by: RyanTheTide
-    date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261213-edge-453da1d9-nvram-lid-usb-reboot.md
-    kernel: 453da1d981f9f7c17c91e168274fafc9573f352f
-    note: On 27.2 saved boot, plain reboot returned cleanly to desktop in 40 s (boot_success=1,
-      Enforcing, 0 failed units) and Apple SoC Watchdog (/dev/watchdog0, 60 s) is
-      active. Cold power-off/on queued.
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261214-edge-735485e6-platform.md
+    kernel: 735485e60c8cc28bd195ea846793cd54a53c916c
+    note: 27.2 Plain reboot onto promoted EDGE reached GNOME in 41 s (boot_success=1,
+      Enforcing, 0 failed units, 0 kernel errors) with Apple SoC Watchdog active (60
+      s). Cold power-off/on queued.
     state: working
   s2idle:
     aura: dev-048369eb64c8
@@ -348,14 +348,14 @@ features:
       off and UEFI Secure Boot off. No rejection test.
     state: partial
   sensors-aop:
-    aura: dev-b8c198bdd3c1
+    aura: dev-048369eb64c8
     by: RyanTheTide
-    date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261213-edge-453da1d9-light.md
-    kernel: 453da1d981f9f7c17c91e168274fafc9573f352f
-    note: On 27.2 the AOP ambient light sensor returned 228 samples. Median light
-      fell from 21.17 to 6.66 lux and recovered to 20.39 lux. Panel brightness held
-      at 525. Calibration and automatic brightness remain untested.
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261214-edge-735485e6-platform.md
+    kernel: 735485e60c8cc28bd195ea846793cd54a53c916c
+    note: 27.2 aop-sensors-als (iio_aop_als) returned 0 lux in 8/8 dark readings post-s2idle/deep
+      and nonzero readings when panel lit (1.576299 and 0.588798 lux). Daylight shade
+      and auto-brightness queued.
     state: working
   sep:
     aura: dev-048369eb64c8
@@ -385,14 +385,14 @@ features:
       4352 FMOPA values and 1088 bytes of ZT0.
     state: working
   speakers:
-    aura: dev-b8c198bdd3c1
+    aura: dev-048369eb64c8
     by: RyanTheTide
-    date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261213-edge-453da1d9-platform.md
-    kernel: 453da1d981f9f7c17c91e168274fafc9573f352f
-    note: 27.2 Silent SGV2 routing only. Three snapshots including return from both
-      sleep modes showed the default voicing sink, both output links and zero service
-      restarts. No sound played. Prior login check https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261212-speakers-login-screen.log
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261214-edge-735485e6-platform.md
+    kernel: 735485e60c8cc28bd195ea846793cd54a53c916c
+    note: 27.2 Silent SGV2 routing only. Snapshots across boot and both sleep modes
+      showed default sink sgv2.voicing.j700, both output links and zero service restarts.
+      No sound played. Prior login check https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261212-speakers-login-screen.log
     state: working
   stub-272:
     aura: dev-048369eb64c8
@@ -429,24 +429,25 @@ features:
       in all 17 closed samples and one in all 219 open samples, including both reopenings.
     state: working
   usb:
-    aura: dev-b8c198bdd3c1
+    aura: dev-048369eb64c8
     by: RyanTheTide
-    date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261213-edge-453da1d9-nvram-lid-usb-reboot.md
-    kernel: 453da1d981f9f7c17c91e168274fafc9573f352f
-    note: On 27.2 saved boot, 10 Gbps USB 3.x hub + Samsung PSSD T7 (uas), 5 Gbps
-      Plugable UD-ULTC4K dock (1 Gbps cdc_ncm Ethernet link up), and 480 Mbps USB
-      2.0 hub + Titan Security Key v2 enumerated cleanly.
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261214-edge-735485e6-platform.md
+    kernel: 735485e60c8cc28bd195ea846793cd54a53c916c
+    note: 27.2 10 Gbps USB 3.x hub + Samsung PSSD T7, 5 Gbps Plugable UD-ULTC4K dock
+      (Ethernet + audio), and 480 Mbps USB 2.0 hub + Titan Security Key v2 enumerated;
+      dock unplug and MSI hub hot-plug/unplug clean with 0 over-current or sleep USB
+      errors.
     state: working
   usb-pd:
-    aura: dev-b8c198bdd3c1
+    aura: dev-048369eb64c8
     by: RyanTheTide
-    date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261213-edge-453da1d9-nvram-lid-usb-reboot.md
-    kernel: 453da1d981f9f7c17c91e168274fafc9573f352f
-    note: On 27.2 saved boot, typec/port0 active in sink/host PD role (usb_pd=yes,
-      AC online 100%, DP Alt Mode SVID ff01) and typec/port1 active in source/host
-      role. Cross-port charger/USB3 swap queued.
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261214-edge-735485e6-platform.md
+    kernel: 735485e60c8cc28bd195ea846793cd54a53c916c
+    note: '27.2 Both Type-C ports active: port0 sink/host PD with DP Alt Mode and
+      AC online 135/135 GPU-load samples (1.29-4.23 W, 100% Full); port1 active partner
+      before tether cabling. Cross-port charger swap queued.'
     state: working
   video:
     aura: dev-048369eb64c8
