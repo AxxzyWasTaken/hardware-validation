@@ -222,11 +222,10 @@ features:
     aura: dev-b8c198bdd3c1
     by: RyanTheTide
     date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261213-edge-453da1d9-nvram-lid-usb-reboot.md
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261213-edge-453da1d9-input-lid.md
     kernel: 453da1d981f9f7c17c91e168274fafc9573f352f
-    note: On 27.2 saved boot, libinput enumerated Apple MTP keyboard, Apple MTP multi-touch,
-      Apple SMC power/lid events, and Headphone Jack. Interactive typing and trackpad
-      gesture check queued.
+    note: 27.2 saved boot. Typing, deletion, click, drag, two-finger scrolling and
+      brightness keys passed. Pressure-sensitive clicking was not tested.
     state: working
   jpeg:
     aura: dev-b8c198bdd3c1
@@ -241,12 +240,12 @@ features:
     aura: dev-b8c198bdd3c1
     by: RyanTheTide
     date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261213-edge-453da1d9-nvram-lid-usb-reboot.md
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261213-edge-453da1d9-input-lid.md
     kernel: 453da1d981f9f7c17c91e168274fafc9573f352f
-    note: On 27.2 saved boot with packaged speakerguardd-v2 0.75, synthetic uinput
-      SW_LID close removed sgv2.mic.j700 and sgv2.mic.j700.in (Internal Mic Jack off)
-      and reopen restored sgv2.mic.j700 as default source. Physical lid hardware check
-      queued.
+    note: 27.2, two physical lid cycles. The mic switch turned off and the processed
+      source disappeared in all 17 closed samples. The switch was on and the processed
+      source was the default in all 219 open samples. The raw node stayed listed.
+      No audio was captured.
     state: working
   mics:
     aura: dev-b8c198bdd3c1
@@ -416,22 +415,24 @@ features:
       ID driver tracked in https://github.com/aurora-silicon/linux/issues/4426.
     state: untested
   touchid-internal:
-    aura: 1.0.0b19
+    aura: dev-b8c198bdd3c1
     by: RyanTheTide
-    date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261206-touchid.log
-    kernel: f5f6446c0265
-    note: fprintd verify-match on the SEP sensor (Ryan, 09:08)
+    date: '2026-12-13'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261213-edge-453da1d9-input-lid.md
+    kernel: 453da1d981f9f7c17c91e168274fafc9573f352f
+    note: 27.2, built-in reader with an existing enrolment. After the first password
+      unlock and relock, an unenrolled finger was rejected. The enrolled finger unlocked
+      the session and authenticated sudo -k true. No new enrolment or external reader
+      test.
     state: working
   touchid-lid-disable:
     aura: dev-b8c198bdd3c1
     by: RyanTheTide
     date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261213-edge-453da1d9-nvram-lid-usb-reboot.md
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261213-edge-453da1d9-input-lid.md
     kernel: 453da1d981f9f7c17c91e168274fafc9573f352f
-    note: 'On 27.2 saved boot, synthetic uinput SW_LID close caused fprintd to remove
-      apple-sep (No devices available) and reopen re-probed cleanly (error: none,
-      3 enrolled fingers loaded). Physical lid hardware check queued.'
+    note: 27.2, two physical lid cycles without suspend. fprintd reported no reader
+      in all 17 closed samples and one in all 219 open samples, including both reopenings.
     state: working
   usb:
     aura: dev-b8c198bdd3c1
