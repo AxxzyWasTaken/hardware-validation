@@ -94,15 +94,15 @@ features:
     aura: dev-b93a92cf49ae
     date: '2026-12-13'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/cbeee14d52b799dd5501cf89aae7da4cc4d0688c/evidence/j473/20261213-gnome-msi-dp.md
+    issue: https://github.com/aurora-silicon/linux/issues/5973
     kernel: a83e69cc592b
-    note: 27.2. GNOME selected MPG 325CQRXF on USB-C DP and restored active, configured
-      and saved outputs. The same sink instance then passed 6 s of stereo silence
-      over 142 cycles with 2,560 frames of observed ALSA margin. An earlier 620 s
-      run recorded 14,533 cycles without errors, clock recovery, position jumps or
-      jack/ELD events. ALSA advanced 28,800,000 frames in 600.000727 s. Earlier a384e81f
-      tests verified DP and HDMI switching and 618 clean seconds each. Digital silence
-      only.
-    state: working
+    note: 27.2. On this saved kernel GNOME selected and restored MPG 325CQRXF on USB-C
+      DP. A 620 s silent run recorded 14,533 cycles without errors and 28,800,000
+      frames in 600.000727 s. DP and HDMI previously passed 618 s each on a384e81f.
+      Later on a83e69cc display power-off hit a NULL PCM runtime in snd_pcm_pre_stop,
+      blocking WirePlumber and the desktop. See linux#5973. Recovery and a patched
+      power-off check are pending.
+    state: partial
   egpu:
     aura: 1.0.0b19
     date: '2026-12-08'
