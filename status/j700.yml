@@ -28,22 +28,22 @@ features:
       to 100% under automatic charge control.
     state: working
   bench-cpu:
-    aura: dev-b8c198bdd3c1
+    aura: dev-048369eb64c8
     by: RyanTheTide
-    date: '2026-12-13'
-    evidence: https://browser.geekbench.com/v6/cpu/19591338
-    kernel: 453da1d981f9f7c17c91e168274fafc9573f352f
-    note: 27.2 on AC in balanced mode. Geekbench 6.7.1 CPU completed all 32 workloads.
-      Browser returned HTTP 403 on score retrieval.
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261214-edge-735485e6-bench.md
+    kernel: 735485e60c8cc28bd195ea846793cd54a53c916c
+    note: 27.2 Geekbench 6.7.1 CPU on AC in balanced mode after two quiet minutes.
+      All 32 workloads completed. https://browser.geekbench.com/v6/cpu/19592850
     state: working
   bench-gpu:
-    aura: dev-b8c198bdd3c1
+    aura: dev-048369eb64c8
     by: RyanTheTide
-    date: '2026-12-13'
-    evidence: https://browser.geekbench.com/v6/compute/7014449
-    kernel: 453da1d981f9f7c17c91e168274fafc9573f352f
-    note: 27.2 Vulkan and OpenCL each completed 8/8 Geekbench workloads. OpenCL https://browser.geekbench.com/v6/compute/7014450.
-      Score retrieval returned HTTP 403 for both.
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261214-edge-735485e6-bench.md
+    kernel: 735485e60c8cc28bd195ea846793cd54a53c916c
+    note: 27.2 Geekbench 6.7.1 on Apple A18 Pro. Eight workloads each. Vulkan https://browser.geekbench.com/v6/compute/7014889
+      and OpenCL https://browser.geekbench.com/v6/compute/7014895
     state: working
   bluetooth:
     aura: dev-b8c198bdd3c1
