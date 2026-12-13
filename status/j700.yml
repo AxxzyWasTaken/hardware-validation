@@ -71,10 +71,13 @@ features:
       off, relight re-arms, uncovered 0; eyes on the panel still to do'
     state: partial
   camera:
-    date: '2026-12-10'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261210-kernel-aurora-58-refresh.log
-    kernel: 7.3.0-58.fc44.aurora.aarch64
-    note: apple-isp /dev/video0 v4l2-ctl 10-frame mmap capture PASS (0 ISP/DART faults)
+    aura: dev-b8c198bdd3c1
+    by: RyanTheTide
+    date: '2026-12-13'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261213-edge-453da1d9-capture.md
+    kernel: 453da1d981f9f7c17c91e168274fafc9573f352f
+    note: 27.2 ISP delivered 30 consecutive frames numbered 0–29 at 3110400 bytes
+      each. Capture and activity checked. No picture or indicator visibility assessment.
     state: working
   capture-privacy-overlay:
     aura: 1.0.0b19
@@ -132,20 +135,14 @@ features:
       0 oops)'
     state: working
   display:
-    date: '2026-12-10'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261210-kernel-aurora-58-refresh.log
-    kernel: 7.3.0-58.fc44.aurora.aarch64
-    note: 'eDP-1 connected, single mode 2408x1506@60 Hz (crtc-0 active), 0 notch dmesg
-      lines. Linux #5017 exact 5d2e20eadb5efb369ac6899fe370e54221c3c99a on firmware
-      26.6.2: the exact kernel and its own DT booted for a one-shot trial. The internal
-      panel worked and both display processors bound. ANE, AVE and ISP bound, and
-      Vulkan used the A18 Pro GPU. Zero GPU faults, oops, WARN or firmware refusals.
-      The saved default was restored. The run covered boot and display on 26.6.2.
-      Sleep remains unverified. The 27.2 diagnostic trials with AVE DART disabled
-      reached SSH but the DCP crashed and display binding failed with -19. See the
-      stub-272 evidence for the two diagnostic runs. Earlier 26.6.2 result at https://github.com/aurora-silicon/linux/pull/5017#issuecomment-7594262167.
-      KWin 6.8.2 could not select six additional scaled modes on the Fedora 44 kernel.
-      Mode selection details at https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261213-kwin-hidpi-selection.md'
+    aura: dev-b8c198bdd3c1
+    by: RyanTheTide
+    date: '2026-12-13'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261213-edge-453da1d9-capture.md
+    kernel: 453da1d981f9f7c17c91e168274fafc9573f352f
+    note: 27.2 DRM framebuffer present in 95/95 samples with 75 set changes. Brightness
+      read back at 24, 38, 34 and 38. Restored disabled at zero brightness. DCP counter
+      stayed zero. No visual check.
     state: working
   display-audio:
     aura: 1.0.0b19
@@ -235,11 +232,13 @@ features:
       sgv2.mic.j700 from PipeWire; open restores it as default source'
     state: working
   mics:
-    date: '2026-12-10'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261210-kernel-aurora-58-refresh.log
-    kernel: 7.3.0-58.fc44.aurora.aarch64
-    note: AppleJ700Mic hpai (card 0,0) 1 s 48 kHz capture PASS (48000 samples, RMS
-      -70.8 dBFS, WAV deleted)
+    aura: dev-b8c198bdd3c1
+    by: RyanTheTide
+    date: '2026-12-13'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261213-edge-453da1d9-capture.md
+    kernel: 453da1d981f9f7c17c91e168274fafc9573f352f
+    note: 27.2 Processed SGV2 HQ default with LP source hidden. 48000 samples at -53.47
+      dBFS. Capture activity only. No acoustic assessment.
     state: working
   nfc:
     aura: dev-b8c198bdd3c1
