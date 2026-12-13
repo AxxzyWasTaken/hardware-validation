@@ -468,14 +468,14 @@ features:
       MCTF completed three 30-frame runs.
     state: working
   wake-on-lan:
-    aura: dev-b8c198bdd3c1
+    aura: dev-048369eb64c8
     by: RyanTheTide
-    date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261213-edge-453da1d9-radio-wowlan-6ghz.md
-    kernel: 453da1d981f9f7c17c91e168274fafc9573f352f
-    note: On 27.2 with radio fw 25G83, UDP port 9 magic packet woke J700 from deep
-      sleep in 0.475 s (SMC wake record wifibt, firmware reason 0, suspend_stats 3->4
-      fail 0). Pre-test wowlan config restored.
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261214-edge-735485e6-wowlan.md
+    kernel: 735485e60c8cc28bd195ea846793cd54a53c916c
+    note: 27.2 radio fw 25G83. UDP port 9 magic packet woke J700 from deep sleep in
+      0.531 s kernel / 1.361 s ping (SMC.OutboxNotEmpty, MBSW wifibt, firmware reason
+      0, boot object resumes 0->1, suspend_stats 0->1 fail 0).
     state: working
   wifi:
     aura: dev-048369eb64c8
