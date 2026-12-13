@@ -9,8 +9,8 @@
 | Boot to desktop (default cmdline) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261213-edge-453da1d9-boot.md) |
 | On the 27.2 stub (stub + system firmware upgraded) | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261213-edge-453da1d9-boot.md) |
 | Internal display + brightness | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261213-edge-453da1d9-capture.md) |
-| External display (USB-C/TB/HDMI) | [❌](https://github.com/aurora-silicon/linux/issues/5998) |
-| Audio over HDMI / DisplayPort (incl. multichannel) | [⚠️](https://github.com/aurora-silicon/linux/issues/5998) |
+| External display (USB-C/TB/HDMI) | [⚠️](https://github.com/aurora-silicon/linux/issues/6019) |
+| Audio over HDMI / DisplayPort (incl. multichannel) | [⚠️](https://github.com/aurora-silicon/linux/issues/4621) |
 | HDCP 2.2 on external outputs (DRM Content Protection reaches Enabled; Type 1 where the sink supports it) | [⚠️](https://github.com/aurora-silicon/linux/issues/4990) |
 | GPU full clocks + GL/Vulkan | [✅](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261213-edge-453da1d9-soak.md) |
 | GPU hardware ray tracing + mesh shading (Vulkan ray query / mesh shader) | [⚠️](https://github.com/aurora-silicon/linux/issues/5996) |
@@ -64,9 +64,9 @@
 
 ## Not working / partial
 
-- ❌ **j700** External display (USB-C/TB/HDMI): On 27.2 the rear USB-C port entered native DP Alt Mode with a Plugable UD-ULTC4K. DP-1 stayed disconnected after five retries (-19). The internal panel remained active. DisplayLink was untested. The MSI display previously ran at 2560x1440 144 Hz over USB-C DP on f5f6446c0265 (2026-12-06). (https://github.com/aurora-silicon/linux/issues/5998)
-- ⚠️ **j700** Audio over HDMI / DisplayPort (incl. multichannel): 27.2. ALSA enumerated USBC card 8 device 0. DP-1 stayed disconnected, so no PCM or sink output was tested. Earlier MSI line-out capture passed on f5f6446c0265 (2026-12-06, naming issue #4621). (https://github.com/aurora-silicon/linux/issues/5998)
-- ⚠️ **j700** HDCP 2.2 on external outputs (DRM Content Protection reaches Enabled; Type 1 where the sink supports it): 27.2. SEP endpoint present. DP-1 reported Undesired and Type 0 twice. The disconnected route (#5998) prevented a protection request or negotiation. (https://github.com/aurora-silicon/linux/issues/4990)
+- ⚠️ **j700** External display (USB-C/TB/HDMI): 27.2, Linux #6005 trial. Acer over USB-C DP Alt Mode at 1920×1080, 180 Hz. Edges, pointer and HDR passed. SDR looked washed out across every monitor colour preset tested. Cause unknown. Saved 453da1d981f9 still showed DP-1 disconnected. (https://github.com/aurora-silicon/linux/issues/6019)
+- ⚠️ **j700** Audio over HDMI / DisplayPort (incl. multichannel): 27.2, Linux #6005. The USB-C audio device enumerated and DP-1 carried video. Playback and monitor naming remain unverified on this kernel. Earlier MSI line-out capture passed on f5f6446c0265. (https://github.com/aurora-silicon/linux/issues/4621)
+- ⚠️ **j700** HDCP 2.2 on external outputs (DRM Content Protection reaches Enabled; Type 1 where the sink supports it): 27.2, Linux #6005. DP-1 connected and enabled on the Acer, Content Protection Undesired and Type 0 on both checks. No negotiation requested. (https://github.com/aurora-silicon/linux/issues/4990)
 - ⚠️ **j700** GPU hardware ray tracing + mesh shading (Vulkan ray query / mesh shader): 27.2 API smoke 8/8 and mesh 2/2 passed. Missing rayQuery prevented the ray benchmark. https://github.com/aurora-silicon/linux/issues/5996 (https://github.com/aurora-silicon/linux/issues/5996)
 - ⚠️ **j700** Secure boot chain: signed Stage 2 + UEFI Secure Boot + signed UKI + lockdown (unsigned or tampered pieces refused): The saved 27.2 installation reported five measurements in advisory mode only. Stage 1 enforcement and UEFI Secure Boot were off, with lockdown set to none. The earlier enforcing trial at https://github.com/aurora-silicon/aura/pull/710 used different software and owner keys. No enforcement was demonstrated on this build. (https://github.com/aurora-silicon/aurora-platform/issues/57)
 - ⚠️ **j700** Camera privacy indicator LED: linux#5295 draft (head before the camera-route commit; Neo route unchanged): camera/main/LP mic gated on a confirmed present (GNOME + sway), revoke on panel off, relight re-arms, uncovered 0; eyes on the panel still to do (https://github.com/aurora-silicon/linux/pull/5295)
