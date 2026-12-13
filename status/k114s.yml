@@ -621,14 +621,16 @@ features:
       Touch ID driver tracked in https://github.com/aurora-silicon/linux/issues/4426.
     state: untested
   touchid-internal:
-    aura: 1.0.0b19
-    by: RyanTheTide
-    date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261206-touchid.log
-    issue: https://github.com/aurora-silicon/linux/issues/4684
-    kernel: f5f6446c0265
-    note: 'GNOME lock screen unlocked with Touch ID (Ryan); a CLI verify error is
-      tracked in #4684'
+    aura: 048369eb64c8
+    by: MAC-K114S
+    date: '2026-12-14'
+    evidence: evidence/k114s/20261214-touchid-735485e6.log
+    kernel: 735485e60c8c
+    note: 'Saved EDGE 735485e6 + Stage 2 048369eb: SEP_OK (+S2IDLE_OK), fprintd active
+      with the Apple SEP sensor, 2 enrolled prints, sensor data-ready IRQ configured,
+      Touch ID unlock preflight gate passed; verify waits for the first password after
+      boot (as macOS). Live finger unlock last proven 12-06 by Ryan; re-check with
+      a finger is queued. CLI fprintd-verify error: linux#4684.'
     state: working
   touchid-lid-disable:
     aura: dev-048369eb64c8
