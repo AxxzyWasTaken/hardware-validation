@@ -68,13 +68,12 @@ features:
     aura: dev-b8c198bdd3c1
     by: RyanTheTide
     date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/a6dd822826a5d35c0f8a373153d7378c08dc29c1/evidence/fleet/20261213-linux-5295-panel-checks.md#j700-combined-kernel
-    issue: https://github.com/aurora-silicon/linux/pull/5295
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/f196744218948b3d9e724182752c18cd8ef9e890/evidence/fleet/20261213-linux-5295-panel-checks.md#j700-combined-kernel
     kernel: e4e3d8a92bf49d056b918c472a7f4de5283c4ed3
-    note: '27.2 with Linux #5295 on c0f8ec59. Observer confirmed all eight panel checks,
-      including split colours and clearing on stop. The dot overlapped the GNOME clock.
-      No separate bezel lamp confirmed.'
-    state: partial
+    note: '27.2 trial with Linux #5295 on c0f8ec59. No physical camera lamp. The default
+      on-screen bar worked for camera, microphone and both. All eight visual checks
+      passed, including clearing on stop. The optional dot overlapped the GNOME clock.'
+    state: working
   camera:
     aura: dev-b8c198bdd3c1
     by: RyanTheTide
