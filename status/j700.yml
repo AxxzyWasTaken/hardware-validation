@@ -176,13 +176,9 @@ features:
       aurora-installer#399 ESP check.
     state: untested
   gpu:
-    aura: dev-b8c198bdd3c1
-    by: RyanTheTide
     date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261213-edge-453da1d9-soak.md
-    kernel: 453da1d981f9f7c17c91e168274fafc9573f352f
-    note: 27.2 GL 13083, vkmark 11776 and 1470 MHz peak. 1204 s soak with 207 workloads.
-      All 391 checks valid, 288 exact CRCs and 103 within tolerance. No GPU faults.
+    evidence: https://github.com/aurora-silicon/mesa/pull/2570#issuecomment-7665934924
+    kernel: 453da1d981f9
     state: working
   gpu-rt-mesh:
     aura: dev-b8c198bdd3c1

@@ -51,11 +51,9 @@ features:
     note: 'Saved EDGE 3ab95c81: Bluetooth controller Powered: yes.'
     state: working
   boot:
-    aura: dev-b8c198bdd3c1
     date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j713/20261213-edge-c12131407-453da1d9.md
-    kernel: 453da1d981f9
-    note: EDGE cut c12131407-453da1d9 guarded one-shot
+    evidence: https://github.com/aurora-silicon/linux/pull/5959#issuecomment-7665928710
+    kernel: ec1a6b763680
     state: working
   cam-privacy-led:
     by: RyanTheTide
@@ -180,18 +178,9 @@ features:
       including 1 iCCl. Separate ISP check against 26B123 matched 10/10.
     state: working
   gpu:
-    aura: dev-b93a92cf49ae
     date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/aurora-lily/pull/166#issuecomment-7663096428
-    kernel: 5f4aa31214b4
-    note: 'Exact-head aurora-lily#166 (09ae33191789 vs cdfdd475578e) G16G B0 Borealis
-      Vulkan A/B: gemma4:: 54->57/57 PASS (0 fail/GPU faults/dmesg). Supplemental
-      Mesa runner test on saved 3ab95c81a636, Aura dev-b93a92cf49ae passed 19/19.
-      See evidence/j713/20261213-mesa-sync-pressure.md#incomplete-json-output. On
-      the same saved kernel Mesa 2567 dense triangles passed 576/576 pairs. See evidence/j713/20261213-mesa2567-dense.md.
-      The MSAA transfer client at dd4dd78cd6af matched all 32 pairs on saved 3ab95c81a636.
-      See evidence/j713/20261213-mesa-msaa-xfer.md. Both four-client groups passed.
-      Saved 3ab95c81a636, see evidence/j713/20261213-mesa-msaa-xfer.md#four-client-synchronization-group.'
+    evidence: https://github.com/aurora-silicon/mesa/pull/2570#issuecomment-7665934924
+    kernel: 3ab95c81a636
     state: working
   gpu-rt-mesh:
     aura: dev-b93a92cf49ae
@@ -353,12 +342,9 @@ features:
       Enforcing, 0 failed).
     state: working
   s2idle:
-    aura: dev-b93a92cf49ae
     date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/linux/pull/5669#issuecomment-7662058620
-    kernel: 5f4aa31214b4
-    note: 'One-shot 7.3.0-trb1213b: rtcwake -d rtc1 -m freeze 2/2 PASS (0 fail, oops=0,
-      wifi_ping=ok, dcp_bound=3/3).'
+    evidence: https://github.com/aurora-silicon/linux/pull/5959#issuecomment-7665928710
+    kernel: ec1a6b763680
     state: working
   scaler:
     aura: dev-b93a92cf49ae

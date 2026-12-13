@@ -54,11 +54,9 @@ features:
       0 failed units.'
     state: working
   boot:
-    aura: dev-b8c198bdd3c1
     date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261213-edge-c12131407-453da1d9.md
-    kernel: 453da1d981f9
-    note: EDGE cut c12131407-453da1d9 guarded one-shot
+    evidence: https://github.com/aurora-silicon/linux/pull/5959#issuecomment-7665928710
+    kernel: ec1a6b763680
     state: working
   cam-privacy-led:
     aura: dev-13ecd872706b
@@ -188,21 +186,9 @@ features:
       missing from this existing installation.
     state: working
   gpu:
-    aura: dev-b93a92cf49ae
-    by: RyanTheTide
     date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/aurora-lily/pull/166#issuecomment-7663096428
+    evidence: https://github.com/aurora-silicon/mesa/pull/2570#issuecomment-7665934924
     kernel: 876e1144deec
-    note: 'Exact-head aurora-lily#166 (09ae33191789 vs cdfdd475578e) G16S B1 Borealis
-      Vulkan A/B: gemma4:: 54->57/57 PASS (0 fail/GPU faults/dmesg). Mesa 2567 supplemental
-      M4 Pro attachment comparison passed 864/864 pairs. https://github.com/aurora-silicon/hardware-validation/blob/229b85399f88a526d4e60acdd9114639aaa578fb/evidence/j616s/20261213-mesa2567-coverage.md#attachment-compression-controls
-      Both concurrent Mesa 1427 queue clients passed 900/900. See evidence/j616s/20261213-mesa1427-ordered.md.
-      Indexed flat colours passed 432/432 pairs. See evidence/j616s/20261213-mesa2567-coverage.md#indexed-flat-colours.
-      Signed base vertex and indirect draws passed 864/864 pairs each with default
-      settings and nosoft. See evidence/j616s/20261213-mesa2567-coverage.md#soft-fault-comparison.
-      Mixed-width triangle strips passed 864/864 pairs. See evidence/j616s/20261213-mesa2567-coverage.md#mixed-index-widths-on-triangle-strips.
-      Mesa #2568 Zink layer comparison on the same kernel reduced mismatches from
-      150/9000 to 0/9000. See evidence/j616s/20261213-mesa2568-zink.md.'
     state: working
   gpu-rt-mesh:
     aura: dev-b93a92cf49ae
@@ -402,12 +388,9 @@ features:
       Hz.'
     state: working
   s2idle:
-    aura: dev-b93a92cf49ae
     date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/linux/pull/5669#issuecomment-7662058620
-    kernel: 5f4aa31214b4
-    note: 'One-shot 7.3.0-trb1213b: rtcwake -d rtc1 -m freeze 2/2 PASS (0 fail, oops=0,
-      wifi_ping=ok, dcp_bound=3/3).'
+    evidence: https://github.com/aurora-silicon/linux/pull/5959#issuecomment-7665928710
+    kernel: ec1a6b763680
     state: working
   scaler:
     aura: dev-b93a92cf49ae
