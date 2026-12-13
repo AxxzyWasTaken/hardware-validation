@@ -19,20 +19,22 @@ features:
       the I420 reference.
     state: working
   battery:
-    date: '2026-12-10'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261210-kernel-aurora-58-refresh.log
-    kernel: 7.3.0-58.fc44.aurora.aarch64
-    note: macsmc-battery Full 100%, 38 cycles; charge_control_end_threshold 100->80
-      (read 80)->100
+    aura: dev-b8c198bdd3c1
+    by: RyanTheTide
+    date: '2026-12-13'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261213-edge-453da1d9-cpu.md
+    kernel: 453da1d981f9f7c17c91e168274fafc9573f352f
+    note: 27.2 Full on AC. Setting end threshold to 95% gave start 90% and end 95%.
+      Restored both to 100% in auto mode.
     state: working
   bench-cpu:
-    aura: 1.0.0b20-gfaaeed17
-    by: DjDeveloperr
-    date: '2026-12-10'
-    evidence: https://browser.geekbench.com/v6/cpu/19581932
-    kernel: 7.3.0+
-    note: 'Default 7.3.0+ (AC 100%, balanced): Geekbench 6.7.1 CPU PASS (rc 0); full
-      log https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261210-ane-bench-refresh.log'
+    aura: dev-b8c198bdd3c1
+    by: RyanTheTide
+    date: '2026-12-13'
+    evidence: https://browser.geekbench.com/v6/cpu/19591338
+    kernel: 453da1d981f9f7c17c91e168274fafc9573f352f
+    note: 27.2 on AC in balanced mode. Geekbench 6.7.1 CPU completed all 32 workloads.
+      Browser returned HTTP 403 on score retrieval.
     state: working
   bench-gpu:
     aura: dev-b8c198bdd3c1
@@ -93,24 +95,31 @@ features:
       Policy 1 on CPUs 1–4 reports 2424 MHz maximum.
     state: working
   cpufreq:
-    date: '2026-12-10'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261210-kernel-aurora-58-refresh.log
-    kernel: 7.3.0-58.fc44.aurora.aarch64
-    note: 'schedutil: 1-core load scales P-cluster to 3864 MHz and E-cluster to 2424
-      MHz'
+    aura: dev-b8c198bdd3c1
+    by: RyanTheTide
+    date: '2026-12-13'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261213-edge-453da1d9-cpu.md
+    kernel: 453da1d981f9f7c17c91e168274fafc9573f352f
+    note: 27.2 Pinned loads reached 4044 MHz on cores 0 and 5 and 2424 MHz on cores
+      1–4 for 58 or 59 of 60 samples each. Returned to 744 and 816 MHz respectively.
     state: working
   cpuidle:
-    date: '2026-12-10'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261210-kernel-aurora-58-refresh.log
-    kernel: 7.3.0-58.fc44.aurora.aarch64
-    note: 'apple_idle governor menu: deep idle active across all 6 CPUs (cpu0-5)'
+    aura: dev-b8c198bdd3c1
+    by: RyanTheTide
+    date: '2026-12-13'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261213-edge-453da1d9-cpu.md
+    kernel: 453da1d981f9f7c17c91e168274fafc9573f352f
+    note: 27.2 apple_idle state 1 counters advanced on all six cores over 2299 s.
+      Both idle states labelled WFI.
     state: working
   crypto-aes:
-    date: '2026-12-10'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261210-kernel-aurora-58-refresh.log
-    kernel: 7.3.0-58.fc44.aurora.aarch64
-    note: apple_aes (ctr/cbc/ecb-aes-apple-sio) selftest passed; LUKS dm-crypt root
-      active
+    aura: dev-b8c198bdd3c1
+    by: RyanTheTide
+    date: '2026-12-13'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261213-edge-453da1d9-cpu.md
+    kernel: 453da1d981f9f7c17c91e168274fafc9573f352f
+    note: 27.2 Apple SIO CTR, CBC and ECB passed kernel self-tests. No encrypted block
+      device present.
     state: working
   deep-sleep:
     aura: 1.0.0b20-gfaaeed17
@@ -267,13 +276,13 @@ features:
       on each of six CPUs.
     state: working
   power-profiles:
-    aura: 1.0.0b20-gfaaeed17
-    by: DjDeveloperr
-    date: '2026-12-10'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261210-default-730-stale-refresh.log
-    kernel: 7.3.0+
-    note: 'Default 7.3.0+ (731845f6): tuned-adm + UPower.PowerProfiles switch P-cluster
-      ceiling 4044 <-> 3144 MHz cleanly across balanced/powersave/aurora-performance'
+    aura: dev-b8c198bdd3c1
+    by: RyanTheTide
+    date: '2026-12-13'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261213-edge-453da1d9-cpu.md
+    kernel: 453da1d981f9f7c17c91e168274fafc9573f352f
+    note: 27.2 Balanced, power saver and performance read back. Policy 0 limits were
+      4044, 3144 and 4044 MHz. Policy 1 stayed at 2424 MHz. Balanced restored.
     state: working
   prores:
     aura: dev-b8c198bdd3c1
@@ -324,11 +333,13 @@ features:
     note: aop-sensors-als live via IIO (0.55 lux); J700 AOP has ALS + audio only
     state: working
   sep:
-    date: '2026-12-10'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261210-kernel-aurora-58-refresh.log
-    kernel: 7.3.0-58.fc44.aurora.aarch64
-    note: 'apple_sep ready in 1453 ms: 12 endpoints (incl. hdcp), keystore open, trusted
-      ready, /dev/hwrng 64 B read OK'
+    aura: dev-b8c198bdd3c1
+    by: RyanTheTide
+    date: '2026-12-13'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261213-edge-453da1d9-cpu.md
+    kernel: 453da1d981f9f7c17c91e168274fafc9573f352f
+    note: 27.2 SEP ready in 1452 ms with 12 endpoints and key store open. SEP random
+      generator returned 64 bytes. Boot status advisory, UEFI Secure Boot off.
     state: working
   smc:
     date: '2026-12-10'
