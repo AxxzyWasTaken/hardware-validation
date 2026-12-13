@@ -46,14 +46,14 @@ features:
       and OpenCL https://browser.geekbench.com/v6/compute/7014895
     state: working
   bluetooth:
-    aura: dev-b8c198bdd3c1
+    aura: dev-048369eb64c8
     by: RyanTheTide
-    date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261213-edge-453da1d9-bluetooth.md
-    kernel: 453da1d981f9f7c17c91e168274fafc9573f352f
-    note: On 27.2 with radio firmware 25G83, discovery found 13 fresh addresses with
-      signal readings in 5.0005 s. No HCI errors. Discovery stopped and power stayed
-      on. Pairing and audio untested.
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261214-edge-735485e6-resume.md
+    kernel: 735485e60c8cc28bd195ea846793cd54a53c916c
+    note: 27.2 radio fw 25G83. Five seconds of discovery found 22 addresses. The controller
+      stayed powered and returned to idle with no HCI errors. No pairing or audio
+      test.
     state: working
   boot:
     aura: dev-048369eb64c8
@@ -113,13 +113,13 @@ features:
       CPU. Each policy returned to minimum frequency.
     state: working
   cpuidle:
-    aura: dev-b8c198bdd3c1
+    aura: dev-048369eb64c8
     by: RyanTheTide
-    date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261213-edge-453da1d9-cpu.md
-    kernel: 453da1d981f9f7c17c91e168274fafc9573f352f
-    note: 27.2 apple_idle state 1 counters advanced on all six cores over 2299 s.
-      Both idle states labelled WFI.
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261214-edge-735485e6-resume.md
+    kernel: 735485e60c8cc28bd195ea846793cd54a53c916c
+    note: 27.2 apple_idle state 1 usage and residency advanced on all six CPUs over
+      1453 s. Both states were labelled WFI.
     state: working
   crypto-aes:
     aura: dev-048369eb64c8
@@ -131,14 +131,13 @@ features:
       measurement.
     state: working
   deep-sleep:
-    aura: dev-b8c198bdd3c1
+    aura: dev-048369eb64c8
     by: RyanTheTide
-    date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261213-edge-453da1d9-sleep.md
-    kernel: 453da1d981f9f7c17c91e168274fafc9573f352f
-    note: 27.2 Timed 46 s deep sleep returned on same boot. Success 2 to 3, failures
-      zero. Wake source NUB.SPMI0.SW3. First Wi-Fi reply after 0.230 s on radio fw
-      25G83. No wireless wake test.
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261214-edge-735485e6-resume.md
+    kernel: 735485e60c8cc28bd195ea846793cd54a53c916c
+    note: 27.2 Timed deep sleep returned after 16 s. Boot object resumes 0 to 1. PMU
+      wake source, no suspend failures. Wi-Fi first reply after 201 ms.
     state: working
   display:
     aura: dev-048369eb64c8
@@ -264,13 +263,14 @@ features:
       Enumeration only.
     state: working
   nvme:
-    aura: dev-b8c198bdd3c1
+    aura: dev-048369eb64c8
     by: RyanTheTide
-    date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261213-edge-453da1d9-sleep.md
-    kernel: 453da1d981f9f7c17c91e168274fafc9573f352f
-    note: 27.2 Both sleep cycles preserved separate 64 MiB SHA-256 readbacks. Direct
-      reads 1417.78, 1356.74 and 1369.31 MiB/s. Observed discards only.
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261214-edge-735485e6-resume.md
+    kernel: 735485e60c8cc28bd195ea846793cd54a53c916c
+    note: 27.2 Direct reads of 64 MiB at 1356.88 and 1337.44 MiB/s. Separate synced
+      files survived both sleep modes with identical SHA-256 readbacks. Flush and
+      discard counters advanced.
     state: working
   nvram:
     aura: dev-b8c198bdd3c1
@@ -322,12 +322,11 @@ features:
   s2idle:
     aura: dev-048369eb64c8
     by: RyanTheTide
-    date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261213-edge-735485e6-saved.md
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261214-edge-735485e6-resume.md
     kernel: 735485e60c8cc28bd195ea846793cd54a53c916c
-    note: 27.2 saved boot. PMU RTC freeze returned after 21 s on the same boot with
-      one additional success and no additional failures. Both displays enabled and
-      Wi-Fi ping OK at both checks.
+    note: 27.2 Timed freeze returned after 16 s. Success 1 to 2, failures zero. NVMe
+      data matched. Wi-Fi reconnected and answered after 6.589 s.
     state: working
   scaler:
     aura: dev-048369eb64c8
@@ -478,14 +477,14 @@ features:
       fail 0). Pre-test wowlan config restored.
     state: working
   wifi:
-    aura: dev-b8c198bdd3c1
+    aura: dev-048369eb64c8
     by: RyanTheTide
-    date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261213-edge-453da1d9-soak.md
-    kernel: 453da1d981f9f7c17c91e168274fafc9573f352f
-    note: 27.2 with radio fw 25G83. Associated at 5745 MHz, 4/4 replies averaging
-      1.195 ms. No new RX or TX errors. No new 6 GHz, wireless wake or Bluetooth pairing
-      result.
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261214-edge-735485e6-resume.md
+    kernel: 735485e60c8cc28bd195ea846793cd54a53c916c
+    note: 27.2 radio fw 25G83. On 5745 MHz both standalone checks after an initial
+      miss got 4/4 replies. First reply after s2idle took 6.589 s with one miss. Deep
+      sleep took 201 ms with none.
     state: working
   wifi-6ghz:
     aura: dev-b8c198bdd3c1
