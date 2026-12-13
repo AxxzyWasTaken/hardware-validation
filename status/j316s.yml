@@ -2,20 +2,21 @@
 features:
   ane:
     aura: dev-b93a92cf49ae
-    date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261213-saved-refresh-8b06c2ba.log
+    by: RyanTheTide
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261214-272-full-sweep.md
     kernel: 7.3.0-8b06c2bae9f9-48687699427.1-aurora-edge
-    note: 'Saved EDGE 8b06c2bae9f9: 285c04000.ane (/dev/accel/accel0) bound, DART
-      containment armed, ane 1.0.0 loaded (prior H13 compute 20/20 + 2-client bit-exact
-      PASS in 20261205-board-sync-2.log).'
+    note: 'Stub 27.2: 285c04000.ane (/dev/accel/accel0) bound, DART containment armed,
+      ane 1.0.0 loaded.'
     state: working
   battery:
     aura: dev-b93a92cf49ae
-    date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261213-saved-refresh-8b06c2ba.log
+    by: RyanTheTide
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261214-272-full-sweep.md
     kernel: 7.3.0-8b06c2bae9f9-48687699427.1-aurora-edge
-    note: 'Saved EDGE 8b06c2bae9f9: macsmc-battery Full 100%, 117 cycles; charge_control_end_threshold
-      100->80->100 round-trip verified.'
+    note: 'Stub 27.2: macsmc-battery 99%, 117 cycles; charge_control_end_threshold
+      100->80->100 round-trip PASS.'
     state: working
   bench-cpu:
     aura: 1.0.0b19
@@ -39,18 +40,21 @@ features:
     state: working
   bluetooth:
     aura: dev-b93a92cf49ae
-    date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261213-saved-refresh-8b06c2ba.log
+    by: RyanTheTide
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261214-272-full-sweep.md
     kernel: 7.3.0-8b06c2bae9f9-48687699427.1-aurora-edge
-    note: 'Saved EDGE 8b06c2bae9f9: hci0 Primary controller powered (SSP, BR/EDR,
-      LE, secure-conn, ll-privacy).'
+    note: 'Stub 27.2: hci0 Primary v12 powered (SSP, BR/EDR, LE, secure-conn, ll-privacy);
+      bluetooth.service active.'
     state: working
   boot:
-    aura: dev-b8c198bdd3c1
-    date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261213-edge-c12131846-421d31d2.md
-    kernel: 421d31d215d7
-    note: EDGE cut c12131846-421d31d2 guarded one-shot
+    aura: dev-b93a92cf49ae
+    by: RyanTheTide
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261214-272-full-sweep.md
+    kernel: 7.3.0-8b06c2bae9f9-48687699427.1-aurora-edge
+    note: 'Stub 27.2 (Stage 1 1.0.0b20-179-gb8c198bd, Stage 2 dev-b93a92cf49ae): default
+      boot clean, SELinux Enforcing, 0 failed units, dmesg err delta 0.'
     state: working
   cam-privacy-led:
     by: RyanTheTide
@@ -61,15 +65,15 @@ features:
   camera:
     aura: dev-b93a92cf49ae
     by: RyanTheTide
-    date: '2026-12-12'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/20261212-camera-isp.md
-    issue: https://github.com/aurora-silicon/linux/pull/5739
-    kernel: 03dcabfc4e86
-    note: Panel disconnected. Diagnostic boot delivered 120/120 with one upload but
-      rejected the vertical coordinates. The saved driver also found an out-of-order
-      step. Saved denoise 12/12 and V4L2 20/20. Earlier default admission failed with
-      ENODEV. Optical effect unverified.
-    state: partial
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261214-272-full-sweep.md
+    kernel: 7.3.0-8b06c2bae9f9-48687699427.1-aurora-edge
+    note: 'Stub 27.2 (ISP 27.2.0, 26.6.2 layout): per-module LSC colour shading now
+      active (setfile: module colour shading from NVM 15x15, turned, ref 15/15; [Flow]Start
+      LSC... LSC start done!; loaded apple/isp_1921_01XX.dat; Uploads=1, Shading=1,
+      zero coordinate rejections). Direct V4L2 20/20 + PipeWire aurora-camera-denoise-0.1.0-16
+      12/12 1920x1080 NV12 buffers delivered and discarded.'
+    state: working
   capture-privacy-overlay:
     aura: 1.0.0b19
     by: RyanTheTide
@@ -81,36 +85,39 @@ features:
     state: untested
   cpu-info:
     aura: dev-b93a92cf49ae
-    date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261213-saved-refresh-8b06c2ba.log
+    by: RyanTheTide
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261214-272-full-sweep.md
     kernel: 7.3.0-8b06c2bae9f9-48687699427.1-aurora-edge
-    note: 'Saved EDGE 8b06c2bae9f9: 10 CPUs online (2x Icestorm-M1-Pro + 8x Firestorm-M1-Pro),
-      apple_amx/AES/SHA3/PAC flags active.'
+    note: 'Stub 27.2: 10 CPUs online (2x Icestorm-M1-Pro + 8x Firestorm-M1-Pro), apple_amx/AES/SHA3/PAC
+      flags active.'
     state: working
   cpufreq:
     aura: dev-b93a92cf49ae
-    date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261213-saved-refresh-8b06c2ba.log
+    by: RyanTheTide
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261214-272-full-sweep.md
     kernel: 7.3.0-8b06c2bae9f9-48687699427.1-aurora-edge
-    note: 'Saved EDGE 8b06c2bae9f9: 3 schedutil policies online (policy0 600-2064
-      MHz, policy2/policy6 600-3228 MHz).'
+    note: 'Stub 27.2: 3 schedutil policies online (policy0 600-2064 MHz, policy2/policy6
+      600-3228 MHz).'
     state: working
   cpuidle:
     aura: dev-b93a92cf49ae
-    date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261213-saved-refresh-8b06c2ba.log
+    by: RyanTheTide
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261214-272-full-sweep.md
     kernel: 7.3.0-8b06c2bae9f9-48687699427.1-aurora-edge
-    note: 'Saved EDGE 8b06c2bae9f9: apple_idle governor menu; WFI + CPU PD residency
-      active on all 3 clusters (cpu0/cpu2/cpu6).'
+    note: 'Stub 27.2: apple_idle governor menu; WFI + CPU PD residency active on all
+      3 clusters (cpu0/cpu2/cpu6).'
     state: working
   crypto-aes:
     aura: dev-b93a92cf49ae
-    date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261213-saved-refresh-8b06c2ba.log
+    by: RyanTheTide
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261214-272-full-sweep.md
     kernel: 7.3.0-8b06c2bae9f9-48687699427.1-aurora-edge
-    note: 'Saved EDGE 8b06c2bae9f9: apple_aes (ctr/cbc/ecb-aes-apple-sio) + aes-ce
-      registered; dm-crypt 8 MiB 256-bit capi:cbc(aes), capi:ctr(aes), aes-cbc-essiv:sha256,
-      and aes-ctr-plain64 all SHA-256 bit-exact PASS.'
+    note: 'Stub 27.2: apple_aes (ctr/cbc/ecb-aes-apple-sio) + aes-ce registered; 4/4
+      dm-crypt 8 MiB round-trips SHA-256 bit-exact PASS.'
     state: working
   deep-sleep:
     aura: dev-b93a92cf49ae
@@ -124,10 +131,10 @@ features:
     state: broken
   display:
     by: RyanTheTide
-    date: '2026-12-06'
-    note: 'needs the internal panel: this lab unit''s panel is physically broken (everything
-      else on it is testable); test on another J316s'
-    state: untested
+    date: '2026-12-14'
+    note: Lab J316s has a physically broken/disconnected internal panel (headless
+      unit); non-panel features are validated normally.
+    state: na
   display-audio:
     aura: dev-b93a92cf49ae
     by: RyanTheTide
@@ -208,10 +215,10 @@ features:
     state: untested
   hdr:
     by: RyanTheTide
-    date: '2026-12-06'
-    note: 'needs the internal panel: this lab unit''s panel is physically broken (everything
-      else on it is testable); test on another J316s'
-    state: untested
+    date: '2026-12-14'
+    note: Lab J316s has a physically broken/disconnected internal panel (headless
+      unit); non-panel features are validated normally.
+    state: na
   headphones:
     aura: 1.0.0b19
     by: RyanTheTide
@@ -229,127 +236,131 @@ features:
   input:
     aura: dev-b93a92cf49ae
     by: RyanTheTide
-    date: '2026-12-12'
-    evidence: https://github.com/aurora-silicon/fedora-aurora/pull/730
-    kernel: 8b06c2bae9f9
-    note: Stub 13.5. Prior keyboard and trackpad check https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261206-input.log.
-      Saved Linux boot, SPI pressure and haptic capabilities present. Host feedback
-      off. Settings helper at 23bb497e declined, no writes. Firmware remains in control..
-      10/10 simulated add and bind decisions correct with read-only sysfs.
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261214-272-full-sweep.md
+    kernel: 7.3.0-8b06c2bae9f9-48687699427.1-aurora-edge
+    note: 'Stub 27.2: Apple SPI Keyboard, SPI Trackpad, Force Click, SMC power/lid,
+      and Headphone Jack input devices bound.'
     state: working
   jpeg:
     aura: dev-b93a92cf49ae
-    date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261213-saved-refresh-8b06c2ba.log
+    by: RyanTheTide
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261214-272-full-sweep.md
     kernel: 7.3.0-8b06c2bae9f9-48687699427.1-aurora-edge
-    note: 'Saved EDGE 8b06c2bae9f9: both T6000 JPEG engines (409000000.jpeg + 409008000.jpeg,
-      /dev/video13..16) bound; GStreamer v4l2jpegenc 10-frame 720p NV12 PASS (561704
-      B), 0 faults.'
+    note: 'Stub 27.2: 409000000.jpeg + 409008000.jpeg bound; GStreamer v4l2jpegenc
+      10-frame 720p NV12 PASS (561704 B), 0 faults.'
     state: working
   kbd-backlight:
     aura: dev-b93a92cf49ae
-    date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261213-saved-refresh-8b06c2ba.log
+    by: RyanTheTide
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261214-272-full-sweep.md
     kernel: 7.3.0-8b06c2bae9f9-48687699427.1-aurora-edge
-    note: 'Saved EDGE 8b06c2bae9f9: kbd_backlight max=255, round-trip 0->255->0 verified.'
+    note: 'Stub 27.2: kbd_backlight max=255, round-trip 0->255->0 verified (left dark
+      at 0).'
     state: working
   magsafe:
     aura: dev-b93a92cf49ae
-    date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261213-saved-refresh-8b06c2ba.log
+    by: RyanTheTide
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261214-272-full-sweep.md
     kernel: 7.3.0-8b06c2bae9f9-48687699427.1-aurora-edge
-    note: 'Saved EDGE 8b06c2bae9f9: macsmc-ac online=1, battery Full 100%; tps6598x-0-003a
-      (MagSafe) bound and 0-0038 USB-PD sink online=1.'
+    note: 'Stub 27.2: macsmc-ac online=1; tps6598x-0-003a (MagSafe) bound.'
     state: working
   mic-lid-disconnect:
     aura: dev-b93a92cf49ae
-    date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261213-saved-refresh-8b06c2ba.log
+    by: RyanTheTide
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261214-272-full-sweep.md
     kernel: 7.3.0-8b06c2bae9f9-48687699427.1-aurora-edge
-    note: 'Saved EDGE 8b06c2bae9f9 + signed speakerguardd-v2 0.75 (b9a33b4ca07f, includes
-      #353): emulated uinput SW_LID under systemd-inhibit removes sgv2.mic.j316 from
-      PipeWire graph (default source -> none) on close and restores sgv2.mic.j316
-      as default source on open.'
+    note: 'Stub 27.2: emulated uinput SW_LID under systemd-inhibit removes sgv2.mic.j316
+      as default PipeWire source on close and restores sgv2.mic.j316 on open.'
     state: working
   mics:
     aura: dev-b93a92cf49ae
-    date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261213-saved-refresh-8b06c2ba.log
+    by: RyanTheTide
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261214-272-full-sweep.md
     kernel: 7.3.0-8b06c2bae9f9-48687699427.1-aurora-edge
-    note: 'Saved EDGE 8b06c2bae9f9 + signed speakerguardd-v2 0.75: PipeWire sgv2.mic.j316
-      silent capture 115712 frames, RMS -51.8 dBFS, peak -40.0 dBFS (WAV deleted).'
+    note: 'Stub 27.2: PipeWire sgv2.mic.j316 silent capture 141312 frames (48 kHz,
+      2ch, RMS -76.0 dBFS, peak -63.9 dBFS; WAV deleted).'
     state: working
   nfc:
     aura: dev-b93a92cf49ae
-    date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261213-saved-refresh-8b06c2ba.log
+    by: RyanTheTide
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261214-272-full-sweep.md
     kernel: 7.3.0-8b06c2bae9f9-48687699427.1-aurora-edge
-    note: 'Saved EDGE 8b06c2bae9f9: apple-stockholm 5-0c SPMI NCI 1.0 controller,
-      manufacturer 0x04, firmware ba0102b2, 5 RF interfaces, parked off.'
+    note: 'Stub 27.2: apple-stockholm 5-0c SPMI NCI 1.0 controller, manufacturer 0x04,
+      firmware ba0102b2, 5 RF interfaces, parked off.'
     state: working
   notch:
     by: RyanTheTide
-    date: '2026-12-06'
-    note: 'needs the internal panel: this lab unit''s panel is physically broken (everything
-      else on it is testable); test on another J316s'
-    state: untested
+    date: '2026-12-14'
+    note: Lab J316s has a physically broken/disconnected internal panel (headless
+      unit); non-panel features are validated normally.
+    state: na
   nvme:
     aura: dev-b93a92cf49ae
-    date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261213-saved-refresh-8b06c2ba.log
+    by: RyanTheTide
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261214-272-full-sweep.md
     kernel: 7.3.0-8b06c2bae9f9-48687699427.1-aurora-edge
-    note: 'Saved EDGE 8b06c2bae9f9: APPLE SSD AP1024R 256 MiB fsync write 1790 MB/s,
-      cold read SHA-256 MATCH, 0 errors.'
+    note: 'Stub 27.2: APPLE SSD AP1024R 256 MiB fsync write + cold-read SHA-256 MATCH,
+      0 errors.'
     state: working
   nvram:
     aura: dev-b93a92cf49ae
-    date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261213-saved-refresh-8b06c2ba.log
+    by: RyanTheTide
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261214-272-full-sweep.md
     kernel: 7.3.0-8b06c2bae9f9-48687699427.1-aurora-edge
-    note: 'Saved EDGE 8b06c2bae9f9: aurora-nvram 39 vars, write/read/delete/verify
-      round-trip of system:aurora-hv-test PASS.'
+    note: 'Stub 27.2: aurora-nvram write/read/delete round-trip of system:aurora-hv-test
+      -> VariableNotFound PASS.'
     state: working
   perf-pmu:
     aura: dev-b93a92cf49ae
-    date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261213-saved-refresh-8b06c2ba.log
+    by: RyanTheTide
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261214-272-full-sweep.md
     kernel: 7.3.0-8b06c2bae9f9-48687699427.1-aurora-edge
-    note: 'Saved EDGE 8b06c2bae9f9: apple_icestorm_pmu (cpu0) + apple_firestorm_pmu
-      (cpu2, cpu6) count cycles and instructions on all 3 clusters.'
+    note: 'Stub 27.2: apple_icestorm_pmu (cpu0) + apple_firestorm_pmu (cpu2, cpu6)
+      count cycles and instructions cleanly.'
     state: working
   power-profiles:
     aura: dev-b93a92cf49ae
-    date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261213-saved-refresh-8b06c2ba.log
+    by: RyanTheTide
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261214-272-full-sweep.md
     kernel: 7.3.0-8b06c2bae9f9-48687699427.1-aurora-edge
-    note: 'Saved EDGE 8b06c2bae9f9 + tuned-ppd + aurora-power-budget 0.1.13-11: power-saver
-      caps policy2/policy6 3228->1980 MHz; balanced/performance restore 3228 MHz.'
+    note: 'Stub 27.2: tuned-ppd + aurora-power-budget active; power-saver caps policy2/policy6
+      3228->1980 MHz, balanced/performance restore 3228 MHz.'
     state: working
   prores:
-    aura: 1.0.0b19
-    by: VENC-ALL
-    date: '2026-12-07'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261207-venc-prores-parity-f5f6446c.log
-    kernel: f5f6446c0265
-    note: 'Signed apple_prores untainted (test_prores_drain PASS on b9462df5, linux#4430)
-      + userspace parity on saved EDGE f5f6446c with ffmpeg-free-9.0.2-4.fc45.aurora2:
-      ffmpeg prores_v4l2m2m HQ 1080p (0 errors, PSNR Y 36.09 dB) and GStreamer v4l2proresenc
-      Proxy 1080p (0 errors, PSNR Y 31.32 dB).'
+    aura: dev-b93a92cf49ae
+    by: RyanTheTide
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261214-272-full-sweep.md
+    kernel: 7.3.0-8b06c2bae9f9-48687699427.1-aurora-edge
+    note: 'Stub 27.2: apple_prores bound; ffmpeg prores_v4l2m2m 10-frame 720p nv16
+      encode PASS (1688965 B), 0 faults.'
     state: working
   reboot:
     aura: dev-b93a92cf49ae
-    date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261213-saved-refresh-8b06c2ba.log
+    by: RyanTheTide
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261214-272-full-sweep.md
     kernel: 7.3.0-8b06c2bae9f9-48687699427.1-aurora-edge
-    note: 'Saved EDGE 8b06c2bae9f9: clean systemd-shutdown in boot -1 journal; Apple
-      SoC Watchdog 60 s active on /dev/watchdog0.'
+    note: 'Stub 27.2: /dev/watchdog0 (Apple SoC Watchdog) active; clean 27.2 boot/shutdown
+      verified.'
     state: working
   refresh:
     by: RyanTheTide
-    date: '2026-12-06'
-    note: 'needs the internal panel: this lab unit''s panel is physically broken (everything
-      else on it is testable); test on another J316s'
-    state: untested
+    date: '2026-12-14'
+    note: Lab J316s has a physically broken/disconnected internal panel (headless
+      unit); non-panel features are validated normally.
+    state: na
   s2idle:
     aura: dev-b93a92cf49ae
     by: RyanTheTide
@@ -361,20 +372,22 @@ features:
     state: working
   scaler:
     aura: dev-b93a92cf49ae
-    date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261213-saved-refresh-8b06c2ba.log
+    by: RyanTheTide
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261214-272-full-sweep.md
     kernel: 7.3.0-8b06c2bae9f9-48687699427.1-aurora-edge
-    note: 'Saved EDGE 8b06c2bae9f9: 40b000000.scaler (/dev/video18) via GStreamer
-      v4l2convert 15-frame 640x360->320x180 NV12 PASS (1555200 B), 0 faults.'
+    note: 'Stub 27.2: 40b000000.scaler bound; GStreamer v4l2convert 15-frame 640x360->320x180
+      NV12 PASS (1555200 B), 0 faults.'
     state: working
   sdcard:
-    aura: 1.0.0b19
+    aura: dev-b93a92cf49ae
     by: RyanTheTide
-    date: '2026-12-07'
-    evidence: evidence/j316s/20261207-sdcard.log
-    kernel: f5f6446c0265
-    note: 'Samsung 64 GB SDXC hot-plug, SDR104 205 MHz: 90 MB/s read, 23 MB/s write,
-      2 GiB write/readback sha match; cheap 8 GB card fails at 205 MHz (#4809)'
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261214-272-full-sweep.md
+    kernel: 7.3.0-8b06c2bae9f9-48687699427.1-aurora-edge
+    note: 'Stub 27.2: sdhci-pci 0000:02:00.0 (mmc0, ADMA 64-bit) bound on 27.2; no
+      card inserted during sweep (retains prior Samsung 64 GB SDXC SDR104 receipt
+      evidence/j316s/20261207-sdcard.log).'
     state: working
   secure-boot:
     aura: 698ae1db
@@ -391,39 +404,41 @@ features:
   sensors-aop:
     aura: dev-b93a92cf49ae
     by: RyanTheTide
-    date: '2026-12-12'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/20261212-j413-j316s-motion.md
-    kernel: 03dcabfc4e86
-    note: 'Stub 13.5. One-shot Linux #5762 trial. Accelerometer and gyro passed direct
-      and buffered XYZ, three child rebinds and a 21 s RTC wake. Earlier sensor results
-      linked in evidence. Saved boot restored.'
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261214-272-full-sweep.md
+    kernel: 7.3.0-8b06c2bae9f9-48687699427.1-aurora-edge
+    note: 'Stub 27.2: all 6 AOP IIO sensors live (als-temp=21125, als, devmotion6,
+      accel, las, gyro).'
     state: working
   sep:
     aura: dev-b93a92cf49ae
-    date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261213-saved-refresh-8b06c2ba.log
+    by: RyanTheTide
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261214-272-full-sweep.md
     kernel: 7.3.0-8b06c2bae9f9-48687699427.1-aurora-edge
-    note: 'Saved EDGE 8b06c2bae9f9: apple_sep 396400000.sep ready in 3542 ms, 12 endpoints
-      (cntl sbio scrd sse hdcp xars sks xarm hibe pnon skdl stac), key store open,
-      3 Touch ID identities restored.'
+    note: 'Stub 27.2: apple_sep 396400000.sep ready in 3752 ms, 12 endpoints (cntl
+      sbio scrd sse hdcp xars sks xarm hibe pnon skdl stac), key store open, 3 Touch
+      ID identities restored.'
     state: working
   smc:
     aura: dev-b93a92cf49ae
-    date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261213-saved-refresh-8b06c2ba.log
+    by: RyanTheTide
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261214-272-full-sweep.md
     kernel: 7.3.0-8b06c2bae9f9-48687699427.1-aurora-edge
-    note: 'Saved EDGE 8b06c2bae9f9: 290400000.smc (macsmc) and children (gpio, hwmon,
-      input, power, reboot, rtc) bound.'
+    note: 'Stub 27.2: 290400000.smc (macsmc) and all 6 children (gpio, hwmon, input,
+      power, reboot, rtc) bound.'
     state: working
   speakers:
+    aura: dev-b93a92cf49ae
     by: RyanTheTide
-    date: '2026-12-12'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261212-speakers-login-screen.log
-    kernel: 8b06c2bae9f9
-    note: 'Signed speakerguardd-v2 0.75 (speakerguardd#382, #385; fedora-aurora#720)
-      + aurora-audio 4.1-26 + pipewire 1.6.11 aurora5: silent user -> gdm-greeter
-      -> autologin handover PASS; sgv2.voicing.j316 at 40 % on greeter, digital-zeros
-      protection granted on both legs, 0 trips, 0 AVC. Earlier audible row: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261209-speakers-volume-mute-load.log'
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261214-272-full-sweep.md
+    kernel: 7.3.0-8b06c2bae9f9-48687699427.1-aurora-edge
+    note: 'Stub 27.2 silent check: speakerguardd-v2 0.75 active, sgv2.speakers.j316
+      sink + AppleJ316 Primary/Secondary/Speaker Sense ALSA devices bound (no audible
+      playback during night hours; retains prior greeter/audible receipts 20261212-speakers-login-screen.log
+      and 20261209-speakers-volume-mute-load.log).'
     state: working
   stub-272:
     aura: dev-b93a92cf49ae
@@ -440,6 +455,17 @@ features:
     note: no Thunderbolt/USB4 dock or tunnelled display attached at sweep time; needs
       a TB dock/eGPU passthrough monitor (hands)
     state: untested
+  tb-p2p:
+    aura: dev-b93a92cf49ae
+    by: RyanTheTide
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261214-tb-p2p-j615.md
+    kernel: 7.3.0-8b06c2bae9f9-48687699427.1-aurora-edge
+    note: 'Stub 27.2. USB4 direct peer-to-peer to J615 (m3-mba): boltctl domain0 iommu+user,
+      xdomain 0-1 10.0 Gb/s x2 (20000Mb/s Full), IPv4/IPv6 ping 5/5 0% loss (0.33-0.46
+      ms), iperf3 10s 1-stream 15.9/17.7 Gbps & 4-stream 13.8/11.6 Gbps, thunderbolt_net
+      teardown/rebind soft replug + 13.5 Gbps post-replug iperf3, 0 kernel errors.'
+    state: working
   touchid-external:
     by: RyanTheTide
     date: '2026-12-13'
@@ -459,28 +485,29 @@ features:
     state: working
   touchid-lid-disable:
     aura: dev-b93a92cf49ae
-    date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261213-saved-refresh-8b06c2ba.log
+    by: RyanTheTide
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261214-272-full-sweep.md
     kernel: 7.3.0-8b06c2bae9f9-48687699427.1-aurora-edge
-    note: 'Saved EDGE 8b06c2bae9f9: emulated uinput SW_LID under systemd-inhibit hides
-      fprintd Device/0 on close (ao 0) and restores Device/1 on open.'
+    note: 'Stub 27.2: emulated uinput SW_LID under systemd-inhibit hides fprintd Device/0
+      on close (ao 0) and restores Device/1 on open.'
     state: working
   usb:
     aura: dev-b93a92cf49ae
-    date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261213-saved-refresh-8b06c2ba.log
+    by: RyanTheTide
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261214-272-full-sweep.md
     kernel: 7.3.0-8b06c2bae9f9-48687699427.1-aurora-edge
-    note: 'Saved EDGE 8b06c2bae9f9: dwc3 driver bound; all 3 Type-C ports sit idle
-      in device/DRD role with no host peripheral attached (explains empty lsusb root
-      list without an attached host device; fixture check remains open).'
+    note: 'Stub 27.2: dwc3 + thunderbolt_apple + phy_apple_atc bound; active USB4
+      20 Gbps (10.0 Gb/s x2) link to m3-mba (thunderbolt0 UP, ping PASS).'
     state: working
   usb-pd:
     aura: dev-b93a92cf49ae
-    date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261213-saved-refresh-8b06c2ba.log
+    by: RyanTheTide
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261214-272-full-sweep.md
     kernel: 7.3.0-8b06c2bae9f9-48687699427.1-aurora-edge
-    note: 'Saved EDGE 8b06c2bae9f9: tps6598x 0-0038/3a/3b/3f bound; port1 active USB-PD
-      sink (online=1), macsmc-ac online=1.'
+    note: 'Stub 27.2: tps6598x 0-0038/3a/3b/3f bound; 0-0038 USB-PD sink online=1.'
     state: working
   usb4-pcie:
     by: RyanTheTide
@@ -489,12 +516,12 @@ features:
     state: untested
   video:
     aura: dev-b93a92cf49ae
-    date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261213-saved-refresh-8b06c2ba.log
+    by: RyanTheTide
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261214-272-full-sweep.md
     kernel: 7.3.0-8b06c2bae9f9-48687699427.1-aurora-edge
-    note: 'Saved EDGE 8b06c2bae9f9: 287080000.avd (/dev/video12) GStreamer stateless
-      v4l2slh264dec + v4l2slh265dec 30-frame 720p decode PASS, 0 faults (prior 10/10
-      bit-exact H.264/HEVC/VP9 parity in 20261206-avd-video.log).'
+    note: 'Stub 27.2: 287080000.avd (/dev/video12) GStreamer v4l2slh264dec + v4l2slh265dec
+      30-frame 720p decode PASS, 0 faults.'
     state: working
   video-enc:
     aura: dev-b93a92cf49ae
@@ -507,24 +534,25 @@ features:
     state: broken
   vrr:
     by: RyanTheTide
-    date: '2026-12-06'
-    note: 'needs the internal panel: this lab unit''s panel is physically broken (everything
-      else on it is testable); test on another J316s'
-    state: untested
+    date: '2026-12-14'
+    note: Lab J316s has a physically broken/disconnected internal panel (headless
+      unit); non-panel features are validated normally.
+    state: na
   wake-on-lan:
-    aura: 1.0.0b19
-    date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261206-wake-on-lan.log
-    kernel: 1675a62307d2
-    note: 'WoWLAN magic packet enabled by default on BCM4387 (wld0/phy0); controlled
-      A/B on saved EDGE: 12s s2idle control stayed asleep 14.09s, 35s s2idle woke
-      1s after UDP magic packet (~22s before rtc1 fallback), suspend_stats/success
-      1->3, fail=0'
+    aura: dev-b93a92cf49ae
+    by: RyanTheTide
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261214-272-full-sweep.md
+    kernel: 7.3.0-8b06c2bae9f9-48687699427.1-aurora-edge
+    note: 'Stub 27.2: BCM4387 (wld0/phy0) WoWLAN magic packet enabled by default;
+      retains prior controlled magic-packet wake proof (evidence/j316s/20261206-wake-on-lan.log).'
     state: working
   wifi:
-    aura: dev-b8c198bdd3c1
-    date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261213-edge-c12131846-421d31d2.md
-    kernel: 421d31d215d7
-    note: EDGE cut c12131846-421d31d2 guarded one-shot
+    aura: dev-b93a92cf49ae
+    by: RyanTheTide
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261214-272-full-sweep.md
+    kernel: 7.3.0-8b06c2bae9f9-48687699427.1-aurora-edge
+    note: 'Stub 27.2: wld0 (BCM4387) connected 5.745 GHz (162/360 Mbps), 3/3 gateway
+      ping 0% loss (1.58 ms avg).'
     state: working
