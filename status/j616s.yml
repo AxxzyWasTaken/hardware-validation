@@ -205,14 +205,16 @@ features:
       and VK_EXT_mesh_shader.'
     state: working
   hdcp:
-    aura: dev-b93a92cf49ae
+    aura: dev-b8c198bdd3c1
     date: '2026-12-13'
-    evidence: evidence/j616s/20261213-fw272-saved-refresh3-876e1144.log
-    kernel: 876e1144deec
-    note: 'fw 27.2 saved EDGE 876e1144deec: HDMI-A-1 exposes Content Protection +
-      HDCP Content Type KMS properties with AppleDCPDPTXHDCP1Controller (ch 5) and
-      AppleDCPDPTXHDCP2Controller (ch 7) bound.
-      [13 Dec connector check](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/fleet/20261213-hdcp-properties.md) on 421d31d215d7 found both properties on 4/4 external connectors at rest. No authentication requested.'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616s/20261213-hdcp-s90f-421d31d2.md
+    kernel: 421d31d215d7
+    note: 'Promoted EDGE 421d31d215d7 + Aura b8c198bd: CONFIG_DRM_APPLE_HDCP=y + CONFIG_APPLE_SEP_HDCP_INTERFACE=y,
+      4/4 external connectors expose Content Protection + HDCP Content Type. Active
+      HDMI-A-1 (Samsung S90F HDCP 2.2 repeater): type0 Enabled 1.361 s, type1 Enabled
+      0.860 s, live type switch 0.808/0.810 s, DPMS off/on cycle re-auth 1.805 s,
+      holds Enabled across s2idle (freeze) and deep (mem) sleep on rtc1, post-sleep
+      fresh type0/1 0.809/0.808 s, 0 errors.'
     state: working
   hdmi-cec:
     aura: dev-9616d5cd02a5
