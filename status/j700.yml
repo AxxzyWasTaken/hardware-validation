@@ -84,13 +84,14 @@ features:
       each. Capture and activity checked. No picture or indicator visibility assessment.
     state: working
   capture-privacy-overlay:
-    aura: 1.0.0b19
+    aura: dev-b8c198bdd3c1
     by: RyanTheTide
-    date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/fedora-aurora/pull/680#issuecomment-7485262645
-    kernel: f5f6446c0265
-    note: 'Fedora #680 a1f4ae577b05 exact installed F45 RPMs; live PipeWire and internal
-      eDP scanout PASS all eight states'
+    date: '2026-12-13'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261213-edge-453da1d9-gnome.md
+    kernel: 453da1d981f9f7c17c91e168274fafc9573f352f
+    note: 27.2, Fedora 45 GNOME 51.1 aurora6. All eight stream combinations and the
+      return to idle matched PipeWire and the internal scanout. The physical LED is
+      a separate test.
     state: working
   cpu-info:
     aura: dev-b8c198bdd3c1
@@ -149,15 +150,16 @@ features:
       stayed zero. No visual check.
     state: working
   display-audio:
-    aura: 1.0.0b19
+    aura: dev-b8c198bdd3c1
     by: RyanTheTide
-    date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261206-display-audio.txt
-    issue: https://github.com/aurora-silicon/linux/issues/4621
-    kernel: f5f6446c0265
-    note: plays over DP to the MSI (captured on its line out); output named generically,
-      not after the monitor (#4621, cosmetic)
-    state: working
+    date: '2026-12-13'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261213-edge-453da1d9-dp.md
+    issue: https://github.com/aurora-silicon/linux/issues/5998
+    kernel: 453da1d981f9f7c17c91e168274fafc9573f352f
+    note: '27.2. ALSA enumerated USBC card 8 device 0. DP-1 stayed disconnected, so
+      no PCM or sink output was tested. Earlier MSI line-out capture passed on f5f6446c0265
+      (2026-12-06, naming issue #4621).'
+    state: partial
   ext-display:
     aura: dev-b8c198bdd3c1
     by: RyanTheTide
@@ -199,14 +201,14 @@ features:
       benchmark. https://github.com/aurora-silicon/linux/issues/5996
     state: partial
   hdcp:
-    aura: dev-13ecd872706b
-    date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261208-hw-validate-r3-84734bd0.log
+    aura: dev-b8c198bdd3c1
+    by: RyanTheTide
+    date: '2026-12-13'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261213-edge-453da1d9-dp.md
     issue: https://github.com/aurora-silicon/linux/issues/4990
-    kernel: 84734bd09c79
-    note: 'Released EDGE 84734bd09c79 (#4946+#4947+#5005): SEP transmitter ch7, HDCP
-      interface ep 0x2d started, Content Protection property exposed (Undesired/type0)
-      on DP-1; no HDCP 2.2 sink attached in lab'
+    kernel: 453da1d981f9f7c17c91e168274fafc9573f352f
+    note: 27.2. SEP endpoint present. DP-1 reported Undesired and Type 0 twice. The
+      disconnected route (#5998) prevented a protection request or negotiation.
     state: partial
   headphones:
     aura: 1.0.0b19
