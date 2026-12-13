@@ -198,7 +198,8 @@ features:
       Both concurrent Mesa 1427 queue clients passed 900/900. See evidence/j616s/20261213-mesa1427-ordered.md.
       Indexed flat colours passed 432/432 pairs. See evidence/j616s/20261213-mesa2567-coverage.md#indexed-flat-colours.
       Signed base vertex and indirect draws passed 864/864 pairs each with default
-      settings and nosoft. See evidence/j616s/20261213-mesa2567-coverage.md#soft-fault-comparison.'
+      settings and nosoft. See evidence/j616s/20261213-mesa2567-coverage.md#soft-fault-comparison.
+      Mixed-width triangle strips passed 864/864 pairs. See evidence/j616s/20261213-mesa2567-coverage.md#mixed-index-widths-on-triangle-strips.'
     state: working
   gpu-rt-mesh:
     aura: dev-b93a92cf49ae
