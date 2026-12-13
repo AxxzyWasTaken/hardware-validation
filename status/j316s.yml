@@ -178,15 +178,15 @@ features:
   hdcp:
     aura: dev-b93a92cf49ae
     date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261213-saved-refresh-8b06c2ba.log
-    issue: https://github.com/aurora-silicon/linux/issues/4990
-    kernel: 7.3.0-8b06c2bae9f9-48687699427.1-aurora-edge
-    note: 'Saved EDGE 8b06c2bae9f9: both external DCPs (289c00000.dcp SEP ch7, 28cc00000.dcp
-      SEP ch9) started DP ep 0x27 and HDCP ep 0x2b, SEP hdcp endpoint ready, DRM Content
-      Protection=Undesired and HDCP Content Type=Type 0 exposed on HDMI-A-1 and DP-1..6;
-      Enabled not attempted (headless unit, no HDCP 2.2 sink attached).
-      [13 Dec connector check](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/fleet/20261213-hdcp-properties.md) on 8b06c2bae9f9 found both properties on 7/7 external connectors at rest. No authentication requested.'
-    state: partial
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261213-hdcp-msi-8b06c2ba.md
+    kernel: 8b06c2bae9f9
+    note: 'OS fw 27.2 saved EDGE 8b06c2bae9f9 + Stage 1 b8c198bd / Stage 2 b93a92cf:
+      CONFIG_DRM_APPLE_HDCP=y + CONFIG_APPLE_SEP_HDCP_INTERFACE=y, 7/7 external connectors
+      expose Content Protection + HDCP Content Type. Active DP-1 (MSI MPG 325CQRXF
+      HDCP 2.2): type0 Enabled 2.263 s, type1 Enabled 1.159 s, live switch 1.159/1.159
+      s, DPMS off/on re-auth Enabled (4 s), s2idle (freeze, rtc1) re-auth Enabled
+      (3 s), post-sleep fresh type0/1 1.159/1.110 s, 0 errors.'
+    state: working
   hdmi-cec:
     aura: 1.0.0b19
     by: RyanTheTide
