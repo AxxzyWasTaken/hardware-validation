@@ -113,17 +113,15 @@ features:
       and aes-ctr-plain64 all SHA-256 bit-exact PASS.'
     state: working
   deep-sleep:
-    aura: 1.0.0b19
-    date: '2026-12-09'
-    evidence: https://github.com/aurora-silicon/linux/pull/5152
-    kernel: 7d953101d700
-    note: 'Stub 27.2.1, guarded own-DTB one-shot on published EDGE feebf517706c (carries
-      #3534) + merged #5152 (7d953101d700, shared t6000-j314-j316-sleep.dtsi, compiled
-      t6000-j316s.dtb 83d6a96a1a24), default cmdline: smoke + 3/3 committed 20s PMU-RTC
-      deep sleeps PASS (boot object resumes 0->1->2->3, NUB.SPMISw3IRQ, wake latency
-      1.32-1.58s, 0 kern errors, 3/3 PMP RTKit v12 wakes, GPU gpubench-vk verify/Wi-Fi/BT/ANE/audio
-      all back); ADT verified.'
-    state: working
+    aura: dev-b93a92cf49ae
+    by: RyanTheTide
+    date: '2026-12-13'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261213-upgrade-272.md
+    issue: https://github.com/aurora-silicon/linux/issues/5923
+    kernel: 8b06c2bae9f9
+    note: Stub 27.2. No suspend return on 18-second rtc1 mem test. Boot ID changed
+      by 23:19:16 AEDT.
+    state: broken
   display:
     by: RyanTheTide
     date: '2026-12-06'
@@ -169,12 +167,14 @@ features:
       once the active J316s AVE test slot releases.
     state: untested
   gpu:
-    aura: dev-b8c198bdd3c1
+    aura: dev-b93a92cf49ae
+    by: RyanTheTide
     date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261213-edge-c12131846-421d31d2.md
-    kernel: 421d31d215d7
-    note: EDGE cut c12131846-421d31d2 guarded one-shot
-    state: working
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261213-upgrade-272.md
+    issue: https://github.com/aurora-silicon/linux/issues/6031
+    kernel: 8b06c2bae9f9
+    note: Stub 27.2. Live GPU node disabled, no render node. External display works.
+    state: broken
   hdcp:
     aura: dev-b93a92cf49ae
     date: '2026-12-13'
@@ -350,11 +350,13 @@ features:
       else on it is testable); test on another J316s'
     state: untested
   s2idle:
-    aura: dev-b8c198bdd3c1
+    aura: dev-b93a92cf49ae
+    by: RyanTheTide
     date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261213-edge-c12131846-421d31d2.md
-    kernel: 421d31d215d7
-    note: EDGE cut c12131846-421d31d2 guarded one-shot
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261213-upgrade-272.md
+    kernel: 8b06c2bae9f9
+    note: Stub 27.2. One 18-second cycle returned with a suspend exit. DP-1 and Wi-Fi
+      active.
     state: working
   scaler:
     aura: dev-b93a92cf49ae
@@ -423,17 +425,14 @@ features:
       protection granted on both legs, 0 trips, 0 AVC. Earlier audible row: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261209-speakers-volume-mute-load.log'
     state: working
   stub-272:
-    aura: 1.0.0b19
+    aura: dev-b93a92cf49ae
     by: RyanTheTide
-    date: '2026-12-07'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/d6b9c8016e31e0c7f51e4b49dfa2406f9dc0c717/evidence/j316s/20261207-sysfw-272.log
-    issue: https://github.com/aurora-silicon/linux/issues/4155
-    kernel: f5f6446c0265
-    note: 'system fw now 27.2.1 (26B131) incl. system recoveryOS (12-07 non-erase
-      DFU update from a Linux host; Linux made the missing recovery container first);
-      SEP/Touch ID fine after the raise (3 boots). Stub still 13.5: the 27.2 stub
-      step is next (linux#4155)'
-    state: partial
+    date: '2026-12-13'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261213-upgrade-272.md
+    kernel: 8b06c2bae9f9
+    note: OS and system firmware both 27.2 on the saved EDGE kernel. Device health
+      gaps tracked separately.
+    state: working
   tb-display-tunnel:
     by: RyanTheTide
     date: '2026-12-05'
@@ -498,13 +497,13 @@ features:
     state: working
   video-enc:
     aura: dev-b93a92cf49ae
+    by: RyanTheTide
     date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261213-saved-refresh-8b06c2ba.log
-    kernel: 7.3.0-8b06c2bae9f9-48687699427.1-aurora-edge
-    note: 'Saved EDGE 8b06c2bae9f9: 40d100000.video-codec (/dev/video17) GStreamer
-      v4l2h264enc (987016 B) + v4l2h265enc (708504 B) 30-frame 720p NV12 PASS, 0 faults
-      (short HEVC stall edge case tracked separately in linux#5828).'
-    state: working
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261213-upgrade-272.md
+    issue: https://github.com/aurora-silicon/linux/issues/6031
+    kernel: 8b06c2bae9f9
+    note: Stub 27.2. AVE probe fails with EINVAL before encoding starts.
+    state: broken
   vrr:
     by: RyanTheTide
     date: '2026-12-06'
