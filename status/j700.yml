@@ -336,10 +336,11 @@ features:
     aura: dev-b8c198bdd3c1
     by: RyanTheTide
     date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261213-edge-453da1d9-platform.md
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261213-edge-453da1d9-light.md
     kernel: 453da1d981f9f7c17c91e168274fafc9573f352f
-    note: 27.2 AOP exposed ALS and audio. Eight zero readings in the dark, up to 0.394074
-      lux with panel lit, eight zeros after each wake. No calibration check.
+    note: On 27.2 the AOP ambient light sensor returned 228 samples. Median light
+      fell from 21.17 to 6.66 lux and recovered to 20.39 lux. Panel brightness held
+      at 525. Calibration and automatic brightness remain untested.
     state: working
   sep:
     aura: dev-b8c198bdd3c1
