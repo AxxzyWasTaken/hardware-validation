@@ -180,25 +180,23 @@ features:
       aurora-installer#399 ESP check.
     state: untested
   gpu:
-    aura: dev-b8c198bdd3c1
+    aura: dev-048369eb64c8
     by: RyanTheTide
-    date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261213-edge-453da1d9-soak.md
-    kernel: 453da1d981f9f7c17c91e168274fafc9573f352f
-    note: '27.2 GL 13083, vkmark 11776 and 1470 MHz peak. In 1204 s, 207 workloads
-      yielded 391 valid checks (288 exact CRCs, 103 within tolerance). Mesa #2570
-      CTS on both builds had 998 passes, 27 unsupported and no differences. No GPU
-      faults.'
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261214-edge-735485e6-graphics.md
+    kernel: 735485e60c8cc28bd195ea846793cd54a53c916c
+    note: 27.2 Installed Mesa e186063e44. Four-scene glmark2 13139, down 11.95% from
+      14922. vkmark 11781. GL and Vulkan gpubench completed. Peak 1470 MHz.
     state: working
   gpu-rt-mesh:
-    aura: dev-b8c198bdd3c1
+    aura: dev-048369eb64c8
     by: RyanTheTide
-    date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261213-edge-453da1d9-gpu.md
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261214-edge-735485e6-graphics.md
     issue: https://github.com/aurora-silicon/linux/issues/5996
-    kernel: 453da1d981f9f7c17c91e168274fafc9573f352f
-    note: 27.2 API smoke 8/8 and mesh 2/2 passed. Missing rayQuery prevented the ray
-      benchmark. https://github.com/aurora-silicon/linux/issues/5996
+    kernel: 735485e60c8cc28bd195ea846793cd54a53c916c
+    note: 27.2 dEQP API smoke passed 8/8 and mesh passed 2/2. rayQuery absent on installed
+      Mesa e186063e44. The ray test could not run. https://github.com/aurora-silicon/linux/issues/5996
     state: partial
   hdcp:
     aura: dev-048369eb64c8
