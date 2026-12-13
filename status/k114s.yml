@@ -1,26 +1,31 @@
 # Status for k114s. Edit with tools/hv set; history: git log -p status/k114s.yml
 features:
   ane:
-    aura: dev-b93a92cf49ae
-    date: '2026-12-13'
-    evidence: evidence/k114s/20261213-edge-refresh-487fee35.log
-    kernel: 7.3.0-487fee35a842-48919956020.1-aurora-edge
-    note: 'Saved EDGE 487fee35: ane_t6021 bound at /dev/accel/accel0.'
+    aura: dev-048369eb64c8
+    by: RyanTheTide
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261214-edge-735485e6-048369eb.md
+    kernel: 735485e60c8c
+    note: 'Promoted EDGE 735485e60c8c + Aura 048369eb (27.2 stub): ane_t6021 508000000.neural-processor
+      H17 accel node ready (ABI 3), /dev/accel/accel0 open OK.'
     state: working
   av1:
-    aura: dev-b93a92cf49ae
-    date: '2026-12-13'
-    evidence: evidence/k114s/20261213-media-crypto-487fee35.log
-    kernel: 7.3.0-487fee35a842-48919956020.1-aurora-edge
-    note: 'Saved EDGE 487fee35: AV1 VAAPI/v4l2request HW decode via /dev/video17 [avd]
-      + /dev/video16 [scaler] rc=0, 0 faults.'
+    aura: dev-048369eb64c8
+    by: RyanTheTide
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261214-edge-735485e6-048369eb.md
+    kernel: 735485e60c8c
+    note: 'Promoted EDGE 735485e60c8c + Aura 048369eb: avd (/dev/video18) v4l2slav1dec
+      HW decode PASS (rc=0, 0 errors).'
     state: working
   battery:
-    aura: dev-b93a92cf49ae
-    date: '2026-12-13'
-    evidence: evidence/k114s/20261213-edge-refresh-487fee35.log
-    kernel: 7.3.0-487fee35a842-48919956020.1-aurora-edge
-    note: 'Saved EDGE 487fee35: macsmc-ac online=1, macsmc-battery Full 100%.'
+    aura: dev-048369eb64c8
+    by: RyanTheTide
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261214-edge-735485e6-048369eb.md
+    kernel: 735485e60c8c
+    note: 'Promoted EDGE 735485e60c8c + Aura 048369eb: macsmc-battery 100% Full (13.352
+      V, 7 cycles), charge_control_end_threshold round-trip 100->80->100 verified.'
     state: working
   bench-cpu:
     aura: 1.0.0b19
@@ -43,11 +48,13 @@ features:
       26.3.0-45.fc44.aurora (git-07d1abe6e6). Log: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261210-bench-gpu-mesa45-0bb278a5.log'
     state: working
   bluetooth:
-    aura: dev-b93a92cf49ae
-    date: '2026-12-13'
-    evidence: evidence/k114s/20261213-edge-refresh-487fee35.log
-    kernel: 7.3.0-487fee35a842-48919956020.1-aurora-edge
-    note: 'Saved EDGE 487fee35: Bluetooth controller Powered: yes.'
+    aura: dev-048369eb64c8
+    by: RyanTheTide
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261214-edge-735485e6-048369eb.md
+    kernel: 735485e60c8c
+    note: 'Promoted EDGE 735485e60c8c + Aura 048369eb: hci0 Powered yes; 4 s passive
+      discovery returned 24 entries with 0 HCI errors.'
     state: working
   boot:
     aura: 048369eb64c8
@@ -71,20 +78,23 @@ features:
       split, gone on stop; every capture gated on a confirmed present, uncovered 0'
     state: working
   camera:
-    aura: 1.0.0b19
-    by: MAC-K114S
-    date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/linux/issues/4111#issuecomment-7438496796
-    kernel: f5f6446c02653b0458d25d8f89b6d3977944c492
-    note: Corrective signed main kernel with release Aura and matched K114S DTB produced
-      90/90 NV12 camera frames, correct indicator plane lifecycle and zero failed
-      units.
+    aura: dev-048369eb64c8
+    by: RyanTheTide
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261214-edge-735485e6-048369eb.md
+    kernel: 735485e60c8c
+    note: 'Promoted EDGE 735485e60c8c + Aura 048369eb: apple-isp (580000000.isp, /dev/video0)
+      20-frame V4L2 capture PASS (rc=0, ISP-CAL stream_shading=1 stream_upload=1).'
     state: working
   capture-privacy-overlay:
-    aura: dev-b93a92cf49ae
-    date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/linux/pull/5295#issuecomment-7668890653
-    kernel: 71f306d9082cddc4227a07e1adb0bc0e6ee3273c
+    aura: dev-048369eb64c8
+    by: RyanTheTide
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261214-edge-735485e6-048369eb.md
+    kernel: 735485e60c8c
+    note: 'Promoted EDGE 735485e60c8c + Aura 048369eb: capture_privacy_indicator=kernel
+      active on card1-eDP-1 and video0; DT apple,camera-indicator + apple,hpai/lpai-indicator
+      active with 0 errors during camera and mic capture.'
     state: working
   center-stage:
     aura: dev-10f2289c6eb7
@@ -98,37 +108,41 @@ features:
       (was false/ENODATA on -14/-15)'
     state: working
   cpu-info:
-    aura: dev-b93a92cf49ae
+    aura: dev-048369eb64c8
     by: RyanTheTide
-    date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261213-saved-refresh-487fee35.log
-    kernel: 487fee35a842
-    note: 'Saved EDGE 487fee35a842: 18 CPUs (Apple M5 Pro T6050 CPU @ 4.6GHz), 3 cpufreq
-      clusters (policy0 4380, policy6 4380, policy12 4608 MHz), apple_idle (2 states),
-      apple_t6050_pmu, sme/sme2/sme2p1 and mte flags live.'
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261214-edge-735485e6-048369eb.md
+    kernel: 735485e60c8c
+    note: 'Promoted EDGE 735485e60c8c + Aura 048369eb: 18 CPUs (0-17) online (Apple
+      M5 Pro T6050 CPU @ 4.6GHz), Enforcing, 0 failed units, 0 oops.'
     state: working
   cpufreq:
-    aura: dev-b93a92cf49ae
-    date: '2026-12-13'
-    evidence: evidence/k114s/20261213-edge-refresh-487fee35.log
-    kernel: 7.3.0-487fee35a842-48919956020.1-aurora-edge
-    note: 'Saved EDGE 487fee35: schedutil governor active across 18 CPUs (0-17, 3.50/3.18
-      GHz).'
+    aura: dev-048369eb64c8
+    by: RyanTheTide
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261214-edge-735485e6-048369eb.md
+    kernel: 735485e60c8c
+    note: 'Promoted EDGE 735485e60c8c + Aura 048369eb: schedutil active across all
+      3 clusters (policy0/6 0.30-4.38 GHz, policy12 0.30-4.608 GHz).'
     state: working
   cpuidle:
-    aura: dev-b93a92cf49ae
-    date: '2026-12-13'
-    evidence: evidence/k114s/20261213-edge-refresh-487fee35.log
-    kernel: 7.3.0-487fee35a842-48919956020.1-aurora-edge
-    note: 'Saved EDGE 487fee35: 2 idle states active, state1 usage advancing (4406905->4407032).'
+    aura: dev-048369eb64c8
+    by: RyanTheTide
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261214-edge-735485e6-048369eb.md
+    kernel: 735485e60c8c
+    note: 'Promoted EDGE 735485e60c8c + Aura 048369eb: WFI idle states active (state0
+      usage=1292, state1 usage=1901912).'
     state: working
   crypto-aes:
-    aura: dev-b93a92cf49ae
-    date: '2026-12-13'
-    evidence: evidence/k114s/20261213-media-crypto-487fee35.log
-    kernel: 7.3.0-487fee35a842-48919956020.1-aurora-edge
-    note: 'Saved EDGE 487fee35: rfc4106-gcm-aes-ce/gcm-aes-ce/xts-aes-lib/essiv-cbc-aes-sha256-ce
-      selftest passed, 32 MiB SHA-256 17.0 ms.'
+    aura: dev-048369eb64c8
+    by: RyanTheTide
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261214-edge-735485e6-048369eb.md
+    kernel: 735485e60c8c
+    note: 'Promoted EDGE 735485e60c8c + Aura 048369eb: cbc/ctr/ecb-aes-apple-sio +
+      aes-ce selftests passed; 8 MiB loopback dm-crypt aes-cbc-essiv:sha256 (256-bit)
+      and aes-xts-plain64 (512-bit) SHA-256 bit-exact.'
     state: working
   deep-sleep:
     aura: 048369eb64c8
@@ -142,13 +156,14 @@ features:
       rtc1 deep 10/10 with O_DIRECT + fs check.'
     state: working
   display:
-    aura: dev-10f2289c6eb7
+    aura: dev-048369eb64c8
     by: RyanTheTide
-    date: '2026-12-12'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261212-edge-3d1b89ee-stage2-38d97870-promote.log
-    kernel: 3d1b89eef820
-    note: Stage 2 38d97870 (3d1b K114s DTB) keeps apple,min-brightness=10; eDP 3024x1986
-      + DP-2 1920x1080 enabled across deep 5 + s2idle 3 wakes; dcp 5/5 bound
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261214-edge-735485e6-048369eb.md
+    kernel: 735485e60c8c
+    note: 'Promoted EDGE 735485e60c8c + Aura 048369eb: card1-eDP-1 connected/enabled
+      (26 modes incl. 3024x1986 and 5040x3312, vrr_capable=1), card1-DP-2 connected/enabled
+      (34 modes up to 1920x1080), 0 pageflip failures.'
     state: working
   display-audio:
     aura: dev-b93a92cf49ae
@@ -204,9 +219,14 @@ features:
       including 0 iCCl. Separate ISP check against 26B8125 matched 10/10.
     state: working
   gpu:
-    date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/mesa/pull/2403#issuecomment-7666654772
-    kernel: 487fee35a842
+    aura: dev-048369eb64c8
+    by: RyanTheTide
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261214-edge-735485e6-048369eb.md
+    kernel: 735485e60c8c
+    note: 'Promoted EDGE 735485e60c8c + Aura 048369eb + signed mesa-aurora 26.3.0-46
+      (git-e186063e44, Borealis): gpubench-vk render.light 3/3 PASS (19.38 us/submit,
+      CRC valid, 0 GPU faults).'
     state: working
   gpu-neural:
     aura: dev-b93a92cf49ae
@@ -233,18 +253,17 @@ features:
       30/30 PASS (0 FAIL); 0 kernel GPU errors.'
     state: working
   hdcp:
-    aura: dev-b93a92cf49ae
-    date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261213-saved-refresh-r2-487fee35.log
+    aura: dev-048369eb64c8
+    by: RyanTheTide
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261214-edge-735485e6-048369eb.md
     issue: https://github.com/aurora-silicon/linux/issues/4990
-    kernel: 7.3.0-487fee35a842-48919956020.1-aurora-edge
-    note: 'Saved EDGE 487fee35a842: all 4 external DCPs (2b2e/392e/302e/306e) bind
-      SEP ch 7/9/11/13, start DP ep 0x29 and HDCP eps 0x2d/0x2b, SEP hdcp ready, DRM
-      Content Protection=Undesired and HDCP Content Type=Type 0 verified on HDMI-A-1
-      and DP-1..12; prior DP-2 run transitioned to Desired without reaching Enabled
-      (no HDCP 2.2 sink attached during this check). [13 Dec connector check](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/fleet/20261213-hdcp-properties.md)
-      on 487fee35a842 found both properties on 13/13 external connectors at rest.
-      No authentication requested.'
+    kernel: 735485e60c8c
+    note: 'Promoted EDGE 735485e60c8c + Aura 048369eb: all 4 external DCPs (2b2e/392e/302e/306e)
+      bind SEP ch 7/9/11/13 and start DP ep 0x29 + HDCP eps 0x2d/0x2b; 392e00000.dcp
+      instantiates HDCP1/HDCP2 controllers on DP-2; SEP hdcp ready; DRM Content Protection=Undesired
+      and HDCP Content Type=Type 0 on HDMI-A-1 and DP-1..12 (active auth tracked in
+      linux#4990).'
     state: partial
   hdmi-cec:
     aura: 1.0.0b19
@@ -303,42 +322,42 @@ features:
       (>150 ohm) plugged in for Jack Impedance readout and 1.25/3 V RMS characterization'
     state: untested
   input:
-    aura: dev-b93a92cf49ae
+    aura: dev-048369eb64c8
     by: RyanTheTide
-    date: '2026-12-12'
-    evidence: https://github.com/aurora-silicon/fedora-aurora/pull/730
-    kernel: 3d1b89eef820
-    note: Stub 27.2. Saved Linux boot, MTP in host mode. Light, Medium and Firm each
-      verified by driver readback and the Settings helper at 23bb497e with isolated
-      state. Medium restored. No physical presses. Prior input coverage https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261207-hw-validate-night.log.
-      10/10 simulated add and bind decisions correct with read-only sysfs.
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261214-edge-735485e6-048369eb.md
+    kernel: 735485e60c8c
+    note: 'Promoted EDGE 735485e60c8c + Aura 048369eb: Apple MTP keyboard, multi-touch,
+      Force Click, and Apple SMC power/lid events bound.'
     state: working
   jpeg:
-    aura: dev-b93a92cf49ae
+    aura: dev-048369eb64c8
     by: RyanTheTide
-    date: '2026-12-12'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261212-media-parity-3d1b89eef820.log
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261214-edge-735485e6-048369eb.md
     issue: https://github.com/aurora-silicon/linux/issues/4463
-    kernel: 3d1b89eef820
-    note: Saved Edge on the 27.2 stub. Bound JPEG encoders video12 and video15 delivered
-      16/16 NV12 and NV16 frames at 1080p, byte-identical on 8/8 pairs. PSNR-Y 36.82–37.53
-      dB via libjpeg-turbo. T6050 still exposes no hardware JPEG decoder. The earlier
-      probe changed only the first byte per row.
+    kernel: 735485e60c8c
+    note: 'Promoted EDGE 735485e60c8c + Aura 048369eb (27.2 stub): apple-jpeg (/dev/video12,
+      /dev/video13) v4l2jpegenc 16/16 720p NV12 frames encoded (56136 B sample, rc=0);
+      hardware decode tracked in linux#4463.'
     state: partial
   kbd-backlight:
-    aura: dev-b93a92cf49ae
-    date: '2026-12-13'
-    evidence: evidence/k114s/20261213-edge-refresh-487fee35.log
-    kernel: 7.3.0-487fee35a842-48919956020.1-aurora-edge
-    note: 'Saved EDGE 487fee35: apple::kbd_backlight sysfs online (max=255).'
+    aura: dev-048369eb64c8
+    by: RyanTheTide
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261214-edge-735485e6-048369eb.md
+    kernel: 735485e60c8c
+    note: 'Promoted EDGE 735485e60c8c + Aura 048369eb: apple::kbd_backlight sysfs
+      online (max_brightness=255, preserved at 0).'
     state: working
   magsafe:
-    aura: dev-b93a92cf49ae
-    date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261206-magsafe.log
-    kernel: 7.3.0-487fee35a842-48919956020.1-aurora-edge
-    note: MagSafe 3 PD contract on tps6598x-1-08 (port0 sink, usb_power_delivery),
-      macsmc-ac online=1, battery Full 100%.
+    aura: dev-048369eb64c8
+    by: RyanTheTide
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261214-edge-735485e6-048369eb.md
+    kernel: 735485e60c8c
+    note: 'Promoted EDGE 735485e60c8c + Aura 048369eb: macsmc-ac online=1, tps6598x-source-psy-1-08
+      online=1, battery 100% Full.'
     state: working
   mic-lid-disconnect:
     aura: 20261210-main-10f2289c
@@ -354,80 +373,89 @@ features:
       in speakerguardd#381 (fixed by asahi-audio#63 / fedora-aurora#715).'
     state: working
   mics:
-    aura: 1.0.0b19
+    aura: dev-048369eb64c8
     by: RyanTheTide
-    date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261207-hw-validate-night.log
-    kernel: f5f6446c0265
-    note: default source alsa_input.platform-audio.6.auto.multichannel-input records
-      ambient audio (-78.1 dBFS over 152372 samples, covered room; wav deleted)
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261214-edge-735485e6-048369eb.md
+    kernel: 735485e60c8c
+    note: 'Promoted EDGE 735485e60c8c + Aura 048369eb: hw:0,0 (hpai) silent 3ch 48
+      kHz FLOAT_LE capture PASS (144000 samples, RMS -72.1 dBFS, WAV deleted); speakerguardd-v2
+      0.75 active; apple,hpai/lpai-indicator 0 errors.'
     state: working
   mte:
-    aura: dev-b93a92cf49ae
+    aura: dev-048369eb64c8
     by: RyanTheTide
-    date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261213-saved-refresh-487fee35.log
-    kernel: 487fee35a842
-    note: 'Saved EDGE 487fee35a842: ARM64 MTE verified in userspace: AT_HWCAP2=0x17e53fbe6181
-      MTE=1, PR_GET_TAGGED_ADDR_CTRL=0x7fff3, granule tag readback 5/9, matching rw
-      OK, mismatch raises SIGSEGV(SEGV_MTESERR) PASS.'
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261214-edge-735485e6-048369eb.md
+    kernel: 735485e60c8c
+    note: 'Promoted EDGE 735485e60c8c + Aura 048369eb: AT_HWCAP2 MTE=1, PR_GET_TAGGED_ADDR_CTRL=0x7fff3,
+      stg/ldg granule tags exact (5, 9), mismatched tag raises SIGSEGV(SEGV_MTESERR)
+      PASS.'
     state: working
   nfc:
-    aura: 20261210-main-10f2289c
-    by: MAC-K114S
-    date: '2026-12-10'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261210-promoted-0bb278a5-reverify.log
-    kernel: 0bb278a539f2
-    note: 'Promoted default 0bb278a539f2 + Stage 2 20261210-main-10f2289c (#4710 merged):
-      apple-stockholm 3-09 binds at boot (NCI 1.0, manufacturer 0x04, firmware 41010160,
-      parked off).'
+    aura: dev-048369eb64c8
+    by: RyanTheTide
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261214-edge-735485e6-048369eb.md
+    kernel: 735485e60c8c
+    note: 'Promoted EDGE 735485e60c8c + Aura 048369eb: apple-stockholm 3-09 NCI 1.0
+      controller (manufacturer 0x04, firmware 41010160, 0 RF interfaces; parked off).'
     state: working
   notch:
-    aura: 1.0.0b19
-    date: '2026-12-08'
-    evidence: https://github.com/aurora-silicon/fedora-aurora/pull/689#issuecomment-7506271685
-    kernel: f5f6446c0265
-    note: 'GNOME split top bar PROLED pill (fedora-aurora#689 ea2626cc5d07): shown+cropped+calendar+1.5x+multimon+0px-privacy-overlap
-      PASS'
+    aura: dev-048369eb64c8
+    by: RyanTheTide
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261214-edge-735485e6-048369eb.md
+    kernel: 735485e60c8c
+    note: 'Promoted EDGE 735485e60c8c + Aura 048369eb: apple-dcp 48ae00000.dcp detected
+      96 px notch (shown); DT panel-cutout and notch-height present.'
     state: working
   nvme:
-    aura: dev-b93a92cf49ae
-    date: '2026-12-13'
-    evidence: evidence/k114s/20261213-edge-refresh-487fee35.log
-    kernel: 7.3.0-487fee35a842-48919956020.1-aurora-edge
-    note: 'Saved EDGE 487fee35: APPLE SSD AP1024Z 931.8G online, 0 NVMe dmesg errors.'
+    aura: dev-048369eb64c8
+    by: RyanTheTide
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261214-edge-735485e6-048369eb.md
+    kernel: 735485e60c8c
+    note: 'Promoted EDGE 735485e60c8c + Aura 048369eb: 256 MiB fsync write 1451.4
+      MB/s, cold read 2625.2 MB/s, SHA-256 bit-exact match.'
     state: working
   nvram:
-    aura: dev-b93a92cf49ae
-    date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261213-saved-refresh-r2-487fee35.log
-    kernel: 7.3.0-487fee35a842-48919956020.1-aurora-edge
-    note: 'Saved EDGE 487fee35a842: aurora-nvram 42 vars, write/read/delete/verify
-      round-trip of system:aurora-hv-test PASS.'
+    aura: dev-048369eb64c8
+    by: RyanTheTide
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261214-edge-735485e6-048369eb.md
+    kernel: 735485e60c8c
+    note: 'Promoted EDGE 735485e60c8c + Aura 048369eb: 42 NVRAM variables read; common:bsync2-probe
+      write/read/delete round-trip verified clean.'
     state: working
   perf-pmu:
-    aura: dev-b93a92cf49ae
-    date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261207-hw-validate-night.log
-    kernel: 7.3.0-487fee35a842-48919956020.1-aurora-edge
-    note: apple_t6050_pmu registered under /sys/bus/event_source/devices/ on saved
-      2026-12-13 EDGE.
+    aura: dev-048369eb64c8
+    by: RyanTheTide
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261214-edge-735485e6-048369eb.md
+    kernel: 735485e60c8c
+    note: 'Promoted EDGE 735485e60c8c + Aura 048369eb: /sys/bus/event_source/devices/apple_t6050_pmu
+      registered.'
     state: working
   power-profiles:
-    aura: dev-b93a92cf49ae
-    date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261207-hw-validate-night.log
-    kernel: 7.3.0-487fee35a842-48919956020.1-aurora-edge
-    note: tuned-ppd and aurora-power-budget both active on saved 2026-12-13 EDGE.
+    aura: dev-048369eb64c8
+    by: RyanTheTide
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261214-edge-735485e6-048369eb.md
+    kernel: 735485e60c8c
+    note: 'Promoted EDGE 735485e60c8c + Aura 048369eb: tuned 2.29.0 + tuned-ppd +
+      aurora-power-budget 0.1.13-12 drives platform_profile balanced->low-power->balanced
+      cleanly.'
     state: working
   prores:
-    date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/fedora-aurora/pull/742#issuecomment-7656387134
-    kernel: 7.3.0-487fee35a842-48919956020.1-aurora-edge
-    note: 'fedora-aurora#742 (e2e1473f6cc3) F44 v4l2proresdec A/B on apple-prores
-      (/dev/video11): 8/8 routes (96/96 frames) PASS — ap4h 8-bit/16-bit & ap4x 16-bit
-      alpha -> A444_10LE/A444_16LE pixel-exact, decodebin/decodebin3 autoplug, P416_LE/P216_LE/Y444_10LE,
-      dmesg delta 0.'
+    aura: dev-048369eb64c8
+    by: RyanTheTide
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261214-edge-735485e6-048369eb.md
+    kernel: 735485e60c8c
+    note: 'Promoted EDGE 735485e60c8c + Aura 048369eb: apple-prores (/dev/video10,
+      /dev/video11) FFmpeg prores_v4l2m2m (nv16 720p p2) HW encode (2034004 B) and
+      HW decode PASS (rc=0).'
     state: working
   reboot:
     aura: 048369eb64c8
@@ -441,13 +469,13 @@ features:
       rtc1 deep 10/10 with O_DIRECT + fs check.'
     state: working
   refresh:
-    aura: 20261210-main-10f2289c
-    by: MAC-K114S
-    date: '2026-12-10'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261210-promoted-0bb278a5-reverify.log
-    kernel: 0bb278a539f2
-    note: 'Promoted default 0bb278a539f2 (#4059 merged): eDP-1 exposes 26 modes including
-      48/50/60/120 Hz ProMotion refresh rates, 0 DCP crashes.'
+    aura: dev-048369eb64c8
+    by: RyanTheTide
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261214-edge-735485e6-048369eb.md
+    kernel: 735485e60c8c
+    note: 'Promoted EDGE 735485e60c8c + Aura 048369eb: card1-eDP-1 exposes 26 modes
+      including 3024x1986 and 5040x3312 with vrr_capable=1.'
     state: working
   s2idle:
     aura: 048369eb64c8
@@ -461,21 +489,22 @@ features:
       rtc1 deep 10/10 with O_DIRECT + fs check.'
     state: working
   scaler:
-    aura: dev-b93a92cf49ae
-    date: '2026-12-13'
-    evidence: evidence/k114s/20261213-edge-refresh-487fee35.log
-    kernel: 7.3.0-487fee35a842-48919956020.1-aurora-edge
-    note: 'Saved EDGE 487fee35: apple-scaler M2M V4L2 registered at /dev/video16 and
-      /dev/video18.'
+    aura: dev-048369eb64c8
+    by: RyanTheTide
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261214-edge-735485e6-048369eb.md
+    kernel: 735485e60c8c
+    note: 'Promoted EDGE 735485e60c8c + Aura 048369eb: apple-scaler (/dev/video16,
+      /dev/video17) v4l2convert 15-frame 720p->360p NV12 HW scale PASS (rc=0).'
     state: working
   sdcard:
-    aura: 1.0.0b19
+    aura: dev-048369eb64c8
     by: RyanTheTide
-    date: '2026-12-07'
-    evidence: evidence/k114s/20261207-sdcard.log
-    kernel: f5f6446c0265
-    note: 'Samsung 64 GB SDXC hot-plug, SDR104 205 MHz: 86-98 MB/s read, 24 MB/s write,
-      256 MiB write/readback sha match, no errors'
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261214-edge-735485e6-048369eb.md
+    kernel: 735485e60c8c
+    note: 'Promoted EDGE 735485e60c8c + Aura 048369eb: sdhci-pci 0000:02:00.0 (mmc0)
+      SDR104 SDXC 59.7 GiB bound; 16 MiB sequential read-only verify 79.2 MB/s.'
     state: working
   secure-boot:
     aura: 1.0.0b19
@@ -489,44 +518,42 @@ features:
       not yet trialled on T6050; routed to SECBOOT-SHIP.'
     state: broken
   sensors-aop:
-    aura: dev-b93a92cf49ae
+    aura: dev-048369eb64c8
     by: RyanTheTide
-    date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261213-saved-refresh-487fee35.log
-    kernel: 487fee35a842
-    note: 'Saved EDGE 487fee35a842 (27.2 stub): all 5 AOP IIO devices present in K114s
-      ADT (aop-sensors-als-temp, aop-sensors-als, aop-sensors-accel, aop-sensors-devmotion6,
-      aop-sensors-gyro) live and reading cleanly. K114s ADT/AOP does not announce
-      a lid-angle (las) service (linux#4110 closed completed).'
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261214-edge-735485e6-048369eb.md
+    kernel: 735485e60c8c
+    note: 'Promoted EDGE 735485e60c8c + Aura 048369eb (27.2 stub): all 5 AOP IIO devices
+      live (als-temp, als, devmotion6, accel, gyro).'
     state: working
   sep:
-    aura: 20261210-main-10f2289c
-    by: MAC-K114S
-    date: '2026-12-10'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261210-promoted-0bb278a5-reverify.log
-    kernel: 0bb278a539f2
-    note: 'Promoted default 0bb278a539f2: aurora-sep status PASS 30/30 (0 warn, 0
-      fail), 13 endpoints, hwrng 32 B live read, keystore open, keybag present, xart
-      enabled, touchid ready, 0 log errors.'
+    aura: dev-048369eb64c8
+    by: RyanTheTide
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261214-edge-735485e6-048369eb.md
+    kernel: 735485e60c8c
+    note: 'Promoted EDGE 735485e60c8c + Aura 048369eb: apple_sep 502600000.sep ready
+      in 1451 ms (13 endpoints, key store open), aurora-sep status PASS 23/23 (0 warn/fail/log-errors),
+      hwrng 64 B read, 2 Touch ID identities restored across reboot.'
     state: working
   smc:
-    aura: dev-10f2289c6eb7
+    aura: dev-048369eb64c8
     by: RyanTheTide
-    date: '2026-12-12'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261212-edge-3d1b89ee-stage2-38d97870-promote.log
-    kernel: 3d1b89eef820
-    note: 'SMC hwmon + 2 fans + AC + lid + PMU RTC; NEW with 3d1b (#4857/#5664): thermal
-      zones soc-die-thermal + macsmc_soc_die (power_allocator), cpufreq cooling devices,
-      CPU energy model cpu0/6/12; 18-thread load: die 106.6 C at 10 s then held 99-100
-      C with CPU 4.18 -> ~2 GHz, 61.6 C after'
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261214-edge-735485e6-048369eb.md
+    kernel: 735485e60c8c
+    note: 'Promoted EDGE 735485e60c8c + Aura 048369eb: macsmc_hwmon (fan1/fan2), macsmc_soc_die,
+      macsmc_battery, macsmc_ac, 3 thermal zones, macsmc-rtc (rtc0) and apple-pmu-rtc
+      (rtc1) live.'
     state: working
   sme:
-    aura: dev-b93a92cf49ae
-    date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261207-hw-validate-night.log
-    kernel: 7.3.0-487fee35a842-48919956020.1-aurora-edge
-    note: CPU Features expose sme/sme2/sme2p1; userspace prctl(PR_SME_GET_VL)=64 bytes
-      (512-bit SVL) live on M5 Pro.
+    aura: dev-048369eb64c8
+    by: RyanTheTide
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261214-edge-735485e6-048369eb.md
+    kernel: 735485e60c8c
+    note: 'Promoted EDGE 735485e60c8c + Aura 048369eb: prctl(PR_SME_GET_VL)=64 (512-bit);
+      CPU flags expose sme, sme2, sme2p1 and full SME2 matrix extensions.'
     state: working
   speakers:
     aura: 1.0.0b20-102-g2f575c73
@@ -544,12 +571,13 @@ features:
       silent greeter->user->greeter handover PASS (20261212-speakers-login-screen.log).'
     state: partial
   stub-272:
-    aura: dev-b93a92cf49ae
-    date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261207-hw-validate-night.log
-    kernel: 7.3.0-487fee35a842-48919956020.1-aurora-edge
-    note: os-fw-version 27.2, system-fw-version 27.2, iboot2 mBoot-20457.41.3, stage1
-      1.0.0b20-102-g2f575c73, stage2 dev-b93a92cf49ae (boot_id 51ff668a).
+    aura: dev-048369eb64c8
+    by: RyanTheTide
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261214-edge-735485e6-048369eb.md
+    kernel: 735485e60c8c
+    note: 'Promoted EDGE 735485e60c8c + Aura 048369eb: os-fw-version 27.2, system-fw-version
+      27.2, Stage 1 1.0.0b20-179-gb8c198bd, Stage 2 dev-048369eb64c8.'
     state: working
   tb-display-tunnel:
     aura: 1.0.0b19
@@ -603,36 +631,42 @@ features:
       tracked in #4684'
     state: working
   touchid-lid-disable:
-    aura: dev-b93a92cf49ae
-    date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261213-saved-refresh-r2-487fee35.log
-    kernel: 7.3.0-487fee35a842-48919956020.1-aurora-edge
-    note: 'Saved EDGE 487fee35a842: emulated uinput SW_LID under systemd-inhibit hides
-      fprintd Device/0 on close (ao 0) and restores Device/1 on open.'
+    aura: dev-048369eb64c8
+    by: RyanTheTide
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261214-edge-735485e6-048369eb.md
+    kernel: 735485e60c8c
+    note: 'Promoted EDGE 735485e60c8c + Aura 048369eb: emulated uinput SW_LID under
+      systemd-inhibit hides fprintd Device/0 on close and restores Device/1 with 2
+      enrolled fingers on open.'
     state: working
   touchscreen:
-    aura: dev-b93a92cf49ae
-    date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261207-hw-validate-night.log
-    kernel: 7.3.0-487fee35a842-48919956020.1-aurora-edge
-    note: Apple MTP touch screen (event5), Force Click (event0), keyboard (event3),
-      and multi-touch (event6) enumerated on saved EDGE.
+    aura: dev-048369eb64c8
+    by: RyanTheTide
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261214-edge-735485e6-048369eb.md
+    kernel: 735485e60c8c
+    note: 'Promoted EDGE 735485e60c8c + Aura 048369eb: Apple MTP touch screen bound
+      alongside MTP keyboard, multi-touch and Force Click.'
     state: working
   usb:
-    aura: dev-b93a92cf49ae
-    date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261207-hw-validate-night.log
-    kernel: 7.3.0-487fee35a842-48919956020.1-aurora-edge
-    note: USB 2/3 root hubs + Realtek hubs + Samsung PSSD T7 (04e8:4001) + Plugable
-      UD-ULTC4K (17e9:6011) live on saved EDGE.
+    aura: dev-048369eb64c8
+    by: RyanTheTide
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261214-edge-735485e6-048369eb.md
+    kernel: 735485e60c8c
+    note: 'Promoted EDGE 735485e60c8c + Aura 048369eb: USB 2/3 root hubs, Realtek
+      hubs, Samsung PSSD T7 (04e8:4001) and Plugable UD-ULTC4K (17e9:6011) enumerated.'
     state: working
   usb-pd:
-    aura: dev-b93a92cf49ae
-    date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261207-hw-validate-night.log
-    kernel: 7.3.0-487fee35a842-48919956020.1-aurora-edge
-    note: tps6598x PD contracts live on port0 (1-08 sink online=1), port1 (1-0a host/sink
-      online=1), and port3 (host/source usb_power_delivery).
+    aura: dev-048369eb64c8
+    by: RyanTheTide
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261214-edge-735485e6-048369eb.md
+    kernel: 735485e60c8c
+    note: 'Promoted EDGE 735485e60c8c + Aura 048369eb: tps6598x-source-psy contracts
+      live on 1-08/1-0a/1-0c (online=1) and 2-0c (online=0) with port0/port1/port3
+      partners.'
     state: working
   usb4-pcie:
     aura: 1.0.0b19
@@ -648,20 +682,23 @@ features:
       not force link loss or run a storage workload.'
     state: working
   video:
-    aura: dev-b93a92cf49ae
-    date: '2026-12-13'
-    evidence: evidence/k114s/20261213-media-crypto-487fee35.log
-    kernel: 7.3.0-487fee35a842-48919956020.1-aurora-edge
-    note: 'Saved EDGE 487fee35: H.264 VAAPI/v4l2request HW decode via /dev/video17
-      [avd] rc=0, 0 faults.'
+    aura: dev-048369eb64c8
+    by: RyanTheTide
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261214-edge-735485e6-048369eb.md
+    kernel: 735485e60c8c
+    note: 'Promoted EDGE 735485e60c8c + Aura 048369eb: avd (/dev/video18) v4l2slh264dec
+      and v4l2slh265dec HW decode PASS (rc=0, 0 errors).'
     state: working
   video-enc:
-    aura: dev-b93a92cf49ae
-    date: '2026-12-13'
-    evidence: evidence/k114s/20261213-media-crypto-487fee35.log
-    kernel: 7.3.0-487fee35a842-48919956020.1-aurora-edge
-    note: 'Saved EDGE 487fee35: apple-ave v4l2h264enc 15-frame 640x360 HW encode PASS
-      (206145 B), 0 faults.'
+    aura: dev-048369eb64c8
+    by: RyanTheTide
+    date: '2026-12-14'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261214-edge-735485e6-048369eb.md
+    kernel: 735485e60c8c
+    note: 'Promoted EDGE 735485e60c8c + Aura 048369eb: apple-ave (/dev/video14, /dev/video15)
+      v4l2h264enc (206145 B) and v4l2h265enc (207017 B) 15-frame 640x360 HW encode
+      PASS, FFmpeg decode verified.'
     state: working
   vrr:
     by: MAC-K114S
