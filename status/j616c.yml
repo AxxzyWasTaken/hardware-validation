@@ -51,13 +51,12 @@ features:
       0 GPU/DART faults
     state: working
   camera:
-    aura: 1.0.0b20
-    by: AxxzyWasTaken
-    date: '2026-12-10'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616c/20261210-j616c-next3-validation.log
-    kernel: ccdbe862f560
-    note: apple-isp /dev/video0 v4l2-ctl --stream-mmap --stream-count=10 PASS (0 new
-      ISP/DART faults)
+    by: allanclempe
+    date: '2026-12-13'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616c/20261213-linux-6002-camera.md
+    kernel: 8be51d807b34c39672338b7c8d4f9043455e16ec
+    note: 'Linux #6002 NV12 1080p 59.63 fps and 720p 60.08 fps, then 1080p 29.95 fps
+      with ANE. No ISP errors or warnings.'
     state: working
   cpu-info:
     aura: 1.0.0b20
