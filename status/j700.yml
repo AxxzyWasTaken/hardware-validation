@@ -217,11 +217,14 @@ features:
     note: jack detect + correct L/R stereo (Ryan listened)
     state: working
   input:
-    date: '2026-12-10'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261210-kernel-aurora-58-refresh.log
-    kernel: 7.3.0-58.fc44.aurora.aarch64
-    note: libinput enumerates Apple MTP keyboard, multi-touch trackpad, SMC power/lid
-      events, headphone jack
+    aura: dev-b8c198bdd3c1
+    by: RyanTheTide
+    date: '2026-12-13'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261213-edge-453da1d9-nvram-lid-usb-reboot.md
+    kernel: 453da1d981f9f7c17c91e168274fafc9573f352f
+    note: On 27.2 saved boot, libinput enumerated Apple MTP keyboard, Apple MTP multi-touch,
+      Apple SMC power/lid events, and Headphone Jack. Interactive typing and trackpad
+      gesture check queued.
     state: working
   jpeg:
     aura: dev-b8c198bdd3c1
@@ -233,13 +236,15 @@ features:
       for 15 frames. Software decode differed by at most one code value per channel.
     state: working
   mic-lid-disconnect:
-    aura: 1.0.0b20-gfaaeed17
-    by: DjDeveloperr
-    date: '2026-12-10'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261210-default-730-stale-refresh.log
-    kernel: 7.3.0+
-    note: 'Default 7.3.0+ (731845f6), speakerguardd-v2 0.72: uinput SW_LID close removes
-      sgv2.mic.j700 from PipeWire; open restores it as default source'
+    aura: dev-b8c198bdd3c1
+    by: RyanTheTide
+    date: '2026-12-13'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261213-edge-453da1d9-nvram-lid-usb-reboot.md
+    kernel: 453da1d981f9f7c17c91e168274fafc9573f352f
+    note: On 27.2 saved boot with packaged speakerguardd-v2 0.75, synthetic uinput
+      SW_LID close removed sgv2.mic.j700 and sgv2.mic.j700.in (Internal Mic Jack off)
+      and reopen restored sgv2.mic.j700 as default source. Physical lid hardware check
+      queued.
     state: working
   mics:
     aura: dev-b8c198bdd3c1
@@ -269,13 +274,14 @@ features:
       reads 1417.78, 1356.74 and 1369.31 MiB/s. Observed discards only.
     state: working
   nvram:
-    aura: 1.0.0b20-gfaaeed17
-    by: DjDeveloperr
-    date: '2026-12-10'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261210-default-730-stale-refresh.log
-    kernel: 7.3.0+
-    note: 'Default 7.3.0+ (731845f6): asahi-nvram on /dev/mtd3 write/read/delete round-trip
-      PASS'
+    aura: dev-b8c198bdd3c1
+    by: RyanTheTide
+    date: '2026-12-13'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261213-edge-453da1d9-nvram-lid-usb-reboot.md
+    kernel: 453da1d981f9f7c17c91e168274fafc9573f352f
+    note: On 27.2 saved boot, aurora-nvram completed /dev/mtd3 write/read/delete round-trip
+      on a temporary key and confirmed VariableNotFound after delete. Startup-disk
+      switching untested.
     state: working
   perf-pmu:
     aura: dev-b8c198bdd3c1
@@ -305,10 +311,14 @@ features:
       Profile 3 read back. 10-bit sequence PSNR 79.93 dB.
     state: working
   reboot:
-    date: '2026-12-10'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261210-kernel-aurora-58-refresh.log
-    kernel: 7.3.0-58.fc44.aurora.aarch64
-    note: clean one-shot reboot to/from 7.3.0-58; Apple SoC Watchdog active (60 s)
+    aura: dev-b8c198bdd3c1
+    by: RyanTheTide
+    date: '2026-12-13'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261213-edge-453da1d9-nvram-lid-usb-reboot.md
+    kernel: 453da1d981f9f7c17c91e168274fafc9573f352f
+    note: On 27.2 saved boot, plain reboot returned cleanly to desktop in 40 s (boot_success=1,
+      Enforcing, 0 failed units) and Apple SoC Watchdog (/dev/watchdog0, 60 s) is
+      active. Cold power-off/on queued.
     state: working
   s2idle:
     aura: dev-b8c198bdd3c1
@@ -411,25 +421,34 @@ features:
     note: fprintd verify-match on the SEP sensor (Ryan, 09:08)
     state: working
   touchid-lid-disable:
-    aura: 1.0.0b19
+    aura: dev-b8c198bdd3c1
     by: RyanTheTide
-    date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261206-touchid.log
-    kernel: f5f6446c0265
-    note: fprintd removes apple-sep on lid close and re-probes it on open (3 cycles)
+    date: '2026-12-13'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261213-edge-453da1d9-nvram-lid-usb-reboot.md
+    kernel: 453da1d981f9f7c17c91e168274fafc9573f352f
+    note: 'On 27.2 saved boot, synthetic uinput SW_LID close caused fprintd to remove
+      apple-sep (No devices available) and reopen re-probed cleanly (error: none,
+      3 enrolled fingers loaded). Physical lid hardware check queued.'
     state: working
   usb:
-    date: '2026-12-10'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261210-kernel-aurora-58-refresh.log
-    kernel: 7.3.0-58.fc44.aurora.aarch64
-    note: VIA Labs 2109:2122 USB2.0 Hub + USB2/USB3 root hubs enumerated via lsusb
+    aura: dev-b8c198bdd3c1
+    by: RyanTheTide
+    date: '2026-12-13'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261213-edge-453da1d9-nvram-lid-usb-reboot.md
+    kernel: 453da1d981f9f7c17c91e168274fafc9573f352f
+    note: On 27.2 saved boot, 10 Gbps USB 3.x hub + Samsung PSSD T7 (uas), 5 Gbps
+      Plugable UD-ULTC4K dock (1 Gbps cdc_ncm Ethernet link up), and 480 Mbps USB
+      2.0 hub + Titan Security Key v2 enumerated cleanly.
     state: working
   usb-pd:
-    date: '2026-12-10'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261210-kernel-aurora-58-refresh.log
-    kernel: 7.3.0-58.fc44.aurora.aarch64
-    note: port0 (sink/device, partner=1) and port1 (source/host, partner=1) active;
-      Left-back VDM route via m3 (partner 0x73213102) up (rc 0)
+    aura: dev-b8c198bdd3c1
+    by: RyanTheTide
+    date: '2026-12-13'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261213-edge-453da1d9-nvram-lid-usb-reboot.md
+    kernel: 453da1d981f9f7c17c91e168274fafc9573f352f
+    note: On 27.2 saved boot, typec/port0 active in sink/host PD role (usb_pd=yes,
+      AC online 100%, DP Alt Mode SVID ff01) and typec/port1 active in source/host
+      role. Cross-port charger/USB3 swap queued.
     state: working
   video:
     aura: dev-b8c198bdd3c1
@@ -450,14 +469,14 @@ features:
       three 30-frame runs. No SError in these trials.
     state: working
   wake-on-lan:
-    aura: 1.0.0b19
+    aura: dev-b8c198bdd3c1
     by: RyanTheTide
-    date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261206-sleep-wowlan.log
-    kernel: f5f6446c0265
-    note: WoWLAN magic packet woke the Neo from deep sleep in <1 s (SMC wake record
-      wifibt); left disabled by default. On 13 Dec, radio fw 25G83 resumed after timed
-      wake only. Wireless wake was not retested.
+    date: '2026-12-13'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261213-edge-453da1d9-radio-wowlan-6ghz.md
+    kernel: 453da1d981f9f7c17c91e168274fafc9573f352f
+    note: On 27.2 with radio fw 25G83, UDP port 9 magic packet woke J700 from deep
+      sleep in 0.475 s (SMC wake record wifibt, firmware reason 0, suspend_stats 3->4
+      fail 0). Pre-test wowlan config restored.
     state: working
   wifi:
     aura: dev-b8c198bdd3c1
@@ -470,12 +489,12 @@ features:
       result.
     state: working
   wifi-6ghz:
-    aura: 1.0.0b19
+    aura: dev-b8c198bdd3c1
     by: RyanTheTide
-    date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261206-wifi-6ghz.log
-    kernel: f5f6446c0265
-    note: WPA3-SAE join at 5975 MHz (6 GHz ch 5), HE-MCS 9 2x2, DHCP + 0% ping loss;
-      AP = buildbox mt7925u. On 13 Dec, radio fw 25G83 advertised 24 frequencies in
-      the 6 GHz band. The connection stayed on 5745 MHz.
+    date: '2026-12-13'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261213-edge-453da1d9-radio-wowlan-6ghz.md
+    kernel: 453da1d981f9f7c17c91e168274fafc9573f352f
+    note: On 27.2 with radio fw 25G83, joined 5975 MHz ch 5 WPA3-SAE (802.11ax 20
+      MHz), obtained DHCP, 20/20 pings 0% loss avg 0.673 ms, and restored normal 5745
+      MHz link.
     state: working
