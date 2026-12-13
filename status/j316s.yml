@@ -129,14 +129,15 @@ features:
       else on it is testable); test on another J316s'
     state: untested
   display-audio:
-    aura: 1.0.0b19
+    aura: dev-b93a92cf49ae
     by: RyanTheTide
-    date: '2026-12-06'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261206-ext-display.log
+    date: '2026-12-13'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j316s/20261213-dp-audio-272.md
     issue: https://github.com/aurora-silicon/linux/issues/4621
-    kernel: f5f6446c0265
-    note: DP audio reaches the MSI (line-out capture, +15 dB tone); generic output
-      name (#4621)
+    kernel: 8b06c2bae9f9
+    note: 27.2. Both channels reached the MSI line output. The recording has 35 quiet
+      intervals during left-channel startup. Cause unresolved. Generic naming tracked
+      separately.
     state: working
   egpu:
     by: RyanTheTide
