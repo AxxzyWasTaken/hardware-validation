@@ -49,7 +49,9 @@ features:
     date: '2026-12-10'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261210-kernel-aurora-58-refresh.log
     kernel: 7.3.0-58.fc44.aurora.aarch64
-    note: Bluetooth powered, 13 devices discovered in 5 s scan, 0 HCI errors
+    note: Bluetooth powered, 13 devices discovered in 5 s scan, 0 HCI errors. On 13
+      Dec, radio fw 25G83 was powered with no device connected at handback. No new
+      discovery or pairing test.
     state: working
   boot:
     aura: dev-b8c198bdd3c1
@@ -327,13 +329,17 @@ features:
     note: 'Enforce chain proven with an enforcing Stage 2 trial + owner keys on EDGE:
       unsigned/foreign/tampered UKI and tampered Stage 2 refused; unsigned module,
       kexec, /dev/mem refused. Enforcing Stage 1 enrolment, release keys, installer
-      option, read-only root still open.'
+      option, read-only root still open. On 13 Dec, the saved boot reported advisory
+      mode and UEFI Secure Boot off. The earlier enforcing trial remains separate.'
     state: partial
   sensors-aop:
-    date: '2026-12-10'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261210-kernel-aurora-58-refresh.log
-    kernel: 7.3.0-58.fc44.aurora.aarch64
-    note: aop-sensors-als live via IIO (0.55 lux); J700 AOP has ALS + audio only
+    aura: dev-b8c198bdd3c1
+    by: RyanTheTide
+    date: '2026-12-13'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261213-edge-453da1d9-platform.md
+    kernel: 453da1d981f9f7c17c91e168274fafc9573f352f
+    note: 27.2 AOP exposed ALS and audio. Eight zero readings in the dark, up to 0.394074
+      lux with panel lit, eight zeros after each wake. No calibration check.
     state: working
   sep:
     aura: dev-b8c198bdd3c1
@@ -364,14 +370,14 @@ features:
       tiles, 4352 FMOPA values and 1088 ZT0 bytes.
     state: working
   speakers:
+    aura: dev-b8c198bdd3c1
     by: RyanTheTide
-    date: '2026-12-12'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261212-speakers-login-screen.log
-    kernel: 864126f1e305
-    note: 'Signed speakerguardd-v2 0.75 (speakerguardd#382, #385; fedora-aurora#720)
-      + pipewire 1.6.11 aurora5: silent user -> gdm-greeter -> autologin handover
-      PASS (sgv2.voicing.j700 40 % at greeter, links=1 carrier=1, 0 trips, 0 AVC).
-      Earlier row: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261210-kernel-aurora-58-refresh.log'
+    date: '2026-12-13'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261213-edge-453da1d9-platform.md
+    kernel: 453da1d981f9f7c17c91e168274fafc9573f352f
+    note: 27.2 Silent SGV2 routing only. Three snapshots including return from both
+      sleep modes showed the default voicing sink, both output links and zero service
+      restarts. No sound played. Prior login check https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261212-speakers-login-screen.log
     state: working
   stub-272:
     aura: dev-b8c198bdd3c1
@@ -441,7 +447,8 @@ features:
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261206-sleep-wowlan.log
     kernel: f5f6446c0265
     note: WoWLAN magic packet woke the Neo from deep sleep in <1 s (SMC wake record
-      wifibt); left disabled by default
+      wifibt); left disabled by default. On 13 Dec, radio fw 25G83 resumed after timed
+      wake only. Wireless wake was not retested.
     state: working
   wifi:
     aura: dev-b8c198bdd3c1
@@ -460,5 +467,6 @@ features:
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261206-wifi-6ghz.log
     kernel: f5f6446c0265
     note: WPA3-SAE join at 5975 MHz (6 GHz ch 5), HE-MCS 9 2x2, DHCP + 0% ping loss;
-      AP = buildbox mt7925u
+      AP = buildbox mt7925u. On 13 Dec, radio fw 25G83 advertised 24 frequencies in
+      the 6 GHz band. The connection stayed on 5745 MHz.
     state: working
