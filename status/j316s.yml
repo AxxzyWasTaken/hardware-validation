@@ -175,6 +175,8 @@ features:
     kernel: 9d743761e310
     note: EDGE cut c12131102-9d743761 guarded one-shot Supplemental Mesa runner test
       on saved 8b06c2bae9f9, Aura dev-b93a92cf49ae passed 19/19. See evidence/j316s/20261213-mesa-sync-pressure.md#incomplete-json-output.
+      The MSAA transfer client at dd4dd78cd6af matched all 32 pairs on saved 8b06c2bae9f9.
+      See evidence/j316s/20261213-mesa-msaa-xfer.md.
     state: working
   hdcp:
     aura: dev-b93a92cf49ae
