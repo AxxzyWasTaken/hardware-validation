@@ -36,16 +36,13 @@ features:
       log https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261210-ane-bench-refresh.log'
     state: working
   bench-gpu:
-    aura: 1.0.0b19
-    by: NEO-GREEN
-    date: '2026-12-06'
-    evidence: https://browser.geekbench.com/v6/compute/7005476
-    kernel: f5f6446c0265
-    note: 'Default Fedora 45 Testing userland now ships OpenCL (aurora-platform-core
-      44-63 Requires mesa-aurora-libOpenCL, fedora#637). GB 6.7.1 OpenCL (Rusticl,
-      Apple A18 Pro G17P B1) 8/8 workloads: https://browser.geekbench.com/v6/compute/7005476
-      ; Vulkan (Borealis, Mesa 26.3.0-40) 8/8: https://browser.geekbench.com/v6/compute/7005479
-      ; 0 GPU faults. Log: evidence/j700/20261206-bench-gpu.log'
+    aura: dev-b8c198bdd3c1
+    by: RyanTheTide
+    date: '2026-12-13'
+    evidence: https://browser.geekbench.com/v6/compute/7014449
+    kernel: 453da1d981f9f7c17c91e168274fafc9573f352f
+    note: 27.2 Vulkan and OpenCL each completed 8/8 Geekbench workloads. OpenCL https://browser.geekbench.com/v6/compute/7014450.
+      Score retrieval returned HTTP 403 for both.
     state: working
   bluetooth:
     date: '2026-12-10'
@@ -169,24 +166,23 @@ features:
       aurora-installer#399 ESP check.
     state: untested
   gpu:
-    date: '2026-12-10'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261210-kernel-aurora-58-refresh.log
-    kernel: 7.3.0-58.fc44.aurora.aarch64
-    note: 'aurora bound G17P B1 (/dev/dri/renderD128) + Mesa 26.3.0-45 (07d1abe6):
-      deqp-vk api.smoke 8/8 PASS, 0 GPU faults. Mesa #2351 exact 76c5b5a89d5b against
-      bc0019eb on kernel 7.3.0-58: the five targeted forced-spill cases went from
-      0/15 to 15/15 pass. Plain CTS outcomes matched for 53,764 cases, including one
-      shared failure. In 7,268 spill-stress cases, six failures became passes and
-      two remained unchanged. No new failures, crashes, GPU faults, recoveries or
-      timeouts. https://github.com/aurora-silicon/mesa/pull/2351#issuecomment-7592051904'
+    aura: dev-b8c198bdd3c1
+    by: RyanTheTide
+    date: '2026-12-13'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261213-edge-453da1d9-gpu.md
+    kernel: 453da1d981f9f7c17c91e168274fafc9573f352f
+    note: 27.2 saved boot with Mesa 07d1abe6e6. GL 13083, down 12.32% in an unmatched
+      comparison. vkmark 11776. Separate probe reached 1470 MHz.
     state: working
   gpu-rt-mesh:
-    date: '2026-12-10'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261210-kernel-aurora-58-refresh.log
-    kernel: 7.3.0-58.fc44.aurora.aarch64
-    note: '7.3.0-58 + Mesa 26.3.0-45: gpubench-rt-vk rt.rays 490.0 Mray/s (621.1 Mray/s
-      gpu), 0 GPU faults'
-    state: working
+    aura: dev-b8c198bdd3c1
+    by: RyanTheTide
+    date: '2026-12-13'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j700/20261213-edge-453da1d9-gpu.md
+    kernel: 453da1d981f9f7c17c91e168274fafc9573f352f
+    note: 27.2 API smoke 8/8 and mesh 2/2 passed. Missing rayQuery prevented the ray
+      benchmark. https://github.com/aurora-silicon/linux/issues/5996
+    state: partial
   hdcp:
     aura: dev-13ecd872706b
     date: '2026-12-08'
