@@ -146,17 +146,17 @@ features:
     note: EDGE cut c12131846-421d31d2 guarded one-shot
     state: working
   hdcp:
-    by: MAC-J616S
-    date: '2026-12-11'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261211-linux5585-usbc-hdcp.md
-    issue: https://github.com/aurora-silicon/linux/issues/4990
-    kernel: 3ab95c81
-    note: 'Combined #5585/#5526 display module on Edge: MSI USB-C DP-2 reached Enabled
-      on 5/5 requests versus 1/5 on saved a83e69cc, and after both s2idle cycles on
-      each arm. Acer HDMI stayed Desired (-125) on both. The USB-C receiver is a direct
-      sink. Saved kernel and both displays were verified after the trial.
-      [13 Dec connector check](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/fleet/20261213-hdcp-properties.md) on 421d31d215d7 found both properties on 3/3 external connectors at rest. No authentication requested.'
-    state: partial
+    aura: dev-b8c198bdd3c1
+    date: '2026-12-13'
+    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j473/20261213-hdcp-msi-421d31d2.md
+    kernel: 421d31d215d7
+    note: 'Promoted EDGE 421d31d215d7 + Aura b8c198bd: CONFIG_DRM_APPLE_HDCP=y + CONFIG_APPLE_SEP_HDCP_INTERFACE=y,
+      3/3 external connectors expose Content Protection + HDCP Content Type. Active
+      USB-C DP-2 (MSI MPG 325CQRXF HDCP 2.2 sink): type0 Enabled 3.417 s, type1 Enabled
+      1.159 s, DPMS off/on cycle re-auth 3.362 s, holds Enabled across s2idle on rtc1,
+      post-sleep fresh type0/1 1.109/1.110 s, 0 errors. (Acer QG270 HDMI-A-1 is HDCP
+      1.x-only and stays Desired/-125 as dcp-hdcp implements HDCP 2.2.)'
+    state: working
   hdmi-cec:
     aura: 1.0.0b19
     date: '2026-12-05'
