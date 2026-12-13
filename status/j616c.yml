@@ -117,10 +117,10 @@ features:
     date: '2026-12-10'
     evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/j616c/20261210-j616c-next3-validation.log
     kernel: ccdbe862f560
-    note: Mesa 27.0.0-devel (git-cc0e688867) Vulkan 1.4.370; gpubench-vk compute.light
+    note: 'Mesa 27.0.0-devel (git-cc0e688867) Vulkan 1.4.370; gpubench-vk compute.light
       17.95 us/sub, render.light 26.85 us/sub, render.deferred 11.76 Gpix/s (CRC exact),
       compress.bw 1418 GB/s (CRC exact), 0 faults (requires unmerged linux PRs #5146,
-      #5240)
+      #5240)'
     state: partial
   input:
     aura: 1.0.0b19-g70d844e3
