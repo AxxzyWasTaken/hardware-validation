@@ -50,11 +50,16 @@ features:
     note: 'Saved EDGE 487fee35: Bluetooth controller Powered: yes.'
     state: working
   boot:
-    aura: dev-b8c198bdd3c1
+    aura: b8c198bdd3c1
+    by: MAC-K114S
     date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261213-edge-c12131846-421d31d2.md
+    evidence: evidence/k114s/20261213-edge-421d31d2-promote.log
     kernel: 421d31d215d7
-    note: EDGE cut c12131846-421d31d2 guarded one-shot
+    note: 'Promoted merged EDGE cut c12131846-421d31d2 (Stage 2 b8c198bd, Stage 1
+      b8c198bd): guarded one-shot then promote + plain-reboot verify (boot_success=1,
+      Enforcing, 0 failed, pstore empty, boot.bin==boot-ctxr); rtc1 s2idle SLEEP PASS
+      + sep-full S2IDLE_OK; rtc1 deep 10/10 with O_DIRECT before each and fs check
+      (linux#5963 watch).'
     state: working
   cam-privacy-led:
     aura: dev-10f2289c6eb7
@@ -127,12 +132,16 @@ features:
       selftest passed, 32 MiB SHA-256 17.0 ms.'
     state: working
   deep-sleep:
-    aura: dev-b93a92cf49ae
+    aura: b8c198bdd3c1
+    by: MAC-K114S
     date: '2026-12-13'
-    evidence: evidence/k114s/20261213-edge-9d743761-deep.md
-    kernel: 9d743761e310
-    note: Kernel-only one-shot. PMU deep sleep 30/30 under direct I/O, then five more
-      completed with four individual wake records. Wi-Fi gateway 8 s in three checks.
+    evidence: evidence/k114s/20261213-edge-421d31d2-promote.log
+    kernel: 421d31d215d7
+    note: 'Promoted merged EDGE cut c12131846-421d31d2 (Stage 2 b8c198bd, Stage 1
+      b8c198bd): guarded one-shot then promote + plain-reboot verify (boot_success=1,
+      Enforcing, 0 failed, pstore empty, boot.bin==boot-ctxr); rtc1 s2idle SLEEP PASS
+      + sep-full S2IDLE_OK; rtc1 deep 10/10 with O_DIRECT before each and fs check
+      (linux#5963 watch).'
     state: working
   display:
     aura: dev-10f2289c6eb7
@@ -235,8 +244,9 @@ features:
       SEP ch 7/9/11/13, start DP ep 0x29 and HDCP eps 0x2d/0x2b, SEP hdcp ready, DRM
       Content Protection=Undesired and HDCP Content Type=Type 0 verified on HDMI-A-1
       and DP-1..12; prior DP-2 run transitioned to Desired without reaching Enabled
-      (no HDCP 2.2 sink attached during this check).
-      [13 Dec connector check](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/fleet/20261213-hdcp-properties.md) on 487fee35a842 found both properties on 13/13 external connectors at rest. No authentication requested.'
+      (no HDCP 2.2 sink attached during this check). [13 Dec connector check](https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/fleet/20261213-hdcp-properties.md)
+      on 487fee35a842 found both properties on 13/13 external connectors at rest.
+      No authentication requested.'
     state: partial
   hdmi-cec:
     aura: 1.0.0b19
@@ -422,13 +432,16 @@ features:
       dmesg delta 0.'
     state: working
   reboot:
-    aura: dev-b93a92cf49ae
+    aura: b8c198bdd3c1
     by: MAC-K114S
-    date: '2026-12-12'
-    evidence: evidence/k114s/20261212-edge-487fee35-promote.log
-    kernel: 7.3.0-487fee35a842-48919956020.1-aurora-edge
-    note: 3/3 plain reboots 36-43 s on promoted 487fee35, pstore 0, Wi-Fi/accel0/SGv2
-      ok
+    date: '2026-12-13'
+    evidence: evidence/k114s/20261213-edge-421d31d2-promote.log
+    kernel: 421d31d215d7
+    note: 'Promoted merged EDGE cut c12131846-421d31d2 (Stage 2 b8c198bd, Stage 1
+      b8c198bd): guarded one-shot then promote + plain-reboot verify (boot_success=1,
+      Enforcing, 0 failed, pstore empty, boot.bin==boot-ctxr); rtc1 s2idle SLEEP PASS
+      + sep-full S2IDLE_OK; rtc1 deep 10/10 with O_DIRECT before each and fs check
+      (linux#5963 watch).'
     state: working
   refresh:
     aura: 20261210-main-10f2289c
@@ -440,11 +453,16 @@ features:
       48/50/60/120 Hz ProMotion refresh rates, 0 DCP crashes.'
     state: working
   s2idle:
-    aura: dev-b8c198bdd3c1
+    aura: b8c198bdd3c1
+    by: MAC-K114S
     date: '2026-12-13'
-    evidence: https://github.com/aurora-silicon/hardware-validation/blob/main/evidence/k114s/20261213-edge-c12131846-421d31d2.md
+    evidence: evidence/k114s/20261213-edge-421d31d2-promote.log
     kernel: 421d31d215d7
-    note: EDGE cut c12131846-421d31d2 guarded one-shot
+    note: 'Promoted merged EDGE cut c12131846-421d31d2 (Stage 2 b8c198bd, Stage 1
+      b8c198bd): guarded one-shot then promote + plain-reboot verify (boot_success=1,
+      Enforcing, 0 failed, pstore empty, boot.bin==boot-ctxr); rtc1 s2idle SLEEP PASS
+      + sep-full S2IDLE_OK; rtc1 deep 10/10 with O_DIRECT before each and fs check
+      (linux#5963 watch).'
     state: working
   scaler:
     aura: dev-b93a92cf49ae

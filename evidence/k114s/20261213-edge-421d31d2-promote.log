@@ -1,0 +1,43 @@
+K114s promote to merged EDGE cut c12131846-421d31d2 (linux 421d31d215d7, 7.3.0-421d31d215d7-49065431312.1-aurora-edge; Stage 2 aura dev-b8c198bdd3c1; U-Boot 5c0d5fe1; Mesa overlay 45f36edf), Stage 1 b8c198bd, 2026-12-13 21:46-22:07, lane MAC-K114S.
+VERDICT: PASS PROMOTED 7.3.0-421d31d215d7-49065431312.1-aurora-edge + 20261213-main-b8c198bd sep=SEP_OK s2idle=S2IDLE_OK CAMERA-GATE PASS dev=/dev/video0 frames=20 dt_ci=yes/proc/device-tree/soc/isp@580000000/apple,camera-indicator MIC-GATE PASS pcm=hw:0,0 id=hpai dt_mi=yes/proc/device-tree/soc@200000000/aop@290c00000/audio/apple,hpai-indicator /proc/device-tree/soc@200000000/aop@290c00000/audio/apple,lpai-indicator  | uname=7.3.0-421d31d215d7-49065431312.1-aurora-edge btrfs_nonzero_stats=0 btrfs_kerr=0 boot_ctxr=672128d4f008a676 boot_bin=672128d4f008a676 | CONN card1-eDP-1 status=connected enabled=enabled modes=26 top=[3024x1986 5040x3312 5040x3312 ] uhd=[];
+
+2026-12-13 21:46:33 k114s-promote: lock: took k114s
+2026-12-13 21:46:34 k114s-promote: 0. baseline connector dump
+2026-12-13 21:46:37 k114s-promote: 1. compose
+2026-12-13 21:46:50 k114s-promote: 2. base rows
+2026-12-13 21:48:07 k114s-promote: 3. stage + pstore/ramoops on trial entry
+2026-12-13 21:50:04 k114s-promote: pstore verified on fleet-edge-trial.conf
+2026-12-13 21:50:04 k114s-promote: 4. trial boot (7.3.0-421d31d215d7-49065431312.1-aurora-edge)
+2026-12-13 21:55:58 k114s-promote: 5. verify ramoops/pstore on live trial
+2026-12-13 21:55:59 k114s-promote: 6. real connector state on live trial (before sep-full)
+2026-12-13 21:55:59 k114s-promote: 7. run TOUCHID-REGRESS/tools/sep-full.sh
+2026-12-13 21:56:36 k114s-promote: sep-full.sh rc=0 sep=SEP_OK s2idle=S2IDLE_OK
+2026-12-13 21:56:36 k114s-promote: 8. run indicator-gate-hook.sh
+2026-12-13 21:56:40 k114s-promote: indicator-gate-hook.sh rc=0 -> CAMERA-GATE PASS dev=/dev/video0 frames=20 dt_ci=yes/proc/device-tree/soc/isp@580000000/apple,camera-indicator | MIC-GATE PASS pcm=hw:0,0 id=hpai dt_mi=yes/proc/device-tree/soc@200000000/aop@290c00000/audio/apple,hpai-indicator /proc/device-tree/soc@200000000/aop@290c00000/audio/apple,lpai-indicator 
+2026-12-13 21:56:40 k114s-promote: 8b. deep x10 + fs check (linux#5963)
+2026-12-13 22:01:01 k114s-promote: deep10: 10/10 fs ok
+2026-12-13 22:01:01 k114s-promote: 9. trial PASSED all gates -> PROMOTE (7.3.0-421d31d215d7-49065431312.1-aurora-edge + 20261213-main-b8c198bd)
+2026-12-13 22:01:03 k114s-promote: 10. plain reboot verify into promoted default
+2026-12-13 22:07:15 k114s-promote: 11. REAL connector state + btrfs + boot.bin==boot-ctxr.bin check on promoted default
+2026-12-13 22:07:16 k114s-promote: POST-PROMOTE STATE: uname=7.3.0-421d31d215d7-49065431312.1-aurora-edge btrfs_nonzero_stats=0 btrfs_kerr=0 boot_ctxr=672128d4f008a676 boot_bin=672128d4f008a676
+2026-12-13 22:07:16 k114s-promote: DONE PROMOTED
+
+== trial-deep10
+deep 1 rc=0 fs=ok
+deep 2 rc=0 fs=ok
+deep 3 rc=0 fs=ok
+deep 4 rc=0 fs=ok
+deep 5 rc=0 fs=ok
+deep 6 rc=0 fs=ok
+deep 7 rc=0 fs=ok
+deep 8 rc=0 fs=ok
+deep 9 rc=0 fs=ok
+deep 10 rc=0 fs=ok
+DONE
+== trial-sleep
+start 21:55:05 rtc=rtc1 (apple-pmu-rtc) mem_sleep=s2idle [deep] boot_id=558d9990
+rtcwake_rc=0 wall=21s success_delta=1 fail_delta=0 last_hw_sleep=
+SLEEP PASS
+== trial-gpu/mesa
+GPU-SMOKE PASS gpubench-vk render.light verify rc=0 gpu=
+MESA-SMOKE PASS 2/2 (aurora-wip overlay)
